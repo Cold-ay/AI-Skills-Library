@@ -6,7 +6,7 @@ AI Skill Library is a static, English-language journal generated from the review
 
 - Journal: featured video review, searchable report archive and topic filters.
 - Articles: full reports, readable comparison tables, original Markdown links and downloads.
-- Skill library: keyword search, twelve discipline filters, compatibility filters, evidence details and copyable invocation prompts.
+- Skill library: keyword search, category filters for every catalogue category (including Education & tutoring and Diagrams & visualization), compatibility filters, evidence details and copyable invocation prompts.
 - New note: a browser-local Markdown draft editor with explicit save and export.
 - Curation: evidence labels and the manual editorial standard.
 
@@ -66,6 +66,10 @@ Pure sorting and purpose-filter logic lives in `site/dist/library-ui.js`. Run `n
 `#mcp` opens the dedicated MCP section in the main navigation; the original `#connect` route remains an alias. The home page links to it through a connection callout. It explains the protocol and the distinction between skills and connectivity, then offers task previews using real catalogue entries. Previews do not contact the MCP server.
 
 The four-step wizard lets users select Codex/Claude Code and macOS/Linux/Windows. Commands come from the tested `mcpSetupPlan` helper. Configuration generation prints settings for a user to merge; no web control executes commands or claims a connected client. The final step separates the terminal smoke test from the request to paste into the AI client. Full documentation remains in a collapsed technical reference.
+
+## Education & tutoring and Diagrams & visualization
+
+The 2026-11-29 weekly land adds `education-tutoring` (`#library/education-tutoring`) and `diagrams-visualization` (`#library/diagrams-visualization`) to the living category filters. `socratic-tutor` is the tutoring entry. `diagram-design` is the diagrams entry and stays reference-first. `review-animations` and `animate` stay under Website & UI. See the dated weekly report for pins, licenses, and the four new recipes.
 
 ## Presentations & PPT category
 

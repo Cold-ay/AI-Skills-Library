@@ -98,6 +98,12 @@ The current redesign is local-only and not deployed. It applies the repositoryâ€
 - Five generated wrappers pass frontmatter validation. Two unchanged upstream skills have metadata keys flagged by the bundled validator; the native installer copy test succeeds, but no Codex skill-session behavior is claimed. See docs/CODEX-INSTALLER.md.
 - Browser preview was unavailable (browser tool timeout); no visual UI pass is claimed.
 
+## Weekly land â€” 2026-11-29
+
+- Added five skills and two categories (`education-tutoring`, `diagrams-visualization`) and four recipe-only combinations. Existing 62 entries and 26 combinations were not rewritten. Five downloadable archives stay unchanged. `diagram-design` and `nestjs` are reference-first: documentation blobs were hashed from the pins; scripts were not packaged or executed.
+- `python3 skills.py validate` reported 67 skills. `python3 bundles.py list` reported 30 combinations. `python3 -m unittest discover -s tests -v` ran 73 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 10 articles and 67 skill records.
+- No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim.
+
 ### Published GitHub download smoke check
 
 The actual bundled Codex installer subsequently passed network download and installation from the published immutable commit with Python 3.12, using temporary `--dest` directories: Microinteractions (one folder, eight files) and Clear Website Interactions (three folders, 21 files). Every installed file matched the exported source. The initial system-Python archive request was reset by GitHub; the bundled-runtime retry passed. No upstream scripts, personal skill folders or agent task workflows were executed/modified. Machine-readable evidence is in `docs/evidence/codex-native-installer-smoke.json`.

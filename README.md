@@ -1,8 +1,8 @@
 # AI Skills Library
 
-An evidence-based catalogue of useful AI skills, with a small discovery/install CLI and an editorial report website. Covers website/UI, mobile app design, video, coding, token/context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, and writing/communication.
+An evidence-based catalogue of useful AI skills, with a small discovery/install CLI and an editorial report website. Covers website/UI, presentations/PPT, mobile app design, video, coding, token/context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, and diagrams/visualization.
 
-**62 curated entries · 26 combinations · 5 downloadable packs · English documentation · Manual reports · No scheduled updates**
+**67 curated entries · 30 combinations · 5 downloadable packs · English documentation · Manual reports · No scheduled updates**
 
 ## Discover a skill
 
@@ -90,7 +90,7 @@ Official reference: [Build skills](https://learn.chatgpt.com/docs/build-skills).
 
 ## Combinations and downloads
 
-Browse [workflow combinations](https://ai-skill-library.vercel.app/#combinations): five downloadable packs and twenty-one recipes. Recipes describe setup requirements and static integration proposals; they are not ZIPs or runtime-tested integrations. Each explains its stages, handoff artifacts, prerequisites, conflicts and evidence limits. Packs include pinned original skill files, MIT license texts, provenance manifests and a `combination-*` orchestration skill. They are static integration proposals; no end-to-end Codex runtime test is claimed.
+Browse [workflow combinations](https://ai-skill-library.vercel.app/#combinations): five downloadable packs and twenty-five recipes. Recipes describe setup requirements and static integration proposals; they are not ZIPs or runtime-tested integrations. Each explains its stages, handoff artifacts, prerequisites, conflicts and evidence limits. Packs include pinned original skill files, MIT license texts, provenance manifests and a `combination-*` orchestration skill. They are static integration proposals; no end-to-end Codex runtime test is claimed.
 
 ```sh
 python3 bundles.py list
@@ -140,6 +140,10 @@ Merge the generated configuration into the client and reconnect. Skill cards off
 ## Website skills topic review — 2026-11-05
 
 Added Design of Everyday Things, Microinteractions and Playwright Best Practices from the GitHub ai-skills topic, plus a licensed design pack and a website QA recipe. See the [dated review](reports/2026-11-05-ai-skills-topic.md) for pinned sources, exact stars, Codex evidence, caveats, deferrals and the reproducible search method. New entries declare root `license_files`; the copy-only installer preserves those pinned notices under each installed skill’s `LICENSES/upstream/` directory.
+
+## Weekly review — 2026-11-29
+
+The [2026-11-29 weekly review](reports/2026-11-29-weekly.md) adds five skills and two categories: Education & tutoring (`socratic-tutor`) and Diagrams & visualization (`diagram-design`). `review-animations` and `animate` are website/UI motion skills. `nestjs` is reference-first official NestJS guidance. Four recipes are static-reviewed only. No new ZIP. Existing catalogue star counts were not rewritten.
 
 ## Presentation skills research — 2026-11-15
 

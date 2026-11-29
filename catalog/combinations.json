@@ -773,5 +773,109 @@
     "conflicts": "Use one backend and one deck design system. visual-style-ppt is a conditional alternative with a model-specific requirement and unknown redistribution license, not a bundled companion. Image PPTX is not editable PowerPoint text.",
     "downloadable": false,
     "compatibility": "Source-reviewed recipe only; no end-to-end generation/export or Codex/Claude trial. Upstream setup required, no ZIP."
+  },
+  {
+    "id": "motion-craft-loop",
+    "title": "Motion craft loop",
+    "summary": "Write approved UI motion, then review that diff against a separate craft bar.",
+    "skills": [
+      "animate",
+      "review-animations"
+    ],
+    "stages": [
+      {
+        "skill": "animate",
+        "title": "Decide and write the motion",
+        "task": "Decide whether the thing should animate, name the purpose, pick the cheapest tool, and write the implementation with reduced-motion and hover gating. If the frequency gate fails, stop and do not emit motion code."
+      },
+      {
+        "skill": "review-animations",
+        "title": "Review the motion diff",
+        "task": "Review that implementation against the ten non-negotiable standards in STANDARDS.md. Return the findings table and a verdict. Flag defects; do not invent unrelated features. If stage 1 shipped no motion, stop."
+      }
+    ],
+    "requirements": "A web UI surface where CSS, and only if chosen the optional Motion library, can express the animation. No account or paid API. Easing galleries (easing.dev, easings.co) are optional references. The documented npx skills@latest add emilkowalski/skills installer was not run. Static-reviewed only. Recipe only; no ZIP. MIT, Copyright (c) 2026 Emil Kowalski, for both folders. Codex support for both members is unknown.",
+    "conflicts": "animate owns construction, including a decision to ship zero motion. review-animations owns the pass/fail verdict and must not start a new animation. Do not load both as simultaneous directors. Do not also load gsap-core, gsap-timeline, or gsap-react (react-motion already owns that stack). Do not load deferred emil-design-eng. React Native is out of scope; animate-expo is not an include. Sibling choreograph is not a member. Resolver: animate until code or an explicit no-motion decision exists, then review-animations.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP.",
+    "licenses": {}
+  },
+  {
+    "id": "interaction-spec-to-motion",
+    "title": "Interaction spec to motion",
+    "summary": "Specify interaction states, then implement only the motion those states need.",
+    "skills": [
+      "microinteractions",
+      "animate"
+    ],
+    "stages": [
+      {
+        "skill": "microinteractions",
+        "title": "Specify the interaction",
+        "task": "Specify triggers, rules, feedback, and repeated-action behaviour for an existing interface. Hand off a written interaction spec. Do not treat this stage as an animation implementation pass."
+      },
+      {
+        "skill": "animate",
+        "title": "Implement only the needed motion",
+        "task": "Take the approved spec as the motion brief. Write motion only where the frequency and purpose gate allows, with reduced-motion and hover gating, or record a no-motion decision."
+      }
+    ],
+    "requirements": "An existing interface with explicit state transitions. No animation package is required by microinteractions. The Motion library in stage 2 is optional. Sibling refactoring-ui is optional and is not a member. microinteractions is catalogued at wondelai/skills d8d5d75f83da9f16d8aad5bab5f5b341a4770a30. animate is emilkowalski/skills 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c. Mixed pins must be recorded before any ZIP. Static-reviewed only. Recipe only; no ZIP.",
+    "conflicts": "microinteractions owns what the control does across states. animate owns whether and how it moves. If they disagree on reduced motion, honour the stricter of the two. Do not also load frontend-design, impeccable, or taste-skill as a parallel visual director. Do not fold this into website-interaction-qa. Motion craft loop is an optional next recipe, not a required third stage. Resolver: microinteractions until the spec is approved, then animate.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. microinteractions Codex evidence stays as already catalogued; animate is unknown.",
+    "licenses": {}
+  },
+  {
+    "id": "prd-to-editorial-diagrams",
+    "title": "PRD to editorial diagrams",
+    "summary": "Finish an approved PRD, then draw one editorial HTML/SVG diagram of a chosen subset.",
+    "skills": [
+      "deliver-prd",
+      "diagram-design"
+    ],
+    "stages": [
+      {
+        "skill": "deliver-prd",
+        "title": "Store the approved PRD",
+        "task": "Finish the stakeholder PRD (what, why, success metrics, testable requirements, and scope) and store it at a durable path."
+      },
+      {
+        "skill": "diagram-design",
+        "title": "Encode one subset as a diagram",
+        "task": "Pick one semantic pattern and one visual type, then emit a self-contained HTML file with inline SVG. If a paragraph would teach more, do not draw. Do not invent or drop requirements."
+      }
+    ],
+    "requirements": "Agent Skills host and a stored PRD. diagram-design is reference-first: documentation blobs are pinned, scripts were not packaged or run, and npx skills add cathrynlavery/diagram-design was not run. Google Fonts may appear as optional external CSS. Style-guide setup is a first-time authoring gate, not a paid service. Keep THIRD_PARTY_LICENSES.md in view. deliver-prd is Apache-2.0 at product-on-purpose/pm-skills f943d9589bfe9db06fac2641f9740987ff9b3aee. diagram-design is MIT, Copyright (c) 2025 Cathryn Lavery, at 795eec47fd376e5dda0b9e056a49520060cd2f13. MIT plus Apache-2.0 and third-party notices means no ZIP until those files are pinned for a pack. Static-reviewed only. Recipe only.",
+    "conflicts": "deliver-prd owns scope and the wording of requirements. diagram-design owns visual type, editorial emphasis, and the HTML/SVG artifact. Diagrams must not add or drop functional requirements. Do not also load a presentation skill; diagram-design is not a slide-deck skill, and the slide-16x9 size preset is a frame, not a change of owner. Do not use deferred planning-with-files or nicobailon/visual-explainer. Optional PNG/SVG/PDF export was not run. Resolver: deliver-prd for content and scope, diagram-design for visual encoding.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. diagram-design Codex support is upstream-claimed. deliver-prd stays as already catalogued.",
+    "licenses": {}
+  },
+  {
+    "id": "nestjs-then-verify",
+    "title": "NestJS then verify evidence",
+    "summary": "Extend a NestJS 12 app with official layout rules, then require fresh command evidence before calling it done.",
+    "skills": [
+      "nestjs",
+      "verification-before-completion"
+    ],
+    "stages": [
+      {
+        "skill": "nestjs",
+        "title": "Create or extend the Nest app",
+        "task": "Follow the official ESM layout, feature modules, and dependency-injection rules. Use current docs pages as needed. Do not treat @nestjs/observe as required; --no-observe skips it, and linking is the user's choice. Hand off the Nest change set."
+      },
+      {
+        "skill": "verification-before-completion",
+        "title": "Collect fresh command evidence",
+        "task": "Run the project's actual verification commands. Distinguish a test result, a build result, and an unverified claim. Passing unit tests alone are not a completion claim, including the mistakes nestjs says still pass tests."
+      }
+    ],
+    "requirements": "Node.js 20+ and NestJS 12 (@nestjs/core 12.x). A user project test or build command for stage 2; the skill does not bundle a runner. nestjs is reference-first at nestjs/agent-skills bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2. npx @nestjs/skills add, bin/, and scripts/ were not run. Optional, not required: @nestjs/observe link, nest generate, and sibling skills nestjs-feature, nestjs-auth, nestjs-data, nestjs-testing, and nestjs-production. The agent must not write Observe keys into .env. Docs may be fetched from https://docs.nestjs.com/. verification-before-completion is catalogued at obra/superpowers 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b. MIT, Copyright (c) 2026-present Kamil Mysliwiec, for nestjs. Static-reviewed only. Recipe only; no ZIP. Upstream 'every recipe was run' is not a library trial.",
+    "conflicts": "nestjs owns framework layout, ESM and dependency-injection pitfalls, and Nest-specific correctness. verification-before-completion owns the completion gate and must not start new Nest feature design. Do not also load test-driven-development or tdd. Do not treat nestjs-testing as a member. Resolver: nestjs until the change set is ready to verify, then verification-before-completion.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. nestjs Codex support is upstream-claimed. verification-before-completion stays as already catalogued.",
+    "licenses": {}
   }
 ]

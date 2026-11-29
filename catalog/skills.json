@@ -6611,5 +6611,1501 @@
       "reading_set_only": true
     },
     "review_scope": "Pinned entry instructions and selected support documents/scripts inspected as data; manifest is a reading set, not a complete installation or full code audit."
+  },
+  {
+    "id": "socratic-tutor",
+    "invocation": "socratic-tutor",
+    "category": "education-tutoring",
+    "summary": "Strict Socratic tutoring loop",
+    "reason": "Official Jane Street teaching loop: diagnostic, a 0–5 skill map, one question at a time, spaced review, and a final assessment. The catalogue had no education-tutoring skill.",
+    "requirements": "Copy the socratic-tutor directory, or paste SKILL.md into a chat or system prompt. No installer is documented. Markdown only: no scripts, hooks, credentials, or declared network destinations. Session save-state is text the user pastes. MIT, Copyright (c) 2026 Jane Street Group, LLC. The README asks contributors not to send replacement skill text; that is a contribution policy, not a license exception. Codex support is unknown. Not executed.",
+    "repo": "janestreet/agent_skills",
+    "path": "socratic-tutor",
+    "commit": "469868f4489cbdbe178c775a0af05bb6bef63689",
+    "stars": 12196,
+    "observed_at": "2026-11-29 09:26:08 HKT",
+    "stars_evidence": "reports/evidence/2026-11-29/janestreet--agent_skills.json",
+    "source": "https://github.com/janestreet/agent_skills/blob/469868f4489cbdbe178c775a0af05bb6bef63689/socratic-tutor/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/janestreet/agent_skills/blob/469868f4489cbdbe178c775a0af05bb6bef63689/LICENSE.md"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/janestreet/agent_skills/blob/469868f4489cbdbe178c775a0af05bb6bef63689/README.md",
+        "https://github.com/janestreet/agent_skills/blob/469868f4489cbdbe178c775a0af05bb6bef63689/socratic-tutor/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README refers to a coding agent that supports the common SKILL.md format and to plain chatbots. It does not name Codex. Stars 12196 observed 2026-11-29 09:26:08 HKT. No earlier catalogue snapshot. Static reading only; nothing executed."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "93bb7befeb73c41b4354175f9ef765547d4f3506"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE.md",
+        "blob": "cb7afe58fa6a98b61f7a572e3318b98c28f91955"
+      }
+    ]
+  },
+  {
+    "id": "review-animations",
+    "invocation": "review-animations",
+    "category": "website-ui",
+    "summary": "Review motion against a craft bar",
+    "reason": "Reviews an existing motion diff for easing, duration, origin, interruptibility, GPU-only properties, and reduced motion. It flags; it does not invent unrelated features. Distinct from gsap-*, frontend-design, impeccable, and taste-skill.",
+    "requirements": "Instruction-only folder: SKILL.md and STANDARDS.md. No scripts in the pinned directory. Documented install is npx skills@latest add emilkowalski/skills; that installer was not run. Copying this folder is the static reading. Sibling choreograph is referenced for stagger guidance and is not packaged. Frontmatter sets disable-model-invocation: true; that host behavior was not runtime-tested. README points at aiforui.dev/skills for examples. MIT, Copyright (c) 2026 Emil Kowalski. Whole-repo stars 60935 observed 2026-11-29 09:26:08 HKT. Codex support is unknown. Not executed.",
+    "repo": "emilkowalski/skills",
+    "path": "skills/review-animations",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "stars": 60935,
+    "observed_at": "2026-11-29 09:26:08 HKT",
+    "stars_evidence": "reports/evidence/2026-11-29/emilkowalski--skills.json",
+    "source": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/review-animations/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/LICENSE"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/README.md",
+        "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/review-animations/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README documents the skills CLI and does not name Codex. A GitHub topic of codex is not treated as a documentary claim. Stars are the whole repository. Static reading only; the npx installer was not run."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d"
+      },
+      {
+        "path": "STANDARDS.md",
+        "blob": "065db58d4331a93c8efe4ea4e9b5f62b599527dc"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+      }
+    ]
+  },
+  {
+    "id": "animate",
+    "invocation": "animate",
+    "category": "website-ui",
+    "summary": "Build UI motion in a fixed decision order",
+    "reason": "Construction counterpart to review-animations: decide whether to animate, then purpose, tool, properties, curve, duration, interruption, and exit, and write the implementation with reduced motion and hover gating.",
+    "requirements": "Instruction-only folder: SKILL.md and RECIPES.md. Documented install is npx skills@latest add emilkowalski/skills; that installer was not run. Optional Motion library and easing galleries (easing.dev, easings.co) are references, not required accounts. React Native belongs to animate-expo, which is not included. MIT, Copyright (c) 2026 Emil Kowalski. Whole-repo stars 60935 observed 2026-11-29 09:26:08 HKT. Codex support is unknown. Not executed.",
+    "repo": "emilkowalski/skills",
+    "path": "skills/animate",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "stars": 60935,
+    "observed_at": "2026-11-29 09:26:08 HKT",
+    "stars_evidence": "reports/evidence/2026-11-29/emilkowalski--skills.json",
+    "source": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animate/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/LICENSE"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/README.md",
+        "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animate/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "Same README as review-animations: the skills CLI is documented and Codex is not named. Static reading only; the npx installer was not run."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "69338805e0ea1c77d6f4c1987d516f46b1657819"
+      },
+      {
+        "path": "RECIPES.md",
+        "blob": "20bc376c15b16541b1e45c94b60b23d73ab59656"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+      }
+    ]
+  },
+  {
+    "id": "diagram-design",
+    "invocation": "diagram-design",
+    "category": "diagrams-visualization",
+    "summary": "Editorial HTML and SVG diagrams",
+    "reason": "Standalone skill for branded self-contained HTML+SVG diagrams across many types, including architecture, sequence, ER, Gantt, and Wardley. It is not a slide-deck skill. Included as the owner of diagrams-visualization.",
+    "requirements": "Reference-first. The files manifest is the pinned regular documentation set: SKILL.md, references/, and assets/ (317 blobs, hashed from commit 795eec47). Skill-folder scripts (9) and repository-root scripts (216, including the Claude Desktop zip helper) were hashed as data and are not packaged; none were executed. Documented install is npx skills add cathrynlavery/diagram-design, plus a Codex plugin-marketplace path; neither was run. MIT, Copyright (c) 2025 Cathryn Lavery. Keep THIRD_PARTY_LICENSES.md with any redistribution (Tabler Icons MIT, Simple Icons CC0, log-z/logos MIT, Devicon MIT, Instrument Serif OFL, and trademark notes). PRIVACY.md: the publisher describes no server or telemetry; generated files load Google Fonts from fonts.googleapis.com and fonts.gstatic.com when opened; optional brand onboarding fetches a user-supplied website; PNG export uses a headless browser wherever the agent runs. Google Fonts and website fetch are optional. Not a copy-install of the full upstream package. Not executed.",
+    "repo": "cathrynlavery/diagram-design",
+    "path": "skills/diagram-design",
+    "commit": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+    "stars": 74951,
+    "observed_at": "2026-11-29 09:27:29 HKT",
+    "stars_evidence": "reports/evidence/2026-11-29/cathrynlavery--diagram-design.json",
+    "source": "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/skills/diagram-design/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/LICENSE",
+      "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/THIRD_PARTY_LICENSES.md"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/README.md",
+        "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/PRIVACY.md"
+      ],
+      "runtime_tested": false,
+      "note": "README has an explicit Codex plugin-marketplace section (codex plugin marketplace add cathrynlavery/diagram-design, then codex plugin add diagram-design@diagram-design). PRIVACY.md names Codex. A .codex-plugin/ directory exists at the pin. Those install paths were not run. Stars 74951 observed 2026-11-29 09:27:29 HKT."
+    },
+    "installable": false,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "3b41b0f61db73b0e0a4505439b827bb2cd412e51"
+      },
+      {
+        "path": "assets/example-arc-diagram-dark.html",
+        "blob": "47f49fff3e8ff6251c8bfc3766faca5d790db663"
+      },
+      {
+        "path": "assets/example-arc-diagram-full.html",
+        "blob": "314f64077493d865253472d04a719369cc5836a7"
+      },
+      {
+        "path": "assets/example-arc-diagram.html",
+        "blob": "e1b06d48f7cd439a31d9a6b535a948b09125dbd5"
+      },
+      {
+        "path": "assets/example-architecture-containment-dark.html",
+        "blob": "cd5743840768844aa4a11b1a5baab9424111075c"
+      },
+      {
+        "path": "assets/example-architecture-containment-full.html",
+        "blob": "0b9fdf3ce45fbb72ce4e0abb73bab43f3228faba"
+      },
+      {
+        "path": "assets/example-architecture-containment.html",
+        "blob": "ab1dff6c52010ac888afc0d9237d6fb23d19ef82"
+      },
+      {
+        "path": "assets/example-architecture-dark.html",
+        "blob": "435e2ec89742c71c7200027ceb2fe2d451f81649"
+      },
+      {
+        "path": "assets/example-architecture-delta-dark.html",
+        "blob": "0b1da51999f70de1564fc62f19a69a6d6131597e"
+      },
+      {
+        "path": "assets/example-architecture-delta-full.html",
+        "blob": "c357942287806c29452b05899d517d57cae756cf"
+      },
+      {
+        "path": "assets/example-architecture-delta.html",
+        "blob": "c9dfc5fc042e9647a50f5a77a6bd4d7e18b3668a"
+      },
+      {
+        "path": "assets/example-architecture-full.html",
+        "blob": "e33a359c4ff7fd5e6a274f1c6e5bd763115e22a3"
+      },
+      {
+        "path": "assets/example-architecture.html",
+        "blob": "dee30d264a3fc2f9be21542237f1be4f2ac93911"
+      },
+      {
+        "path": "assets/example-axonometric-plan-campus-animated.html",
+        "blob": "706b31be945186ecc6a388651cfa376dcf2326f7"
+      },
+      {
+        "path": "assets/example-axonometric-plan-campus-dark.html",
+        "blob": "69e1a2a6764540fb097cc756badd9918674240b6"
+      },
+      {
+        "path": "assets/example-axonometric-plan-campus-full.html",
+        "blob": "da17392f07abd5bee6238a2749f6ea9412a4b668"
+      },
+      {
+        "path": "assets/example-axonometric-plan-campus.html",
+        "blob": "7559a84bcf4ebeee21d0b550ed77e951e681f641"
+      },
+      {
+        "path": "assets/example-axonometric-plan-coffee-shop-animated.html",
+        "blob": "d89d3b5d876f8c0cb8780fdd1666023414c3d030"
+      },
+      {
+        "path": "assets/example-axonometric-plan-coffee-shop-dark.html",
+        "blob": "f207674b33438222ea3b5193369007912737c708"
+      },
+      {
+        "path": "assets/example-axonometric-plan-coffee-shop-full.html",
+        "blob": "bf8516527a95dc9c718bd13f239e0732e7a8a1b4"
+      },
+      {
+        "path": "assets/example-axonometric-plan-coffee-shop.html",
+        "blob": "f61d965ead18f222f6addeca2f2bef3cd990f950"
+      },
+      {
+        "path": "assets/example-axonometric-plan-dark.html",
+        "blob": "53a5e45f0894f834be4843d24a3da764424b2e29"
+      },
+      {
+        "path": "assets/example-axonometric-plan-full.html",
+        "blob": "f717c54e921af8166c2351492fa748cc180548b6"
+      },
+      {
+        "path": "assets/example-axonometric-plan-warehouse-animated.html",
+        "blob": "8c32c86e037fba9957c25a795691fa7583324d64"
+      },
+      {
+        "path": "assets/example-axonometric-plan-warehouse-dark.html",
+        "blob": "0302fa0c7d08084c5442668a4253f67ac50ff627"
+      },
+      {
+        "path": "assets/example-axonometric-plan-warehouse-full.html",
+        "blob": "592cab6a983f018a67c8817d84cd048196eebe7b"
+      },
+      {
+        "path": "assets/example-axonometric-plan-warehouse.html",
+        "blob": "cb79b797900d31cfb7c9a4b7148f2428b9df232f"
+      },
+      {
+        "path": "assets/example-axonometric-plan.html",
+        "blob": "aa76f4118ac1851dab9f3b3ddcaecaaa3517c1ad"
+      },
+      {
+        "path": "assets/example-bar-dark.html",
+        "blob": "0d9aa66b39499ddde9ee4f89113e3eb336e4913f"
+      },
+      {
+        "path": "assets/example-bar-full.html",
+        "blob": "c4533c7c7d42fb320af9b6a2b57afe0f9e6bfadc"
+      },
+      {
+        "path": "assets/example-bar.html",
+        "blob": "7340852f39cfa684dd4dd02d1ec5d13266c0505f"
+      },
+      {
+        "path": "assets/example-beeswarm-dark.html",
+        "blob": "9746cf6b4db45a66f8c166abd8a446f895ca7617"
+      },
+      {
+        "path": "assets/example-beeswarm-full.html",
+        "blob": "19899cbdef3a4629e4136877f50f15e2ed0a5348"
+      },
+      {
+        "path": "assets/example-beeswarm.html",
+        "blob": "0bf5c803d345685c50697c6d2324e92b002ef79a"
+      },
+      {
+        "path": "assets/example-box-plot-dark.html",
+        "blob": "e052dc591db81e31b0e1a902b3c3577d625dbbc4"
+      },
+      {
+        "path": "assets/example-box-plot-full.html",
+        "blob": "3ebd0a8105b7dacfdae67847cfd90b1e8f8c3cfd"
+      },
+      {
+        "path": "assets/example-box-plot.html",
+        "blob": "6d9f34e8c9fc057c6591e857643b6dce4543c7c6"
+      },
+      {
+        "path": "assets/example-bubble-dark.html",
+        "blob": "626f6e4d92ed8d3e5268ed75a41838ae18ba38ee"
+      },
+      {
+        "path": "assets/example-bubble-full.html",
+        "blob": "3e322f51689e1b4450858af6dd6d76b5360541e6"
+      },
+      {
+        "path": "assets/example-bubble.html",
+        "blob": "484fb393b089e647d673d86d5ebd3d82f9b27ad1"
+      },
+      {
+        "path": "assets/example-bump-dark.html",
+        "blob": "01a085fe4469a11c730e9cbf8ad4827b02ea4c72"
+      },
+      {
+        "path": "assets/example-bump-full.html",
+        "blob": "fc1461a348b08780d8a798fe47392455ab5091af"
+      },
+      {
+        "path": "assets/example-bump.html",
+        "blob": "52a1b043f8cf436115733533025afff873179d63"
+      },
+      {
+        "path": "assets/example-data-flow-dark.html",
+        "blob": "22b75a35e6ecbfd5c4f6cd1526d83d4e735e3374"
+      },
+      {
+        "path": "assets/example-data-flow-full.html",
+        "blob": "15c464697066845824aa9638794fae48a1fbf18b"
+      },
+      {
+        "path": "assets/example-data-flow.html",
+        "blob": "2c4a28f7d28fa39ee61c95e13b7fff66837ce76c"
+      },
+      {
+        "path": "assets/example-datalake-dark.html",
+        "blob": "61f48597190510fc926ee39a3b365cbf1afc1ff3"
+      },
+      {
+        "path": "assets/example-datalake-full.html",
+        "blob": "6d7faf546b60591470ccec4238851ea3ca58439d"
+      },
+      {
+        "path": "assets/example-datalake.html",
+        "blob": "0846dd3493a80967df3d73db6a9b3958237895c8"
+      },
+      {
+        "path": "assets/example-db-schema-dark.html",
+        "blob": "18d7c014c5eb87f6902efcfbfbefc670615c425f"
+      },
+      {
+        "path": "assets/example-db-schema-full.html",
+        "blob": "2bbad9b0f18fee880a89c1ff41cbd2852739e065"
+      },
+      {
+        "path": "assets/example-db-schema.html",
+        "blob": "4bbb2d6f2516bbd515456029036516fafbd79b44"
+      },
+      {
+        "path": "assets/example-dependency-dark.html",
+        "blob": "bbbfd2c177abecf87f2777acfcd1415be227a0b6"
+      },
+      {
+        "path": "assets/example-dependency-full.html",
+        "blob": "c8faff05a14725142338bdff8fe9bd2901bcb443"
+      },
+      {
+        "path": "assets/example-dependency.html",
+        "blob": "8f040159be8a1c2e1811a0ec09c22dedd475d296"
+      },
+      {
+        "path": "assets/example-deployment-dark.html",
+        "blob": "dd3c0d876ab0af864179c443ebc3d5932d0c5c62"
+      },
+      {
+        "path": "assets/example-deployment-full.html",
+        "blob": "dc04ed7df01e0d760f95330b9899e8c59e0346a8"
+      },
+      {
+        "path": "assets/example-deployment.html",
+        "blob": "774e01454e643efd65b796909ad1d6866b631e12"
+      },
+      {
+        "path": "assets/example-dp-integration-dark.html",
+        "blob": "29783cba6cf6e7938efbe2f2fbc59a48d9aab8cf"
+      },
+      {
+        "path": "assets/example-dp-integration-full.html",
+        "blob": "272195c8a3488e451b484d4ad15b39bb5cee7102"
+      },
+      {
+        "path": "assets/example-dp-integration.html",
+        "blob": "1a7790bddc10320475a36896b25f751438ab9d60"
+      },
+      {
+        "path": "assets/example-dp-security-matrix-dark.html",
+        "blob": "f71aa8c86f52f1496840b4ed58d3e97d9d8ccd91"
+      },
+      {
+        "path": "assets/example-dp-security-matrix-full.html",
+        "blob": "181dde242c08e33102022a849c0488ea6f8b58d5"
+      },
+      {
+        "path": "assets/example-dp-security-matrix.html",
+        "blob": "6b69cf05de11e10fab6eb283a557c0f0bf52d86c"
+      },
+      {
+        "path": "assets/example-er-dark.html",
+        "blob": "a21c32e68cac11e37a31f1a1195fba79a49ea52c"
+      },
+      {
+        "path": "assets/example-er-full.html",
+        "blob": "8ceeec0903a1253c18963a855801d574994a7c3a"
+      },
+      {
+        "path": "assets/example-er.html",
+        "blob": "5fd3bcf42c8dc37c18e7093a8b47ab88c6136bda"
+      },
+      {
+        "path": "assets/example-event-modeling-dark.html",
+        "blob": "2b8827df4bfaf002697dfd11d9bd593944bb44bb"
+      },
+      {
+        "path": "assets/example-event-modeling-full.html",
+        "blob": "71e89ec31764b4cd200505f2de745b0af9d3e679"
+      },
+      {
+        "path": "assets/example-event-modeling.html",
+        "blob": "3a6685ba27b49134c728a5c1abbe7e1be1e19a19"
+      },
+      {
+        "path": "assets/example-exploded-ai-stack-animated.html",
+        "blob": "b57052458246af33ba441416ac780156d62f4fa4"
+      },
+      {
+        "path": "assets/example-exploded-ai-stack-dark.html",
+        "blob": "cba3faf4625fea05ca43b6db037bf273e54ea8a1"
+      },
+      {
+        "path": "assets/example-exploded-ai-stack-full.html",
+        "blob": "b04ca261b271114722b247b9d2eeb3b4ba60fe7f"
+      },
+      {
+        "path": "assets/example-exploded-ai-stack.html",
+        "blob": "2f8066518f48a9161c8b33384d99cd91fea057fd"
+      },
+      {
+        "path": "assets/example-exploded-dark.html",
+        "blob": "da38b5c36d44f9c957b60445863abec18a07f7ad"
+      },
+      {
+        "path": "assets/example-exploded-full.html",
+        "blob": "21c44a86602e0070a86b35063e2475e2441fa07c"
+      },
+      {
+        "path": "assets/example-exploded-keyboard-animated.html",
+        "blob": "04cd068932af340c19da970bfeb057e7332345fe"
+      },
+      {
+        "path": "assets/example-exploded-keyboard-dark.html",
+        "blob": "6c4a3ff654106387d6de0e3a946c832689f606d0"
+      },
+      {
+        "path": "assets/example-exploded-keyboard-full.html",
+        "blob": "fa242d9f13e4f58440d1607ec57367f143a344c4"
+      },
+      {
+        "path": "assets/example-exploded-keyboard.html",
+        "blob": "cfebe94e795c9554970c8b9106d3b1778829350a"
+      },
+      {
+        "path": "assets/example-exploded-phone-animated.html",
+        "blob": "dd67f08331630f0ff45b1b27f33f38395f792039"
+      },
+      {
+        "path": "assets/example-exploded-phone-dark.html",
+        "blob": "8808014dfcd8f6c899b3cbf2348320bfff2ca089"
+      },
+      {
+        "path": "assets/example-exploded-phone-full.html",
+        "blob": "6e38feeeba9d47344585a6134609d43160858207"
+      },
+      {
+        "path": "assets/example-exploded-phone.html",
+        "blob": "c243788230decae29a1437c6dfb61717e3c4d47e"
+      },
+      {
+        "path": "assets/example-exploded-unboxing-animated.html",
+        "blob": "a14bd803fb3f648f67a125dafc2b531cd96e3b74"
+      },
+      {
+        "path": "assets/example-exploded-unboxing-dark.html",
+        "blob": "b66cac1935ec107402c3cd8a3c32e2cd0094fb3e"
+      },
+      {
+        "path": "assets/example-exploded-unboxing-full.html",
+        "blob": "9e60aaa7b1e8b27ce893aeef99686e491e375b44"
+      },
+      {
+        "path": "assets/example-exploded-unboxing.html",
+        "blob": "1bfc7a444132ae744f145e4db10bb331a1085feb"
+      },
+      {
+        "path": "assets/example-exploded.html",
+        "blob": "04c3d89236b048f12c89c2876af6a1d41ddc521d"
+      },
+      {
+        "path": "assets/example-fishbone-dark.html",
+        "blob": "46e6c2fca4e6c3f948540271c7b119647bdf0158"
+      },
+      {
+        "path": "assets/example-fishbone-full.html",
+        "blob": "d461dab269f68f14c0dc2ed48c63acd132b9f31f"
+      },
+      {
+        "path": "assets/example-fishbone.html",
+        "blob": "554a4ace4476e9983a284e90e8727c82f461b2a8"
+      },
+      {
+        "path": "assets/example-flowchart-dark.html",
+        "blob": "e918695855b7bec1f4e26854f004c9c590495023"
+      },
+      {
+        "path": "assets/example-flowchart-full.html",
+        "blob": "42df4401f58ef784d9714742e50dabfe911efc3c"
+      },
+      {
+        "path": "assets/example-flowchart.html",
+        "blob": "cf9053045f852422949990caacb74b366f15d89a"
+      },
+      {
+        "path": "assets/example-gantt-dark.html",
+        "blob": "35a71807adb453caa23a9fd68664e34ccdb674f4"
+      },
+      {
+        "path": "assets/example-gantt-full.html",
+        "blob": "c0d47865fe9086d6beb9107bea33ebd4f81abf63"
+      },
+      {
+        "path": "assets/example-gantt.html",
+        "blob": "06d68820e688c38755584bcebd366a635689e4f7"
+      },
+      {
+        "path": "assets/example-git-graph-dark.html",
+        "blob": "cc15b8f0cfea1fe7c1487b7e9212ef1e7a9c75c9"
+      },
+      {
+        "path": "assets/example-git-graph-full.html",
+        "blob": "1abbf10e6f1129e846bcf6c111ed7aa239303bef"
+      },
+      {
+        "path": "assets/example-git-graph.html",
+        "blob": "6bea99ee5546428d7d7f035c0484a41a8e579c96"
+      },
+      {
+        "path": "assets/example-heatmap-dark.html",
+        "blob": "5e35f908f17a109557438e8d662ad2c819204927"
+      },
+      {
+        "path": "assets/example-heatmap-full.html",
+        "blob": "5c917de2817e8715e5b5746e81815d4c34245a4c"
+      },
+      {
+        "path": "assets/example-heatmap.html",
+        "blob": "043b40f7562bff14e94e674da0777469119807f9"
+      },
+      {
+        "path": "assets/example-high-level-dark.html",
+        "blob": "899cd54dcdceba3c92b60604bdddd1bf859fe206"
+      },
+      {
+        "path": "assets/example-high-level-full.html",
+        "blob": "d92aca58b97480d07fcb3f724c6600b0b8580c4f"
+      },
+      {
+        "path": "assets/example-high-level-vertical-dark.html",
+        "blob": "a1cd5653dbc1f51fbe0d12c60d3fdd97d32a8827"
+      },
+      {
+        "path": "assets/example-high-level-vertical-full.html",
+        "blob": "396b913d02a308e4c3a24404d8c11a9be4753a13"
+      },
+      {
+        "path": "assets/example-high-level-vertical.html",
+        "blob": "7ec275faabba62816cc71f0c363c734a02791820"
+      },
+      {
+        "path": "assets/example-high-level.html",
+        "blob": "7ed148b77bff7801be31150f90aff96776baffc8"
+      },
+      {
+        "path": "assets/example-import-drawio.html",
+        "blob": "429d716142aafbabfa49b9b6e31d817b63df5c68"
+      },
+      {
+        "path": "assets/example-import-excalidraw.html",
+        "blob": "273a7e8f9ec0ffdd25ae960b4bb3f25e76b99c48"
+      },
+      {
+        "path": "assets/example-import-mermaid.html",
+        "blob": "dc77361bc55f599c0d4ca2c1b980614d955ab78a"
+      },
+      {
+        "path": "assets/example-import-plantuml.html",
+        "blob": "94f9e5ef14f211403937c60acc32ee965fa50e92"
+      },
+      {
+        "path": "assets/example-it-state-dark.html",
+        "blob": "69e7e485c32fbdf420f4dc7321400fa08a84e622"
+      },
+      {
+        "path": "assets/example-it-state-full.html",
+        "blob": "835afb113fbee9f3cfab74988d7bc37c6888caa5"
+      },
+      {
+        "path": "assets/example-it-state.html",
+        "blob": "8481df94002b1e1ad15e41991b4a9363846f3305"
+      },
+      {
+        "path": "assets/example-journey-dark.html",
+        "blob": "1111ff0d932aaec76087b8a9f2afdb520127e18d"
+      },
+      {
+        "path": "assets/example-journey-full.html",
+        "blob": "df7d946355c10553f405841ca73dcc0ed9d4d951"
+      },
+      {
+        "path": "assets/example-journey.html",
+        "blob": "f09031f73c8b799c1386ceb2c01c9db716870fb2"
+      },
+      {
+        "path": "assets/example-kanban-dark.html",
+        "blob": "bf6643cc76b514cdc81c649cd42f305de70422c3"
+      },
+      {
+        "path": "assets/example-kanban-full.html",
+        "blob": "d7ee559ea32d3f56c9476fa5863467344b44c2b9"
+      },
+      {
+        "path": "assets/example-kanban.html",
+        "blob": "4ed1e033b4c007509f615fabcd36090457cb6ae0"
+      },
+      {
+        "path": "assets/example-layers-dark.html",
+        "blob": "c03f897714fd75a8e116ac0c4e016d3c73e9bf01"
+      },
+      {
+        "path": "assets/example-layers-full.html",
+        "blob": "1779f0c6a04af9fe01705542cb6ad5eef76362f4"
+      },
+      {
+        "path": "assets/example-layers.html",
+        "blob": "92faaafc3b87cc0446e82d1a61dd9c2564a4ed21"
+      },
+      {
+        "path": "assets/example-line-dark.html",
+        "blob": "87294a6c22dafb8f1d76136b84705326e35114c8"
+      },
+      {
+        "path": "assets/example-line-full.html",
+        "blob": "2ec71a97705eb5a4c65929f60bd01879dbc6f14f"
+      },
+      {
+        "path": "assets/example-line.html",
+        "blob": "e59922159af342ed8c9c65ab4ba7ef052c2cfac1"
+      },
+      {
+        "path": "assets/example-loop-dark.html",
+        "blob": "ecad93f0701ab0f5fcff4f6b4f5a394b9fe36de5"
+      },
+      {
+        "path": "assets/example-loop-full.html",
+        "blob": "cde9ee5be1b779f9c1530f37e37c611d4c0da346"
+      },
+      {
+        "path": "assets/example-loop-terminal.html",
+        "blob": "2e22273acb3910760c78b646c004678a4a9254a0"
+      },
+      {
+        "path": "assets/example-loop.html",
+        "blob": "c9d7ac5cbaff24216b0c4ebc7eb2e7978f04a7ab"
+      },
+      {
+        "path": "assets/example-marimekko-dark.html",
+        "blob": "5134a660a789907a84bcccd33aa71a4eb969d808"
+      },
+      {
+        "path": "assets/example-marimekko-full.html",
+        "blob": "271ed6bd757bccecc1571b2b5d8e1d0f39277317"
+      },
+      {
+        "path": "assets/example-marimekko.html",
+        "blob": "6ea9884b836883612de54e040ba5f708b935fddd"
+      },
+      {
+        "path": "assets/example-medallion-dark.html",
+        "blob": "5019dbced2c923c4a7c10f814b1ffffb65729f42"
+      },
+      {
+        "path": "assets/example-medallion-full.html",
+        "blob": "69eee77f0fa99d662e0ba7db88ab0b4f1b69034a"
+      },
+      {
+        "path": "assets/example-medallion.html",
+        "blob": "a75304d4e00b3bc15fdf60d7bfbedfc9347e5533"
+      },
+      {
+        "path": "assets/example-nested-dark.html",
+        "blob": "bebcbdb01a0e149fdc1b8d08672338c41700de6d"
+      },
+      {
+        "path": "assets/example-nested-full.html",
+        "blob": "911f53f1c16f6db8c11726bcf18668c6c5338137"
+      },
+      {
+        "path": "assets/example-nested.html",
+        "blob": "2b1413caf0a4d755c37c7670ec980b3c0f370e27"
+      },
+      {
+        "path": "assets/example-org-chart-dark.html",
+        "blob": "b1ebf40523af007f57afdedd1d9851005f842dc6"
+      },
+      {
+        "path": "assets/example-org-chart-full.html",
+        "blob": "e0b3b5479154f0fa282a57dd7b6f072f9553bf9a"
+      },
+      {
+        "path": "assets/example-org-chart.html",
+        "blob": "5191b2a397ae48d4af680e9a942a1ea9bb899ace"
+      },
+      {
+        "path": "assets/example-paved-road-animated.html",
+        "blob": "526b5d3d1d0b83a3aab3db8b868a4727347ca592"
+      },
+      {
+        "path": "assets/example-polar-dark.html",
+        "blob": "fcb1944f856779a42b65d3aa37d20c300e55cc05"
+      },
+      {
+        "path": "assets/example-polar-full.html",
+        "blob": "e2967fc4a239a7fca3813f5f1e88044d35a3d08b"
+      },
+      {
+        "path": "assets/example-polar.html",
+        "blob": "bbe1e8c5d672f95cf731a90919ba6029e255fb51"
+      },
+      {
+        "path": "assets/example-policy-trace-animated.html",
+        "blob": "c36b415e296973e96a2177de45896ab94e65ac88"
+      },
+      {
+        "path": "assets/example-process-dark.html",
+        "blob": "502c89cadeb1bd7e091fdb5a003a873582cdb671"
+      },
+      {
+        "path": "assets/example-process-full.html",
+        "blob": "16fa0dd73a3bfff54cc65b5d6fea72d0abab8783"
+      },
+      {
+        "path": "assets/example-process.html",
+        "blob": "8e72e9621578b6137d4a3d4ee4e339026d329f41"
+      },
+      {
+        "path": "assets/example-pyramid-dark.html",
+        "blob": "b86fb668b43e469b3645c1303337c5329baf1629"
+      },
+      {
+        "path": "assets/example-pyramid-full.html",
+        "blob": "140092656bc325d9654ddfdd57537ea5286efd3a"
+      },
+      {
+        "path": "assets/example-pyramid.html",
+        "blob": "51b5a382d609d28d9ca59a43058a5c57bfd645a9"
+      },
+      {
+        "path": "assets/example-quadrant-consultant.html",
+        "blob": "c8beafd1b65a72fda986ff0b1618f7a6cb4834bc"
+      },
+      {
+        "path": "assets/example-quadrant-dark.html",
+        "blob": "0d600cfa52a827e82db1bf2c9e89cf767a89bd7e"
+      },
+      {
+        "path": "assets/example-quadrant-full.html",
+        "blob": "2834c5d1b27f1e4bf5435ba4296bfbe78455f4a8"
+      },
+      {
+        "path": "assets/example-quadrant.html",
+        "blob": "8cef09aeb021438fed5a897e965bbe2d9bd5ca03"
+      },
+      {
+        "path": "assets/example-queue-animated.html",
+        "blob": "e42358d1abdaea02de5a1aa6120db0ed7dfbdfde"
+      },
+      {
+        "path": "assets/example-radar-dark.html",
+        "blob": "9ad78d503b8dd9423d990bb6d8f67537d13248e9"
+      },
+      {
+        "path": "assets/example-radar-full.html",
+        "blob": "81ae22939929fc5494f2ab01bf37480188315ca9"
+      },
+      {
+        "path": "assets/example-radar.html",
+        "blob": "9e303522030e0a853cc2544cfc1e0effaffa4ab7"
+      },
+      {
+        "path": "assets/example-requirement-traceability-dark.html",
+        "blob": "0fa88810b0bf0cd1d3ad08bf77763d41d817b9ff"
+      },
+      {
+        "path": "assets/example-requirement-traceability-full.html",
+        "blob": "592f5e55fbfad20ca479d736ec42df38e8c81379"
+      },
+      {
+        "path": "assets/example-requirement-traceability.html",
+        "blob": "7c41f4eb2ea867c299ddd5b89d7ea81e524a70c1"
+      },
+      {
+        "path": "assets/example-ridgeline-dark.html",
+        "blob": "ae9dab65626dcef0310faa9e193ad84b8b3ed2cc"
+      },
+      {
+        "path": "assets/example-ridgeline-full.html",
+        "blob": "7afd9653a753cd4d32af05473a7a488f6d6eedcb"
+      },
+      {
+        "path": "assets/example-ridgeline.html",
+        "blob": "a2b620eb1931e53ae7ab9b55b61911aba8b4ab2f"
+      },
+      {
+        "path": "assets/example-sankey-dark.html",
+        "blob": "ee79097970665ded88500b6e16fc7f2ce03ed22a"
+      },
+      {
+        "path": "assets/example-sankey-full.html",
+        "blob": "72d4b9bfd499b3a13a5ea059705fa9fddd7c886e"
+      },
+      {
+        "path": "assets/example-sankey.html",
+        "blob": "910c214f56f3383c3d80709949386f55b7678a00"
+      },
+      {
+        "path": "assets/example-sbgn-dark.html",
+        "blob": "0668ea2df85b39521e1469fe1bb7e326df97b5f4"
+      },
+      {
+        "path": "assets/example-sbgn-full.html",
+        "blob": "70e87901e9acf587be17ba164dbf164da22cd319"
+      },
+      {
+        "path": "assets/example-sbgn.html",
+        "blob": "d1c7bd1c24b9483fd719ba35c912ea5751b1dcc9"
+      },
+      {
+        "path": "assets/example-scatter-dark.html",
+        "blob": "47198f6059d48c1651459cfa58bb2fb9363fffa7"
+      },
+      {
+        "path": "assets/example-scatter-full.html",
+        "blob": "b6a2f7c6b1c824ee9a02fac02b259e42df0eb480"
+      },
+      {
+        "path": "assets/example-scatter.html",
+        "blob": "11fc90d03c2919a1cc6058a4c7edc4184fdb5ba3"
+      },
+      {
+        "path": "assets/example-schedule-network-dark.html",
+        "blob": "b6735ba9945a322fd011e5ca3ed25f7473ec028a"
+      },
+      {
+        "path": "assets/example-schedule-network-full.html",
+        "blob": "a4ce89795bfdaaa68d8b9d45da94727b880df101"
+      },
+      {
+        "path": "assets/example-schedule-network.html",
+        "blob": "6599f0daa30feb8a437667e93b6a3283638615aa"
+      },
+      {
+        "path": "assets/example-sequence-dark.html",
+        "blob": "9365d054ab6d77a3c87ee386cc019aa820dd9dee"
+      },
+      {
+        "path": "assets/example-sequence-full.html",
+        "blob": "a270dbc2264fe0564b39fce26801434a3e197ac1"
+      },
+      {
+        "path": "assets/example-sequence-oauth-dark.html",
+        "blob": "7434166ece2a1c3682091d17b0fcebe27ab04a61"
+      },
+      {
+        "path": "assets/example-sequence-oauth-full.html",
+        "blob": "ffddee4a849d37300fdde2bf604c24239a593451"
+      },
+      {
+        "path": "assets/example-sequence-oauth.html",
+        "blob": "ff48c14353ae716f2892e620e59c03fba9a0a3d0"
+      },
+      {
+        "path": "assets/example-sequence.html",
+        "blob": "070d7e68b127fc01d1c963582c1418ef1124bfee"
+      },
+      {
+        "path": "assets/example-service-blueprint-dark.html",
+        "blob": "67033fb6048cd47ae2cb035d3b3ddc4c3a7fa8d5"
+      },
+      {
+        "path": "assets/example-service-blueprint-full.html",
+        "blob": "38401d9355650fac1f147d4e8a3fb6ec3688d5cf"
+      },
+      {
+        "path": "assets/example-service-blueprint.html",
+        "blob": "fa480e95d36600ea52460903f5463f5484555ecd"
+      },
+      {
+        "path": "assets/example-slopegraph-dark.html",
+        "blob": "0535a9eae6e4e952b62917ac6205f349fb216d34"
+      },
+      {
+        "path": "assets/example-slopegraph-full.html",
+        "blob": "456c19c1bb275aeef643ec5bd7b00700d2650535"
+      },
+      {
+        "path": "assets/example-slopegraph.html",
+        "blob": "88f888af8b94b31f469b92a5de8e14ac6f73a195"
+      },
+      {
+        "path": "assets/example-state-dark.html",
+        "blob": "3f9b0236d62c14cafede9980f0b9ea7c8f185982"
+      },
+      {
+        "path": "assets/example-state-full.html",
+        "blob": "423f24740ae5c2e2b52b23baf4c52dfefc2b5d41"
+      },
+      {
+        "path": "assets/example-state-lifecycle-dark.html",
+        "blob": "b30555ad082facbfff0c882ea897a81b3c3c8150"
+      },
+      {
+        "path": "assets/example-state-lifecycle-full.html",
+        "blob": "48599fdae978349ad56cbc4190dd6c437bdb5f58"
+      },
+      {
+        "path": "assets/example-state-lifecycle.html",
+        "blob": "3c53a1d505a3b81c11cc9a2809463be7d4d4ad73"
+      },
+      {
+        "path": "assets/example-state.html",
+        "blob": "223c40c5bc35fe0e19b2cdcc165df1e07eccbf1d"
+      },
+      {
+        "path": "assets/example-steps-dark.html",
+        "blob": "4a38fe61701ca925f3500f5c2d0ef2e023ff598e"
+      },
+      {
+        "path": "assets/example-steps-full.html",
+        "blob": "84dcb4849f965ba9dba8509ed93de8287e3649d5"
+      },
+      {
+        "path": "assets/example-steps.html",
+        "blob": "28f1a8a4cdecf22124dc09b30a1fc021cda6402c"
+      },
+      {
+        "path": "assets/example-story-map-dark.html",
+        "blob": "2815f1b5dc8c12a621759b3a4873915558536f14"
+      },
+      {
+        "path": "assets/example-story-map-full.html",
+        "blob": "463a28d7bf2dd9cec01bfac30ec9a3bc62c6552c"
+      },
+      {
+        "path": "assets/example-story-map.html",
+        "blob": "b9e960e7d9aed25a089ba7db03f9249b5b75460c"
+      },
+      {
+        "path": "assets/example-streamgraph-dark.html",
+        "blob": "1ae4ad39d908e795d30b10da43f7523443ad919a"
+      },
+      {
+        "path": "assets/example-streamgraph-full.html",
+        "blob": "83372bfc80c727fb9610ac3df86f80c5005284d0"
+      },
+      {
+        "path": "assets/example-streamgraph.html",
+        "blob": "f7d1e9be0abd038d7dcae5bb1b0b2428930942dd"
+      },
+      {
+        "path": "assets/example-swimlane-dark.html",
+        "blob": "2a7a3a8c37b46eea437a112883f9e31687878f66"
+      },
+      {
+        "path": "assets/example-swimlane-full.html",
+        "blob": "106638df7ee3907570986da0468c80bb618c207f"
+      },
+      {
+        "path": "assets/example-swimlane.html",
+        "blob": "45aaa9635ccec074fb8ffa7e2c9ec2c689c4c375"
+      },
+      {
+        "path": "assets/example-timeline-dark.html",
+        "blob": "7b2c140c4cd2d05f12ebec9528b2293cdcad85b0"
+      },
+      {
+        "path": "assets/example-timeline-full.html",
+        "blob": "e0b53484f2d6869cd9c503e5a7618030b30ca28e"
+      },
+      {
+        "path": "assets/example-timeline.html",
+        "blob": "e5399e49da9d9e30e19dfbfbceef32103eae0117"
+      },
+      {
+        "path": "assets/example-tree-block-decomposition-dark.html",
+        "blob": "e90284d7e61e1ba73b6f6d1aa37adb12b8837f75"
+      },
+      {
+        "path": "assets/example-tree-block-decomposition-full.html",
+        "blob": "51390e3187516124fa29ae714646bd2e8a590569"
+      },
+      {
+        "path": "assets/example-tree-block-decomposition.html",
+        "blob": "575d52078c4f0eaf9294e78216e13de8a66da6bf"
+      },
+      {
+        "path": "assets/example-tree-dark.html",
+        "blob": "6cdbedd831986d0f16bc068b595ddab7673c6605"
+      },
+      {
+        "path": "assets/example-tree-full.html",
+        "blob": "fb4e28f239ba3c95dac812e00e0aca37b0c07d2c"
+      },
+      {
+        "path": "assets/example-tree.html",
+        "blob": "e60c59d495f52e9b49e239c38c57293e00a0f087"
+      },
+      {
+        "path": "assets/example-treemap-dark.html",
+        "blob": "635ef35643989dffa6698a7a364d2732c0b217be"
+      },
+      {
+        "path": "assets/example-treemap-full.html",
+        "blob": "0f385bbf7839766a93ed5130ed07627221620bd4"
+      },
+      {
+        "path": "assets/example-treemap.html",
+        "blob": "d04ae8223918c1abbc16ab3a750bd74095ae251f"
+      },
+      {
+        "path": "assets/example-uml-class-dark.html",
+        "blob": "481bae4a477af355d22df19d658d3ab611e87080"
+      },
+      {
+        "path": "assets/example-uml-class-full.html",
+        "blob": "c3716a2d682b137e791da912a59896c808009ab2"
+      },
+      {
+        "path": "assets/example-uml-class.html",
+        "blob": "94013df59239ae6c95fbc83c3cd7d9ecc62628c8"
+      },
+      {
+        "path": "assets/example-unit-grid-dark.html",
+        "blob": "c74d00e13dd2d470ef1f75ad2788d79c1fa05cec"
+      },
+      {
+        "path": "assets/example-unit-grid-full.html",
+        "blob": "66024a181177bb4205e5b8d1ae84d9252fe823ef"
+      },
+      {
+        "path": "assets/example-unit-grid.html",
+        "blob": "af23ff189eb0bd304f2ca6ba92eac15983fcc984"
+      },
+      {
+        "path": "assets/example-venn-dark.html",
+        "blob": "6fa75202f7d5f7395c6d1df9d5e09be70723f480"
+      },
+      {
+        "path": "assets/example-venn-full.html",
+        "blob": "10081997e432de63595cd05856ed2483a62a70ba"
+      },
+      {
+        "path": "assets/example-venn.html",
+        "blob": "ac35a0570ac3912beb4c34a9b364b82015c6c100"
+      },
+      {
+        "path": "assets/example-wardley-dark.html",
+        "blob": "c7c2cfb82bc71ba4d4220afcbd14df4d5d7a69e6"
+      },
+      {
+        "path": "assets/example-wardley-full.html",
+        "blob": "c0523f5d8f420a5f4b55b907e3d2872f9204ea8d"
+      },
+      {
+        "path": "assets/example-wardley.html",
+        "blob": "b7a131c2ac849b1801e7cab07ef3f5478d329007"
+      },
+      {
+        "path": "assets/example-waterfall-dark.html",
+        "blob": "2e7d0275061ccc2264bde342ac936a36fc095808"
+      },
+      {
+        "path": "assets/example-waterfall-full.html",
+        "blob": "9430ced261b08f09096bd49d46ece37059796827"
+      },
+      {
+        "path": "assets/example-waterfall.html",
+        "blob": "528420c4051f0e9a77f3c56a67ef551eec315ff1"
+      },
+      {
+        "path": "assets/icons.html",
+        "blob": "942041f988ec701b978fe71051d1de02dbf3343b"
+      },
+      {
+        "path": "assets/index.html",
+        "blob": "a64a8ff5c25b384cc974b8544ee61dadd3cce1b5"
+      },
+      {
+        "path": "assets/template-dark.html",
+        "blob": "cc2652504cd282ead714ebc3f5c96adc76765ad8"
+      },
+      {
+        "path": "assets/template-full.html",
+        "blob": "07cbe6bd23b539d9f26f190cb0bfcd97c90aab45"
+      },
+      {
+        "path": "assets/template-motion.html",
+        "blob": "0e3449e83fe0c7532b06255be819b063b107077b"
+      },
+      {
+        "path": "assets/template-terminal.html",
+        "blob": "dfd9384e5fd23d1bd82c39a1a724d7db78e665a9"
+      },
+      {
+        "path": "assets/template.html",
+        "blob": "054e5c34961dd79ea48d16fbeadc7f95d7d6ff22"
+      },
+      {
+        "path": "references/animation.md",
+        "blob": "9e36052812b4be014706c9355390073f3c27619b"
+      },
+      {
+        "path": "references/doctor.md",
+        "blob": "28d42280d076ed09c460705c4fb6b04382608901"
+      },
+      {
+        "path": "references/export-registry.md",
+        "blob": "b150f0fb8b0c7a5a0194c40530c7f48aad741596"
+      },
+      {
+        "path": "references/export.md",
+        "blob": "973bd2815905d0dbb926cb0beb006f6e89b8c825"
+      },
+      {
+        "path": "references/import-drawio.md",
+        "blob": "bae48eef8b3ac3acb39fa25f2175b9b8e9413324"
+      },
+      {
+        "path": "references/import-excalidraw.md",
+        "blob": "7ac169520d47cebd358b6e38cab953fa4c8c96aa"
+      },
+      {
+        "path": "references/import-mermaid.md",
+        "blob": "670539b39b0170629b717e8730b0d94700b410e5"
+      },
+      {
+        "path": "references/import-plantuml.md",
+        "blob": "3a334451ec5cd08688bcc5e9c95289a3def84162"
+      },
+      {
+        "path": "references/layout-budget.md",
+        "blob": "f550658012d929515ab1325a8a879aa00950842f"
+      },
+      {
+        "path": "references/onboarding.md",
+        "blob": "84804725a48f384bd02642ba29824eea6ac66ea4"
+      },
+      {
+        "path": "references/output-spec.md",
+        "blob": "26222ff7c60f7e44a23a7470683972f6490741c9"
+      },
+      {
+        "path": "references/primitive-annotation.md",
+        "blob": "3b596cff2be31558f0e3afbffaec3307791606fe"
+      },
+      {
+        "path": "references/primitive-icons.md",
+        "blob": "9a2287c0a863c49f5c8c901f4713418c8fb864e4"
+      },
+      {
+        "path": "references/primitive-sketchy.md",
+        "blob": "a279024571497ffb2549f54b0b8941e3fdf2aff7"
+      },
+      {
+        "path": "references/primitive-terminal.md",
+        "blob": "4d65ab32fe2206ad1e2c3c1cf3cf72df1d78301a"
+      },
+      {
+        "path": "references/primitives-core.md",
+        "blob": "df3c2973af2855791fce1a6430daa22b17d4c762"
+      },
+      {
+        "path": "references/profiles.md",
+        "blob": "ba8dccd9ca327ba7b4c2469fd58c99471f4fc214"
+      },
+      {
+        "path": "references/semantic-patterns.md",
+        "blob": "818617d3f13d15af135a5ef4daae47faf1c9985c"
+      },
+      {
+        "path": "references/style-guide.md",
+        "blob": "4927c1197a0f30e35f52aa821dab307c6b5410bf"
+      },
+      {
+        "path": "references/type-architecture-delta.md",
+        "blob": "e418fb6c75da90a306cf80a2def9aed4dcc2bb50"
+      },
+      {
+        "path": "references/type-architecture.md",
+        "blob": "139082e743dfa692f064897d2a109c35b94e9a56"
+      },
+      {
+        "path": "references/type-axonometric-plan.md",
+        "blob": "e27283dd1daa843652923d9839b367894e640de3"
+      },
+      {
+        "path": "references/type-bar.md",
+        "blob": "3654304041d5127a880ec3156ced2404b03fca73"
+      },
+      {
+        "path": "references/type-data-flow.md",
+        "blob": "dab7447ed6c64dd348350516f74a1a1ee8903096"
+      },
+      {
+        "path": "references/type-db-schema.md",
+        "blob": "e1ab89fd3492720ad7c19d57c2b8a20310c1615b"
+      },
+      {
+        "path": "references/type-dependency.md",
+        "blob": "be004ea8b6c72b38583d09cc9bb122f96c26a128"
+      },
+      {
+        "path": "references/type-deployment.md",
+        "blob": "e757a3aec0ee6fe6b634068cd426e4bb650ae55b"
+      },
+      {
+        "path": "references/type-dp-integration.md",
+        "blob": "6689350715835e80de97c3c39364ef979c4f843f"
+      },
+      {
+        "path": "references/type-dp-security-matrix.md",
+        "blob": "4b099ec3853544e8518644871e15fd8db532374b"
+      },
+      {
+        "path": "references/type-er.md",
+        "blob": "5792e978f77b46ffd6fdfa7936fcea19db55fd6c"
+      },
+      {
+        "path": "references/type-event-modeling.md",
+        "blob": "d9e0421a69cd8709d9ded73facc41c3607084b6e"
+      },
+      {
+        "path": "references/type-exploded.md",
+        "blob": "c7849d8ed3907ba204d350c5dcc7fb66df95703a"
+      },
+      {
+        "path": "references/type-fishbone.md",
+        "blob": "c735730870a6d30224a57f7b370c9dbfdca31778"
+      },
+      {
+        "path": "references/type-flowchart.md",
+        "blob": "1042be73817e1196da5106b5ff41766c132ba817"
+      },
+      {
+        "path": "references/type-gantt.md",
+        "blob": "36594c56cbf7f134dd1d5feb08391195808c72e6"
+      },
+      {
+        "path": "references/type-git-graph.md",
+        "blob": "3e0625def2e0efa8b80e773597edb24c34c16ef8"
+      },
+      {
+        "path": "references/type-heatmap.md",
+        "blob": "bdd3272ead9d1f59800319cb8e2fa9f3178a87c5"
+      },
+      {
+        "path": "references/type-high-level.md",
+        "blob": "1a34c9117e2dcdf6b239cd55024d4cc9feefab80"
+      },
+      {
+        "path": "references/type-it-state.md",
+        "blob": "a1b1cec56fb61cc961c94f25edf80b730da5fe3a"
+      },
+      {
+        "path": "references/type-journey.md",
+        "blob": "cd041a095a2be1504c509fb43075b2db6324796b"
+      },
+      {
+        "path": "references/type-kanban.md",
+        "blob": "5bbec1cfa263ea189d967aa259ab422217568252"
+      },
+      {
+        "path": "references/type-layers.md",
+        "blob": "fb3b436350fc4b2823a53974d35f9b52a30e4d21"
+      },
+      {
+        "path": "references/type-line.md",
+        "blob": "053089f2c64382ee3ff49c32167c612041f4be4c"
+      },
+      {
+        "path": "references/type-loop.md",
+        "blob": "b4b30e32b24bd804ff0d352f9cde28844b1b9aa2"
+      },
+      {
+        "path": "references/type-medallion.md",
+        "blob": "63afec9a4da3e509e7574d123a49f1fd9644bea2"
+      },
+      {
+        "path": "references/type-nested.md",
+        "blob": "ae2fa31ed1eee5dfd363f45526c4f902c970379f"
+      },
+      {
+        "path": "references/type-org-chart.md",
+        "blob": "c22ceaaebdb2839e9ebb9a902137e2c70ec54d77"
+      },
+      {
+        "path": "references/type-polar.md",
+        "blob": "e630b93b4c2ba695bfd49cab19897235ea1e0f6c"
+      },
+      {
+        "path": "references/type-process.md",
+        "blob": "91e28e2105948465549f2990b7aa7d9365c71463"
+      },
+      {
+        "path": "references/type-pyramid.md",
+        "blob": "703f15aa549aa4624514a7ec35b8b38892415507"
+      },
+      {
+        "path": "references/type-quadrant.md",
+        "blob": "186399a6652af01db2a37ccddccd133410eaf0f5"
+      },
+      {
+        "path": "references/type-radar.md",
+        "blob": "a26fea65b2011afb06ff5dbdfa1f0d7ce1842650"
+      },
+      {
+        "path": "references/type-requirement-traceability.md",
+        "blob": "0957317a7557aee9eef8a1659f134706cbf297c7"
+      },
+      {
+        "path": "references/type-sankey.md",
+        "blob": "b801f134be7a10ab2adb244aca2e0d9a1f3d88a0"
+      },
+      {
+        "path": "references/type-sbgn.md",
+        "blob": "21f410605bc9d020ef47fa05ed355b7209471145"
+      },
+      {
+        "path": "references/type-scatter.md",
+        "blob": "8d465688f92c2b7b079b748e7412203490d3940a"
+      },
+      {
+        "path": "references/type-schedule-network.md",
+        "blob": "f0aace84c5b328d9f36e006bb4ea308a9092ac99"
+      },
+      {
+        "path": "references/type-sequence.md",
+        "blob": "0a26f9cb8d9146317ff5f589bbda2ebb8bc0887e"
+      },
+      {
+        "path": "references/type-service-blueprint.md",
+        "blob": "e13899751f37daa7f786608376cf2a1e6558d9e0"
+      },
+      {
+        "path": "references/type-state.md",
+        "blob": "85b8cdda0544368ad79def4279ee6deb6e1e5208"
+      },
+      {
+        "path": "references/type-steps.md",
+        "blob": "784ee1131222e63a501f272793f422654b36d894"
+      },
+      {
+        "path": "references/type-story-map.md",
+        "blob": "391972ca360aa0080f80f8caf984a768344f02ee"
+      },
+      {
+        "path": "references/type-swimlane.md",
+        "blob": "c93183952bc78efeaaba584e8b2e6bc52c727d0a"
+      },
+      {
+        "path": "references/type-timeline.md",
+        "blob": "e0e8d9b65028d9315ceee453570146aad9030894"
+      },
+      {
+        "path": "references/type-tree.md",
+        "blob": "439efd41c11dda59021cb68be70a3b1e6911dbfc"
+      },
+      {
+        "path": "references/type-treemap.md",
+        "blob": "1ed6c5edb756b7c03c0fae1bff722a36551b4f2d"
+      },
+      {
+        "path": "references/type-uml-class.md",
+        "blob": "0c8af2222106f532655b573eed56a0d2ea99f524"
+      },
+      {
+        "path": "references/type-unit-grid.md",
+        "blob": "8b91664c2e62367ba1c35cf4cdf0d42550273f57"
+      },
+      {
+        "path": "references/type-venn.md",
+        "blob": "c93392c25aca21e5d19c97466e59b24161f38868"
+      },
+      {
+        "path": "references/type-wardley.md",
+        "blob": "0b76832640d8af38543675ad8d72a70c5b5ffdfb"
+      },
+      {
+        "path": "references/type-waterfall.md",
+        "blob": "4b702e0248507638422e5f49eeceaf3698bcc8ee"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "5270ecfc40942fc2da652a7a2f3e687fc6851ba3"
+      },
+      {
+        "path": "THIRD_PARTY_LICENSES.md",
+        "blob": "5311158e2621738d0f9f6efa09dc7c7ef05b160a"
+      }
+    ]
+  },
+  {
+    "id": "nestjs",
+    "invocation": "nestjs",
+    "category": "coding",
+    "summary": "Official NestJS 12 app guidance",
+    "reason": "First-party umbrella skill for creating or extending a NestJS 12 app: current docs locations, ESM layout, the module system, and mistakes that still pass tests. Included for provenance, not star count. Sibling skills were not selected.",
+    "requirements": "Reference-first. Files are SKILL.md and references/docs-map.md, the complete regular blobs in plugins/nestjs/skills/nestjs/ at the pin. Sibling skills nestjs-feature, nestjs-auth, nestjs-data, nestjs-testing, and nestjs-production are not included. bin/ and scripts/ were not packaged and were not run. Documented install is npx @nestjs/skills add; that installer was not run. Compatibility: NestJS 12 (@nestjs/core 12.x) on Node.js 20+. Optional @nestjs/observe: npx @nestjs/cli new may add it and it sends nothing until linked; --no-observe skips it. Linking with npx @nestjs/observe link writes a key pair into .env after browser approval. The agent must not write those keys. nest generate is optional. Docs are fetched from https://docs.nestjs.com/ when the agent looks up current APIs. MIT, Copyright (c) 2026-present Kamil Mysliwiec. Upstream says every recipe was run on the released packages; that is an upstream claim, not a trial by this library. runtime_tested is false. Not executed.",
+    "repo": "nestjs/agent-skills",
+    "path": "plugins/nestjs/skills/nestjs",
+    "commit": "bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2",
+    "stars": 170,
+    "observed_at": "2026-11-29 09:27:29 HKT",
+    "stars_evidence": "reports/evidence/2026-11-29/nestjs--agent-skills.json",
+    "source": "https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/plugins/nestjs/skills/nestjs/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/README.md",
+        "https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/plugins/nestjs/skills/nestjs/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README says the skills work with Claude Code, Codex, Cursor, and others, and that npx @nestjs/skills add copies skills into .agents/skills/, which Codex and Cursor read. That installer was not run. Stars 170 observed 2026-11-29 09:27:29 HKT. No library runtime trial."
+    },
+    "installable": false,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "52cd3a5eb4b5006715123c5e209f97bef9fd9ae9"
+      },
+      {
+        "path": "references/docs-map.md",
+        "blob": "64331a3234541c2b272e7098cd3ed70787828244"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "f087cc67c2a7090c9ca8075f9cc663b6be3f4081"
+      }
+    ]
   }
 ]
