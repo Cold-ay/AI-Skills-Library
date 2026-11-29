@@ -1,0 +1,41 @@
+{
+  "source": "findings-2026-11-29",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. The nestjs skill folder blobs were taken from the pinned Git tree. Sibling skills, bin/, and scripts/ were not packaged and were not executed. Upstream 'every recipe was run' is an upstream claim, not a library trial.",
+  "repo": "nestjs/agent-skills",
+  "commit": "bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2",
+  "observed_at_hkt": "2026-11-29 09:27:29 HKT",
+  "stars": 170,
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "mode": "100644",
+      "blob": "52cd3a5eb4b5006715123c5e209f97bef9fd9ae9",
+      "size": 6909
+    },
+    {
+      "path": "references/docs-map.md",
+      "mode": "100644",
+      "blob": "64331a3234541c2b272e7098cd3ed70787828244",
+      "size": 4114
+    }
+  ],
+  "sibling_skill_directories_not_included": [
+    "plugins/nestjs/skills/nestjs",
+    "plugins/nestjs/skills/nestjs-auth",
+    "plugins/nestjs/skills/nestjs-data",
+    "plugins/nestjs/skills/nestjs-feature",
+    "plugins/nestjs/skills/nestjs-production",
+    "plugins/nestjs/skills/nestjs-testing"
+  ],
+  "not_packaged": [
+    "bin/cli.js",
+    "scripts/validate.js"
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "f087cc67c2a7090c9ca8075f9cc663b6be3f4081"
+    }
+  ]
+}

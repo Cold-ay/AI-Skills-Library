@@ -1,0 +1,43 @@
+{
+  "source": "findings-2026-11-29",
+  "note": "Whole-repository star count from the findings. Not re-queried during this land. Selected skill folders were read from the pinned tree. Sibling skills, including choreograph, were not packaged. No installer or script was executed.",
+  "repo": "emilkowalski/skills",
+  "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+  "observed_at_hkt": "2026-11-29 09:26:08 HKT",
+  "stars": 60935,
+  "tree_truncated": false,
+  "review_animations": [
+    {
+      "path": "SKILL.md",
+      "mode": "100644",
+      "blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d",
+      "size": 8309
+    },
+    {
+      "path": "STANDARDS.md",
+      "mode": "100644",
+      "blob": "065db58d4331a93c8efe4ea4e9b5f62b599527dc",
+      "size": 10347
+    }
+  ],
+  "animate": [
+    {
+      "path": "RECIPES.md",
+      "mode": "100644",
+      "blob": "20bc376c15b16541b1e45c94b60b23d73ab59656",
+      "size": 8060
+    },
+    {
+      "path": "SKILL.md",
+      "mode": "100644",
+      "blob": "69338805e0ea1c77d6f4c1987d516f46b1657819",
+      "size": 12122
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+    }
+  ]
+}

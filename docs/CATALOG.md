@@ -1,6 +1,6 @@
 # Curated skills
 
-53 skills across 13 categories. Stars are dated repository observations, not quality scores. Follow each source record for its own observation date, fixed commit and requirements.
+The authoritative catalogue is `catalog/skills.json`. As of the 2026-11-29 land it has 67 skills across 16 categories, including `education-tutoring` and `diagrams-visualization`. The table below began as an earlier human listing and is not a complete index of every round; later entries through 2026-11-15 remain in `catalog/skills.json` and their dated reports. The five 2026-11-29 rows are appended here. Stars are dated repository observations, not quality scores. Follow each source record for its own observation date, fixed commit and requirements.
 
 | Skill | Purpose | Category | Stars | Codex evidence |
 |---|---|---|---:|---|
@@ -57,3 +57,8 @@
 | [expo-native-ui](https://github.com/expo/skills/blob/05754e71d02abe0d2d7a2fb5259ccac41f5ea59c/plugins/expo/skills/expo-native-ui/SKILL.md) | Design native-feeling screens, controls and platform behavior | mobile-app | 3,819 | upstream-claimed |
 | [swiftui-expert](https://github.com/AvdLee/SwiftUI-Agent-Skill/blob/204dba7c67256a8b707ee3fbc5759a824191974f/skills/swiftui-expert-skill/SKILL.md) | Review SwiftUI state, layout, accessibility and rendering behavior | mobile-app | 3,794 | upstream-claimed |
 | [react-native-skills](https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/react-native-skills/SKILL.md) | Audit React Native lists, navigation and animation performance | mobile-app | 33,249 | unknown |
+| [socratic-tutor](https://github.com/janestreet/agent_skills/blob/469868f4489cbdbe178c775a0af05bb6bef63689/socratic-tutor/SKILL.md) | Strict Socratic tutoring loop | education-tutoring | 12,196 | unknown |
+| [review-animations](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/review-animations/SKILL.md) | Review motion against a craft bar | website-ui | 60,935 | unknown |
+| [animate](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animate/SKILL.md) | Build UI motion in a fixed decision order | website-ui | 60,935 | unknown |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/skills/diagram-design/SKILL.md) | Editorial HTML and SVG diagrams | diagrams-visualization | 74,951 | upstream-claimed |
+| [nestjs](https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/plugins/nestjs/skills/nestjs/SKILL.md) | Official NestJS 12 app guidance | coding | 170 | upstream-claimed |

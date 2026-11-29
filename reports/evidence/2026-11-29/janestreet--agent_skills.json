@@ -1,0 +1,23 @@
+{
+  "source": "findings-2026-11-29",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Blob SHAs were read from the pinned Git tree and checked against raw file bytes for SKILL.md and LICENSE.md. No installer, hook, or script was executed.",
+  "repo": "janestreet/agent_skills",
+  "commit": "469868f4489cbdbe178c775a0af05bb6bef63689",
+  "observed_at_hkt": "2026-11-29 09:26:08 HKT",
+  "stars": 12196,
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "mode": "100644",
+      "blob": "93bb7befeb73c41b4354175f9ef765547d4f3506",
+      "size": 5243
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE.md",
+      "blob": "cb7afe58fa6a98b61f7a572e3318b98c28f91955"
+    }
+  ]
+}
