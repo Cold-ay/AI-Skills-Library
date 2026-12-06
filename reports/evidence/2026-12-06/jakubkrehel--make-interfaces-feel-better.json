@@ -1,0 +1,69 @@
+{
+  "source": "findings-2026-12-06",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed instruction blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of 'blob <size>\\\\0' + bytes). Those hashes match the findings list and the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were not in the findings list; they were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "jakubkrehel/make-interfaces-feel-better",
+  "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+  "observed_at_hkt": "2026-12-06 09:29:45–09:30:23 HKT",
+  "stars": 4476,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/make-interfaces-feel-better/SKILL.md",
+      "mode": "100644",
+      "blob": "e47b87b369396655fa6bea7240c17f108ea494d5",
+      "size": 11818
+    },
+    {
+      "path": "agents/openai.yaml",
+      "repo_path": "skills/make-interfaces-feel-better/agents/openai.yaml",
+      "mode": "100644",
+      "blob": "e4ce76ae96b3709bf19bf4603ad8ec3a3666f0eb",
+      "size": 130
+    },
+    {
+      "path": "animations.md",
+      "repo_path": "skills/make-interfaces-feel-better/animations.md",
+      "mode": "100644",
+      "blob": "d319874bb69b596b25c23f9bfcb5a933ab3e4dc0",
+      "size": 12711
+    },
+    {
+      "path": "icons.md",
+      "repo_path": "skills/make-interfaces-feel-better/icons.md",
+      "mode": "100644",
+      "blob": "6bdc0078c08cb6a6c0c2ebd7b4957870d0043554",
+      "size": 2277
+    },
+    {
+      "path": "performance.md",
+      "repo_path": "skills/make-interfaces-feel-better/performance.md",
+      "mode": "100644",
+      "blob": "c12257a2ba29c5f6275dfda77467f688a0339b11",
+      "size": 3046
+    },
+    {
+      "path": "surfaces.md",
+      "repo_path": "skills/make-interfaces-feel-better/surfaces.md",
+      "mode": "100644",
+      "blob": "e66d44cb83ff614d286b06b71fef8084b608d1cf",
+      "size": 7239
+    },
+    {
+      "path": "typography.md",
+      "repo_path": "skills/make-interfaces-feel-better/typography.md",
+      "mode": "100644",
+      "blob": "a9505359425ed0af9c8b6053937e3fa96f1142b2",
+      "size": 4690
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "6a067e906e1346e640a0cda6ed37c5fb793104e4",
+      "size": 1069
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Jakub Krehel"
+}

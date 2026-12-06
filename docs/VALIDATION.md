@@ -104,6 +104,12 @@ The current redesign is local-only and not deployed. It applies the repositoryâ€
 - `python3 skills.py validate` reported 67 skills. `python3 bundles.py list` reported 30 combinations. `python3 -m unittest discover -s tests -v` ran 73 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 10 articles and 67 skill records.
 - No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim.
 
+## Weekly land â€” 2026-12-06
+
+- Added four skills and one category (`planning-specs`). `grilling` is in that category. Three recipe-only combinations were added, and `evidence-led-coding` gained an optional `file-pr` tail. Existing pins and star rows were not rewritten. Five downloadable archives stay unchanged. `runtime_tested` is false on the new records.
+- `python3 skills.py validate` reported 71 skills. `python3 bundles.py list` reported 33 combinations (5 ZIP, 28 recipe only). `python3 -m unittest discover -s tests -v` ran 77 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 11 articles and 71 skill records.
+- No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim. `site/build.py` has no category list; the Planning & specs label is in `site/dist/app.js`.
+
 ### Published GitHub download smoke check
 
 The actual bundled Codex installer subsequently passed network download and installation from the published immutable commit with Python 3.12, using temporary `--dest` directories: Microinteractions (one folder, eight files) and Clear Website Interactions (three folders, 21 files). Every installed file matched the exported source. The initial system-Python archive request was reset by GitHub; the bundled-runtime retry passed. No upstream scripts, personal skill folders or agent task workflows were executed/modified. Machine-readable evidence is in `docs/evidence/codex-native-installer-smoke.json`.

@@ -20,7 +20,8 @@ class Weekly20261129Tests(unittest.TestCase):
             'diagram-design': ('diagrams-visualization', 'cathrynlavery/diagram-design', '795eec47fd376e5dda0b9e056a49520060cd2f13', 74951, 'upstream-claimed', False),
             'nestjs': ('coding', 'nestjs/agent-skills', 'bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2', 170, 'upstream-claimed', False),
         }
-        self.assertEqual(len(skills.catalogue()), 67)
+        # The 2026-12-06 land grew the live catalogue. Exact totals live in test_weekly_2026_12_06.
+        self.assertGreaterEqual(len(skills.catalogue()), 67)
         for ident, (category, repo, commit, stars, status, installable) in expect.items():
             entry = self.entries[ident]
             self.assertEqual(entry['category'], category)
@@ -68,7 +69,8 @@ class Weekly20261129Tests(unittest.TestCase):
             'clear-website-interactions', 'website-interaction-qa', 'evidence-led-coding',
         }
         self.assertTrue(prior.issubset(self.packs))
-        self.assertEqual(len(self.packs), 30)
+        # The 2026-12-06 land added three recipes. Exact totals live in test_weekly_2026_12_06.
+        self.assertGreaterEqual(len(self.packs), 30)
         recipes = {
             'motion-craft-loop': ['animate', 'review-animations'],
             'interaction-spec-to-motion': ['microinteractions', 'animate'],

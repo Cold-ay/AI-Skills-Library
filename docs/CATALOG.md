@@ -1,6 +1,6 @@
 # Curated skills
 
-The authoritative catalogue is `catalog/skills.json`. As of the 2026-11-29 land it has 67 skills across 16 categories, including `education-tutoring` and `diagrams-visualization`. The table below began as an earlier human listing and is not a complete index of every round; later entries through 2026-11-15 remain in `catalog/skills.json` and their dated reports. The five 2026-11-29 rows are appended here. Stars are dated repository observations, not quality scores. Follow each source record for its own observation date, fixed commit and requirements.
+The authoritative catalogue is `catalog/skills.json`. As of the 2026-12-06 land it has 71 skills across 17 categories, including `planning-specs` (Planning & specs: turn a fuzzy idea into settled decisions and specs before code). The 2026-11-29 land had 67 skills across 16 categories, including `education-tutoring` and `diagrams-visualization`. The table below began as an earlier human listing and is not a complete index of every round; later entries through 2026-11-29 remain in `catalog/skills.json` and their dated reports. The four 2026-12-06 rows are appended here. Stars are dated repository observations, not quality scores. Follow each source record for its own observation date, fixed commit and requirements.
 
 | Skill | Purpose | Category | Stars | Codex evidence |
 |---|---|---|---:|---|
@@ -62,3 +62,7 @@ The authoritative catalogue is `catalog/skills.json`. As of the 2026-11-29 land 
 | [animate](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animate/SKILL.md) | Build UI motion in a fixed decision order | website-ui | 60,935 | unknown |
 | [diagram-design](https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/skills/diagram-design/SKILL.md) | Editorial HTML and SVG diagrams | diagrams-visualization | 74,951 | upstream-claimed |
 | [nestjs](https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/plugins/nestjs/skills/nestjs/SKILL.md) | Official NestJS 12 app guidance | coding | 170 | upstream-claimed |
+| [make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md) | Detail-level UI polish review with a verdict | website-ui | 4,476 | unknown |
+| [file-pr](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md) | File a short GitHub pull request on request | coding | 4,543 | upstream-claimed |
+| [grilling](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md) | Stress-test a plan before any code | planning-specs | 340,513 | upstream-claimed |
+| [simple-english](https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/skills/simple-english/SKILL.md) | Plain technical English for docs and replies | writing-communication | 4,811 | upstream-claimed |

@@ -71,6 +71,10 @@ The four-step wizard lets users select Codex/Claude Code and macOS/Linux/Windows
 
 The 2026-11-29 weekly land adds `education-tutoring` (`#library/education-tutoring`) and `diagrams-visualization` (`#library/diagrams-visualization`) to the living category filters. `socratic-tutor` is the tutoring entry. `diagram-design` is the diagrams entry and stays reference-first. `review-animations` and `animate` stay under Website & UI. See the dated weekly report for pins, licenses, and the four new recipes.
 
+## Planning & specs
+
+The 2026-12-06 weekly land adds `planning-specs` (`#library/planning-specs`), labeled Planning & specs. It is for skills that turn a fuzzy idea into settled decisions and specs before code. `grilling` is the entry, and the `grill-me` alias is recorded with it. `grill-to-prd` appears in the combinations purpose filter for that category because `grilling` is a member. Combination records have no category field of their own. `make-interfaces-feel-better` stays under Website & UI. `file-pr` stays under Coding. `simple-english` stays under Writing & communication. `site/build.py` does not keep a category list; the filter labels live in `site/dist/app.js`.
+
 ## Presentations & PPT category
 
 The 2026-11-15 round adds six presentation entries under `#library/presentations`. Summaries and requirements distinguish HTML delivery, native editable PowerPoint objects and image-only PPTX. All six are reference-only: the evidence manifests support source reading through MCP but do not constitute complete installations or new downloadable packs. Three recipes retain one deck-authoring owner and explicit review handoffs. See the dated presentation report for source identities, licensing, model requirements and verification limits.
