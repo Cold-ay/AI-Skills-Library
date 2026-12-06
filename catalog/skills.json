@@ -8107,5 +8107,223 @@
         "blob": "f087cc67c2a7090c9ca8075f9cc663b6be3f4081"
       }
     ]
+  },
+  {
+    "id": "make-interfaces-feel-better",
+    "invocation": "make-interfaces-feel-better",
+    "category": "website-ui",
+    "summary": "Detail-level UI polish review with a verdict",
+    "reason": "A checklist of concrete interface-polish rules with quick and full review modes, a findings table, and a Block / Needs changes / Approve verdict. It is a polish pass on finished UI, narrower than impeccable and taste-skill, and it does not compete with review-animations as a motion-code owner.",
+    "requirements": "Instruction-only folder: SKILL.md, animations.md, icons.md, performance.md, surfaces.md, typography.md, and agents/openai.yaml (7 files). No scripts, hooks, credentials, or network destinations in the pinned folder. The reference files contain no external URLs. Documented install is npx skills add jakubkrehel/make-interfaces-feel-better; that installer was not run. Use it for a final polish pass on finished UI. It is not an art-direction or redesign skill. quick mode caps findings at 5; full mode caps them at 15. Output is a Severity / Location / Before / After / Why table, rejected candidates, verification, and a Block / Needs changes / Approve verdict. It edits UI code only when asked to fix, and only in the project's existing styling system. A browser Animations panel is needed for the 10% speed motion check; without it, mark motion Not verified. MIT, Copyright (c) 2026 Jakub Krehel. Stars 4476 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot, so no star-change figure. Codex support is unknown. Not executed.",
+    "repo": "jakubkrehel/make-interfaces-feel-better",
+    "path": "skills/make-interfaces-feel-better",
+    "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+    "stars": 4476,
+    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "stars_evidence": "reports/evidence/2026-12-06/jakubkrehel--make-interfaces-feel-better.json",
+    "source": "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/LICENSE"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/README.md",
+        "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
+        "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/AGENTS.md"
+      ],
+      "runtime_tested": false,
+      "note": "The README does not name Codex. The folder ships agents/openai.yaml (UI metadata), and AGENTS.md gives Codex maintainer guidance for editing the repo. That is format evidence, not a support claim. Stars 4476 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot. Static reading only; the npx installer was not run."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "e47b87b369396655fa6bea7240c17f108ea494d5"
+      },
+      {
+        "path": "animations.md",
+        "blob": "d319874bb69b596b25c23f9bfcb5a933ab3e4dc0"
+      },
+      {
+        "path": "icons.md",
+        "blob": "6bdc0078c08cb6a6c0c2ebd7b4957870d0043554"
+      },
+      {
+        "path": "performance.md",
+        "blob": "c12257a2ba29c5f6275dfda77467f688a0339b11"
+      },
+      {
+        "path": "surfaces.md",
+        "blob": "e66d44cb83ff614d286b06b71fef8084b608d1cf"
+      },
+      {
+        "path": "typography.md",
+        "blob": "a9505359425ed0af9c8b6053937e3fa96f1142b2"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "blob": "e4ce76ae96b3709bf19bf4603ad8ec3a3666f0eb"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "6a067e906e1346e640a0cda6ed37c5fb793104e4"
+      }
+    ]
+  },
+  {
+    "id": "file-pr",
+    "invocation": "file-pr",
+    "category": "coding",
+    "summary": "File a short GitHub pull request on request",
+    "reason": "A self-contained, instruction-only pull-request writing skill. The catalogue had CI-fix and review skills and no PR-authoring skill. Only this file is included.",
+    "requirements": "Single file: SKILL.md. Do not bundle the other tstack skills (full-send, babysit-pr, council, sol-loop). leaving-pr-comments was read and is not packaged; use it only if a follow-up PR comment is needed, and it is not part of this entry. Documented install is git clone https://github.com/t3dotgg/tstack, then copy skills into ~/.codex/skills/ or ~/.claude/skills/. Copying only skills/file-pr/ is enough for this entry. That copy was not run as an installer. It opens a real, non-draft GitHub pull request, and only when the user asks to file, open, or create a PR. It needs an authenticated GitHub CLI (gh). If gh pr create fails because the GraphQL rate limit is used up, it falls back to gh api repos/<owner>/<repo>/pulls. It sends no data to destinations other than GitHub. Check the title and body for secrets before submitting. MIT, Copyright (c) 2026 Theo Browne. Stars 4543 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot, so no star-change figure. The repository was created 2026-10-24. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "t3dotgg/tstack",
+    "path": "skills/file-pr",
+    "commit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+    "stars": 4543,
+    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "stars_evidence": "reports/evidence/2026-12-06/t3dotgg--tstack.json",
+    "source": "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/README.md",
+        "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README: they work in Claude Code and Codex, with a ~/.codex/skills/ copy command. That copy was not run. Stars 4543 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "322710527cce9e65535d236294ef62da481fcbf5"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "eccbd9f1c676d8cbb191a5064c48118492b74125"
+      }
+    ]
+  },
+  {
+    "id": "grilling",
+    "invocation": "grilling",
+    "category": "planning-specs",
+    "summary": "Stress-test a plan before any code",
+    "reason": "Interviews the user to settle a plan, decision, or design before code is written. It complements socratic-tutor, which teaches the user; this skill interrogates the user's plan. Partly resolves the 2026-11-29 mattpocock expansion defer. Filed under planning-specs. The grill-me alias is noted and pinned beside this folder.",
+    "requirements": "Instruction-only grilling folder: SKILL.md and agents/openai.yaml. Alias grill-me lives in the sibling folder skills/productivity/grill-me (SKILL.md blob 3947ff9c4ad980d14fc07fccbf659d47c114e81d, 157 bytes, disable-model-invocation: true, body is Call the Skill tool with grilling; agents/openai.yaml blob 4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b, 137 bytes). grill-me depends on grilling. Ship both folders together. skills.py install roots at skills/productivity/grilling and copies only that folder: a sibling path would be ../grill-me, which safe_path rejects, and files[] must include a path named SKILL.md. Copy skills/productivity/grill-me from the same pin when the alias name is needed. The documented whole-plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock; or claude plugin install mattpocock-skills@claude-plugins-official) was not run. Markdown only. No scripts, hooks, or credentials. Fact lookup asks for a fresh-context sub-agent and degrades to the main agent otherwise; that path was not tested. Do not act until the user confirms shared understanding. MIT, Copyright (c) 2026 Matt Pocock. Whole-repo stars 340513 observed 2026-12-06 09:29:45–09:30:23 HKT. Star change +40447 versus the catalogue's prior snapshot of this same repository (300066, observed 2026-10-22); existing catalogue rows were not rewritten. Category is planning-specs: a pre-code decision interview, not a PM artefact and not implementation. The grill-me alias folder is shipped with this entry as described above. Codex support is upstream-claimed. Not executed.",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grilling",
+    "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "stars": 340513,
+    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "stars_evidence": "reports/evidence/2026-12-06/mattpocock--skills.json",
+    "source": "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/LICENSE",
+      "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/README.md"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/README.md",
+        "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "The README has a Codex plugin section. That is the same evidence basis as the catalogued handoff. The plugin install was not run. Whole-repo stars 340513 observed 2026-12-06 09:29:45–09:30:23 HKT. Existing mattpocock rows stay at their 2026-10-22 count. Static reading only."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "692b3210bcb2cfc964038c543634898fd20fe0ae"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "blob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499"
+      }
+    ]
+  },
+  {
+    "id": "simple-english",
+    "invocation": "simple-english",
+    "category": "writing-communication",
+    "summary": "Plain technical English for docs and replies",
+    "reason": "Writes or rewrites technical docs in plain English from Simplified Technical English rules. Distinct from humanizer, which removes AI tells, and from clear-communication, which structures messages. The catalogue had no technical-docs plain-language skill.",
+    "requirements": "Skill folder only: SKILL.md, references/rule-catalog.md, references/strict-vocabulary.md, references/use-cases.md, and references/word-swaps.md (5 files). Skill folder only. The Codex plugin session hook under src/hooks/ is a separate install and is not shipped. The Claude output style output-styles/simple-english.md is not shipped. Neither was run. Documented install npx skills add AminBlg/SimpleEnglish was not run. Plain mode is the default. Strict mode (full STE dictionary discipline) applies only when the user names STE or compliance. CHECK mode reports rule violations. It also changes the agent's chat-reply style: answer first, no em-dashes, no filler. Unsuitable for marketing copy or brand writing, because the rules delete persuasion. The official ASD-STE100 dictionary is copyrighted by ASD and is not reproduced here; strict-vocabulary.md paraphrases rules and common rulings only. An upstream README benchmark claim is not a result of this library. MIT, Copyright (c) 2026 AminBlg. Frontmatter also says license: MIT. Stars 4811 in lane 1 at about 2026-12-06 09:21:57 HKT. No earlier snapshot, so no star-change figure. The default-branch pin last commit is 2026-11-11 01:18:13 HKT; search pushed_at was 2026-12-03 and that other ref was not inspected. Codex support is upstream-claimed. Not executed.",
+    "repo": "AminBlg/SimpleEnglish",
+    "path": "skills/simple-english",
+    "commit": "300432a9e4c473229a7049ab61b8ca2522d9214c",
+    "stars": 4811,
+    "observed_at": "2026-12-06 09:21:57 HKT",
+    "stars_evidence": "reports/evidence/2026-12-06/AminBlg--SimpleEnglish.json",
+    "source": "https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/skills/simple-english/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/README.md",
+        "https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/skills/simple-english/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README: works in every agent that reads the Agent Skills standard, including OpenAI Codex, plus a Codex plugin section. SKILL.md compatibility lists claude-code, cursor, codex, gemini-cli, and opencode. The plugin and npx installer were not run. Stars 4811 from lane 1 at about 2026-12-06 09:21:57 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "ac85b28d6a8ab3b946a4f11c29ef056ee4c61df2"
+      },
+      {
+        "path": "references/rule-catalog.md",
+        "blob": "23fd3b823e529b2e2c3f134dd51bf6e2056c88d3"
+      },
+      {
+        "path": "references/strict-vocabulary.md",
+        "blob": "2233a6da3b35c3e6845722496644e6d555b66b7f"
+      },
+      {
+        "path": "references/use-cases.md",
+        "blob": "10b2862740a57f3b091a8c7ff7e5399d548dea18"
+      },
+      {
+        "path": "references/word-swaps.md",
+        "blob": "5747f6cb58c029c52b09620f2212acd3ae843336"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "e3dd42a3e6dc3ba07a742a83d27b5377a719e814"
+      }
+    ]
   }
 ]

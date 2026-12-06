@@ -1,0 +1,52 @@
+{
+  "source": "findings-2026-12-06",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed instruction blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of 'blob <size>\\\\0' + bytes). Those hashes match the findings list and the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were not in the findings list; they were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed. Catalogue files[] is the grilling folder only. grill-me is the alias dependency and is recorded here. A sibling ../grill-me path is not a safe files[] path under skills/productivity/grilling, and validate() requires a file named SKILL.md. Copy both folders from the pin. Existing handoff, tdd, and diagnosing-bugs rows were not re-pinned.",
+  "repo": "mattpocock/skills",
+  "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+  "observed_at_hkt": "2026-12-06 09:29:45–09:30:23 HKT",
+  "stars": 340513,
+  "prior_catalogue_stars": 300066,
+  "prior_observed_at": "2026-10-22",
+  "star_change": 40447,
+  "tree_truncated": false,
+  "grilling": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/productivity/grilling/SKILL.md",
+      "mode": "100644",
+      "blob": "692b3210bcb2cfc964038c543634898fd20fe0ae",
+      "size": 1899
+    },
+    {
+      "path": "agents/openai.yaml",
+      "repo_path": "skills/productivity/grilling/agents/openai.yaml",
+      "mode": "100644",
+      "blob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+      "size": 113
+    }
+  ],
+  "grill_me": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/productivity/grill-me/SKILL.md",
+      "mode": "100644",
+      "blob": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "size": 157
+    },
+    {
+      "path": "agents/openai.yaml",
+      "repo_path": "skills/productivity/grill-me/agents/openai.yaml",
+      "mode": "100644",
+      "blob": "4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b",
+      "size": 137
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "size": 1068
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Matt Pocock"
+}

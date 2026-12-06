@@ -1,0 +1,99 @@
+{
+  "source": "findings-2026-12-06",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed instruction blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of 'blob <size>\\\\0' + bytes). Those hashes match the findings list and the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were not in the findings list; they were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed. Only skills/file-pr/SKILL.md is packaged. Other skill folders at this pin are listed under not_packaged and were not installed.",
+  "repo": "t3dotgg/tstack",
+  "commit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+  "observed_at_hkt": "2026-12-06 09:29:45–09:30:23 HKT",
+  "stars": 4543,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/file-pr/SKILL.md",
+      "mode": "100644",
+      "blob": "322710527cce9e65535d236294ef62da481fcbf5",
+      "size": 2818
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "eccbd9f1c676d8cbb191a5064c48118492b74125",
+      "size": 1068
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Theo Browne",
+  "not_packaged": [
+    {
+      "path": "skills/babysit-pr/SKILL.md",
+      "blob": "f22b14ae0a0e7b5470f88eebb47d70431d52156b",
+      "size": 5509
+    },
+    {
+      "path": "skills/babysit-pr/scripts/pr-wait",
+      "blob": "33d45e5e3828e8dd9f159aee98b8974ebeb56098",
+      "size": 24724
+    },
+    {
+      "path": "skills/catch-up/SKILL.md",
+      "blob": "f45647c90873a650991c5149ca320f3a5f2c9a50",
+      "size": 3524
+    },
+    {
+      "path": "skills/council/SKILL.md",
+      "blob": "16ca915a50160da9beaffd2184ac2b7e0929e5c6",
+      "size": 2852
+    },
+    {
+      "path": "skills/full-send/SKILL.md",
+      "blob": "a985e1c58cf20b55fae0a283fc6412489cdc7895",
+      "size": 5807
+    },
+    {
+      "path": "skills/full-send/agents/openai.yaml",
+      "blob": "93a19aae4e566b531b95b7aed37df7c3d5c8313e",
+      "size": 205
+    },
+    {
+      "path": "skills/full-stop/SKILL.md",
+      "blob": "9ea773794a5667e83343fba1002ae5abf94c1878",
+      "size": 2209
+    },
+    {
+      "path": "skills/full-stop/agents/openai.yaml",
+      "blob": "fe4b5e7605ef9f69690fcaee2018b593de734a30",
+      "size": 184
+    },
+    {
+      "path": "skills/leaving-pr-comments/SKILL.md",
+      "blob": "f3caed6ee01270cb15be17c113c034545c20aba3",
+      "size": 1868
+    },
+    {
+      "path": "skills/leaving-pr-comments/agents/openai.yaml",
+      "blob": "aea24ef867ffc43b64141740dc1a0e2afd74e17c",
+      "size": 198
+    },
+    {
+      "path": "skills/modernize/SKILL.md",
+      "blob": "3ace16d4629f936a83a2ec359ac5dc7b0bf318c0",
+      "size": 4520
+    },
+    {
+      "path": "skills/modernize/agents/openai.yaml",
+      "blob": "c2e52704b2365490c491fdb023baec20aa7e9d36",
+      "size": 263
+    },
+    {
+      "path": "skills/sol-loop/SKILL.md",
+      "blob": "dd77915ae8845e3313a09d66d79ad8161a0a9049",
+      "size": 5616
+    },
+    {
+      "path": "skills/takeover/SKILL.md",
+      "blob": "17805d62d097569feb33917afcacdb7207828672",
+      "size": 2064
+    }
+  ]
+}

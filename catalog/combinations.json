@@ -526,7 +526,8 @@
     "skills": [
       "test-driven-development",
       "receiving-code-review",
-      "verification-before-completion"
+      "verification-before-completion",
+      "file-pr"
     ],
     "stages": [
       {
@@ -543,12 +544,17 @@
         "skill": "verification-before-completion",
         "title": "Verify completion",
         "task": "Run the commands that demonstrate the requested outcome and report failures and unrun checks."
+      },
+      {
+        "skill": "file-pr",
+        "title": "Optionally file a pull request",
+        "task": "Optional tail, not a required stage. Run only when the user asked for a pull request and verification-before-completion has stated a real status. If that status is a failure, stop and do not file. Check for an existing PR, review the diff against base, write a problem-first title and description, and add a Verification section that quotes the verification record (exact commands, observed output summary, exit codes, and status), or write Tests kept: none and show the proof. Do not state any result that is not in the verification record."
       }
     ],
-    "requirements": "Reviewed upstream Superpowers setup and an existing project test toolchain. Recipe only: no full plugin, hooks or test runner are bundled.",
-    "conflicts": "User and project decisions override upstream rewrite/delete or always-test mandates. Review must not silently change the approved scope. A passing test alone does not prove a deployment or a UI flow works.",
+    "requirements": "Reviewed upstream Superpowers setup and an existing project test toolchain. Recipe only: no full plugin, hooks or test runner are bundled. Optional tail only, not a required stage and not a prerequisite of this combo: file-pr, on the same terms as verify-then-file-pr. Run it only when the user asked for a pull request. An authenticated GitHub CLI (gh) is required for that tail only. file-pr opens a real, non-draft PR and can fall back to gh api repos/<owner>/<repo>/pulls when GraphQL is rate-limited. If verification shows a failure, stop and do not file. Static-reviewed only.",
+    "conflicts": "User and project decisions override upstream rewrite/delete or always-test mandates. Review must not silently change the approved scope. A passing test alone does not prove a deployment or a UI flow works. Optional file-pr tail owns the PR text and must not state any result that is not in the verification record. file-pr adds a model/harness attribution line; repository title conventions win where they conflict. Do not pull in tstack full-send or babysit-pr. Resolver for the tail: verification until a real status exists, then file-pr only if the user asked.",
     "downloadable": false,
-    "compatibility": "Static workflow proposal; no end-to-end Codex or Claude Code runtime test.",
+    "compatibility": "Static workflow proposal; no end-to-end Codex or Claude Code runtime test. The file-pr tail is an optional improvement (static-reviewed only), not a required stage.",
     "licenses": {}
   },
   {
@@ -876,6 +882,84 @@
     "conflicts": "nestjs owns framework layout, ESM and dependency-injection pitfalls, and Nest-specific correctness. verification-before-completion owns the completion gate and must not start new Nest feature design. Do not also load test-driven-development or tdd. Do not treat nestjs-testing as a member. Resolver: nestjs until the change set is ready to verify, then verification-before-completion.",
     "downloadable": false,
     "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. nestjs Codex support is upstream-claimed. verification-before-completion stays as already catalogued.",
+    "licenses": {}
+  },
+  {
+    "id": "grill-to-prd",
+    "title": "Grill to PRD",
+    "summary": "Turn a fuzzy product idea into settled decisions, then write the stakeholder PRD from those decisions.",
+    "skills": [
+      "grilling",
+      "deliver-prd"
+    ],
+    "stages": [
+      {
+        "skill": "grilling",
+        "title": "Settle the decisions",
+        "task": "Interview the user in rounds over a design tree, one numbered frontier per round with a recommended answer each. Stop only when the frontier is empty and the user confirms shared understanding. Do not act on the decisions until the user confirms. Hand off the confirmed decision log: every question asked, the user's answer (or the accepted recommendation), and any facts looked up during the interview, plus the user's explicit shared-understanding confirmation. No confirmation means no stage 2."
+      },
+      {
+        "skill": "deliver-prd",
+        "title": "Write the PRD from confirmed decisions",
+        "task": "Write the stakeholder PRD from the confirmed decision log. Do not reopen or invent decisions. Any gap found while drafting goes back to grilling as one more round, not a guess in the PRD."
+      }
+    ],
+    "requirements": "None beyond a chat host. grilling asks the agent to find facts with a fresh-context sub-agent. A host without sub-agents is optional-degraded (the main agent looks facts up), not a hidden dependency; that path is not tested. grill-me is a manual alias that only calls grilling, so ship both folders together. grilling: https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md (mattpocock/skills @ f72828b1963140a33111a18bb3c4c64ebac305bc, blob 692b3210bcb2cfc964038c543634898fd20fe0ae). deliver-prd: https://github.com/product-on-purpose/pm-skills/tree/f943d9589bfe9db06fac2641f9740987ff9b3aee/skills/deliver-prd (product-on-purpose/pm-skills @ f943d9589bfe9db06fac2641f9740987ff9b3aee). MIT, Copyright (c) 2026 Matt Pocock, for grilling. deliver-prd is Apache-2.0 per the catalogue. Filed under planning-specs because grilling is in that category. Combination records have no category field; the site purpose filter includes this recipe when any member matches, so it also appears under product-management through deliver-prd. Evidence in the grilling skill: design tree, frontier rounds, finding facts is the agent's job, and do not act until the user confirms. Existing catalogue combos validated-learning-to-prd and prd-to-tdd show deliver-prd as a downstream document owner. Static-reviewed only. Recipe only; no ZIP. No end-to-end runtime test.",
+    "conflicts": "grilling owns the decisions and must not act on them (its own rule: do not act on it until the user confirms). deliver-prd owns document structure and wording and must not reopen or invent decisions; any gap found while drafting goes back to grilling as one more round, not a guess in the PRD. Resolver: grilling until confirmation, then deliver-prd. Do not also load socratic-tutor on the same session: it teaches the user, grilling interrogates the user's plan, and two interview drivers would compete for the turn. This sits in front of prd-to-tdd and prd-to-editorial-diagrams.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP.",
+    "licenses": {}
+  },
+  {
+    "id": "verify-then-file-pr",
+    "title": "Verify then file PR",
+    "summary": "When the user asks for a pull request, prove the change with fresh command output, then file a short PR whose Verification section quotes that proof.",
+    "skills": [
+      "verification-before-completion",
+      "file-pr"
+    ],
+    "stages": [
+      {
+        "skill": "verification-before-completion",
+        "title": "Prove the claim",
+        "task": "Identify the command that proves the claim, run it fresh, read the full output and exit code, and state the real status. Hand off the verification record: exact commands, their observed output summary and exit codes, and the resulting status (pass, or the real failure). If this stage shows a failure, stop: do not file."
+      },
+      {
+        "skill": "file-pr",
+        "title": "File the pull request",
+        "task": "Run only when the user asked for a pull request. Check for an existing PR, review the diff against base, write a problem-first title and description, and add the Verification section that quotes the verification record, or write Tests kept: none and show the proof. Do not state any result that is not in the verification record."
+      }
+    ],
+    "requirements": "A git repo with a branch to file from. Required for stage 2: an authenticated GitHub CLI (gh). file-pr opens a real, non-draft PR and can fall back to gh api repos/<owner>/<repo>/pulls when GraphQL is rate-limited. Run stage 2 only when the user asked for a PR. Stage 1 needs only the project's own test or build commands. No other service. verification-before-completion: https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/verification-before-completion/SKILL.md (obra/superpowers @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b). file-pr: https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md (t3dotgg/tstack @ 1a1d7b076a633d31a33b2f3b984b7f9a9351246d, blob 322710527cce9e65535d236294ef62da481fcbf5). Both are MIT. file-pr Codex support is upstream-claimed. verification-before-completion stays as catalogued. Evidence: verification-before-completion says to use it before committing or creating PRs, and no completion claims without fresh verification evidence. file-pr says to include a Verification section, or Tests kept: none with the proof shown. Static-reviewed only. Recipe only; no ZIP. Service-dependent workflows stay recipes.",
+    "conflicts": "verification-before-completion owns the pass/fail claim. file-pr owns the PR text and must not state any result that is not in the verification record. file-pr also adds a model/harness attribution line; repos with their own PR template win where they conflict (repository convention first, per file-pr's follow the repository's title conventions). Do not pull in tstack's full-send or babysit-pr: they merge PRs or run a script and are out of scope. Resolver: verification until a real status exists, then file-pr.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP.",
+    "licenses": {}
+  },
+  {
+    "id": "interaction-spec-to-polish-review",
+    "title": "Interaction spec to polish review",
+    "summary": "Specify a component's interaction states and feedback, build it, then run a bounded detail-polish review with a verdict.",
+    "skills": [
+      "microinteractions",
+      "make-interfaces-feel-better"
+    ],
+    "stages": [
+      {
+        "skill": "microinteractions",
+        "title": "Specify the interaction",
+        "task": "Define trigger, rules, feedback, and states for the component. Hand off the interaction spec (states list: hover, focus, active, loading, empty, error; feedback per state). The build is the agent's normal implementation and is not an extra skill. That build hands the implemented component plus the spec to the review as the review scope, so every state in the spec is walked."
+      },
+      {
+        "skill": "make-interfaces-feel-better",
+        "title": "Review polish and give a verdict",
+        "task": "Review the implemented component in quick (cap 5) or full (cap 15) mode across typography, surfaces, animations, icons, and performance. Output the findings table, rejected candidates, verification, and a Block / Needs changes / Approve verdict. Walk every state in the spec. Express fixes in the project's existing styling system."
+      }
+    ],
+    "requirements": "A web UI codebase. A browser with an Animations panel is needed for the skill's 10%-speed motion check; without it, the reviewer must mark motion Not verified (the skill requires that label). No account or paid service. The combination file's stage order is microinteractions, then the agent's normal implementation with no extra skill, then make-interfaces-feel-better. This recipe records two catalogue stages because a stage must name a catalogued skill. The build is the handoff between them, not a member. microinteractions: https://github.com/wondelai/skills/tree/d8d5d75f83da9f16d8aad5bab5f5b341a4770a30/microinteractions (wondelai/skills @ d8d5d75f83da9f16d8aad5bab5f5b341a4770a30). make-interfaces-feel-better: https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md (jakubkrehel/make-interfaces-feel-better @ 7e2fab591128e6d41fa03e04f4a4926136c0b3cf, blob e47b87b369396655fa6bea7240c17f108ea494d5). Both are MIT and instruction-only. The 7-file manifest is pinned. Codex for make-interfaces-feel-better is unknown. Catalogue microinteractions summary: design button feedback and interaction states. Existing combos clear-website-interactions and website-interaction-qa use microinteractions as a spec stage. Static-reviewed only. Recipe only; no ZIP.",
+    "conflicts": "microinteractions owns what each interaction does. make-interfaces-feel-better owns detail-level polish and the verdict, and must express fixes in the project's existing styling system (its own rule: never introduce a second styling system). If its motion-restraint rule flags motion the spec asked for, it records a finding; the spec owner decides. Do not combine with review-animations on the same motion code: both review motion and give overlapping press-scale guidance, so pick one motion reviewer. If motion-craft-loop already owns the motion, scope this review's Animations category as Not reviewed (owned by review-animations). Do not stack it under a full design director such as impeccable or taste-skill in the same pass; it is a polish reviewer, not art direction. Resolver: spec owner for behaviour, polish reviewer for the verdict. This complements website-interaction-qa, which tests behaviour; this recipe reviews polish.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. make-interfaces-feel-better Codex support is unknown. microinteractions stays as already catalogued.",
     "licenses": {}
   }
 ]

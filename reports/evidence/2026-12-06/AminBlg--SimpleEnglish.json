@@ -1,0 +1,93 @@
+{
+  "source": "findings-2026-12-06",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed instruction blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of 'blob <size>\\\\0' + bytes). Those hashes match the findings list and the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were not in the findings list; they were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed. Packaged files are the skill folder only. src/hooks/ and output-styles/ were listed from the tree and were not downloaded for execution and are not in files[]. Reference paths in the catalogue are references/<file>, matching the pin; the findings bullets name those files without the references/ prefix.",
+  "repo": "AminBlg/SimpleEnglish",
+  "commit": "300432a9e4c473229a7049ab61b8ca2522d9214c",
+  "observed_at_hkt": "2026-12-06 09:21:57 HKT",
+  "stars": 4811,
+  "star_change": "no earlier snapshot",
+  "stars_source": "lane 1 repository search at about 2026-12-06 09:21:57 HKT, not a follow-up GET /repos snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/simple-english/SKILL.md",
+      "mode": "100644",
+      "blob": "ac85b28d6a8ab3b946a4f11c29ef056ee4c61df2",
+      "size": 7910
+    },
+    {
+      "path": "references/rule-catalog.md",
+      "repo_path": "skills/simple-english/references/rule-catalog.md",
+      "mode": "100644",
+      "blob": "23fd3b823e529b2e2c3f134dd51bf6e2056c88d3",
+      "size": 9959
+    },
+    {
+      "path": "references/strict-vocabulary.md",
+      "repo_path": "skills/simple-english/references/strict-vocabulary.md",
+      "mode": "100644",
+      "blob": "2233a6da3b35c3e6845722496644e6d555b66b7f",
+      "size": 5000
+    },
+    {
+      "path": "references/use-cases.md",
+      "repo_path": "skills/simple-english/references/use-cases.md",
+      "mode": "100644",
+      "blob": "10b2862740a57f3b091a8c7ff7e5399d548dea18",
+      "size": 3653
+    },
+    {
+      "path": "references/word-swaps.md",
+      "repo_path": "skills/simple-english/references/word-swaps.md",
+      "mode": "100644",
+      "blob": "5747f6cb58c029c52b09620f2212acd3ae843336",
+      "size": 2501
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "e3dd42a3e6dc3ba07a742a83d27b5377a719e814",
+      "size": 1064
+    }
+  ],
+  "copyright": "Copyright (c) 2026 AminBlg",
+  "not_packaged": [
+    {
+      "path": "output-styles/simple-english.md",
+      "blob": "f65393ce14deb820ebdebc69b1e043dabd317fdf",
+      "size": 3573
+    },
+    {
+      "path": "src/hooks/README.md",
+      "blob": "5f95db74fcba11eda161e1ab6ac87e2b81ca726f",
+      "size": 3828
+    },
+    {
+      "path": "src/hooks/lint_hook.py",
+      "blob": "d129a65e7162be11a1fc3a687c761737569b661b",
+      "size": 4972
+    },
+    {
+      "path": "src/hooks/package.json",
+      "blob": "5bbefffbabee392d1855491b84dc0a716b6a3bf2",
+      "size": 25
+    },
+    {
+      "path": "src/hooks/simple-english-activate.js",
+      "blob": "e66c5275854d5206875ce64c94edde22f8e1721c",
+      "size": 2947
+    },
+    {
+      "path": "src/hooks/simple-english-activate.test.js",
+      "blob": "83ffe91a0d788e15ab794a25411c0068d1faada5",
+      "size": 4587
+    },
+    {
+      "path": "src/hooks/test_lint_hook.py",
+      "blob": "913be8fd88019a25370ee4980da99e8cea636784",
+      "size": 5637
+    }
+  ]
+}
