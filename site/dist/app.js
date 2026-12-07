@@ -1,7 +1,7 @@
 'use strict';
-const {skills,posts,combinations,downloads,mcpGuide,bridgePackages=[],codexInstaller}=window.AI_SKILL_LIBRARY;
+const {skills,posts,combinations,downloads,mcpGuide,bridgePackages=[],codexInstaller,browserIndexHash}=window.AI_SKILL_LIBRARY;
 const names={'presentations':'Presentations & PPT','website-ui':'Website & UI','mobile-app':'Mobile app design','video':'Video & storytelling','coding':'Coding','token-context':'Token & context','research-automation':'Research & automation','skill-engineering':'Skill engineering','writing-editing':'Writing & editing','product-management':'Product management','electronics-eda':'Electronics & EDA','mobile-release':'Mobile release','game-development':'Game development','writing-communication':'Writing & communication','education-tutoring':'Education & tutoring','diagrams-visualization':'Diagrams & visualization','planning-specs':'Planning & specs'};
-const {sortLabels,normalizeSort,sortSkills,matchesPurpose,mcpSetupPlan,bridgePlan,codexInstallPlan}=window.AI_SKILL_UI;
+const {sortLabels,normalizeSort,sortSkills,matchesPurpose,mcpSetupPlan,bridgePlan,codexInstallPlan,agentPromptLink}=window.AI_SKILL_UI;
 const statuses={'verified-static':'Official static evidence','upstream-claimed':'Upstream claims support','unknown':'Unknown compatibility'};
 const $=s=>document.querySelector(s);
 if($('#mcp-guide'))$('#mcp-guide').innerHTML=mcpGuide||'';
@@ -20,18 +20,95 @@ for(const category of categories){const name=names[category]||category,short=sho
 let postFilter='All';
 function renderPosts(){const query=$('#report-search').value.trim().toLowerCase();const found=posts.filter(p=>(postFilter==='All'||p.category===postFilter)&&JSON.stringify([p.title,p.excerpt,p.markdown]).toLowerCase().includes(query));$('#posts').replaceChildren();$('#report-empty').hidden=!!found.length;for(const p of found){const row=link('#article/'+p.slug,'','post-row');const icon=el('div','post-icon'+(p.category==='Discovery'?' discovery':''),p.category==='Discovery'?'↗':'10');icon.setAttribute('aria-hidden','true');icon.append(el('small','',p.category==='Discovery'?'Discovery':'Design review'));const info=el('div','post-info');const meta=el('div','meta');meta.append(el('span','tag',p.category),el('span','',p.date+' / '+p.readTime+' min read'));info.append(meta,el('h3','post-title',p.title),el('p','',p.excerpt));row.append(icon,info,el('span','post-arrow','↗'));$('#posts').append(row);}}
 $('#report-search').addEventListener('input',renderPosts);$('#post-filters').addEventListener('click',e=>{const button=e.target.closest('[data-post-filter]');if(!button)return;postFilter=button.dataset.postFilter;for(const b of $('#post-filters').querySelectorAll('button')){b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',b===button?'true':'false');}renderPosts();});
-function codexInstallButton(kind,id){const plan=codexInstallPlan(codexInstaller,kind,id,'user');if(!plan)return null;const button=el('button','button small codex-install-action','Install with Codex');button.type='button';button.title='Copy a pinned request to paste into Codex; clicking does not install.';button.setAttribute('aria-label','Copy Codex installer request for '+id);button.addEventListener('click',()=>copy(plan.request,button));return button;}
-function skillCard(s,heading='h2'){const card=el('article','skill-card');const top=el('div','card-top');top.append(el('span','tag',names[s.category]||s.category),el('span','','☆ '+s.stars.toLocaleString('en-US')));card.append(top,el(heading,'',s.id),el('p','',s.summary),el('span','badge '+s.codex.status,statuses[s.codex.status]));const details=el('details');details.append(el('summary','','Evidence & installation'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Stars observed '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);actions.append(link('#install/skill/'+s.id,bridgePackages.some(p=>p.kind==='skill'&&p.id===s.id)?'Install in your agent ↗':'Setup options ↗','quiet-link bridge-launch'));card.append(details,actions);return card;}
+function codexInstallButton(kind, id) {
+ const plan = codexInstallPlan(codexInstaller, kind, id, 'user');
+ if (!plan) return null;
+ const action = link(agentPromptLink('codex', plan.request), 'Open installer in Codex ↗', 'button small codex-install-action');
+ action.title = 'Review and send the personal install request in Codex';
+ return action;
+}
+function importLink(kind, id) {
+ const available = bridgePackages.some(pkg => pkg.kind === kind && pkg.id === id);
+ const url = '#install/' + kind + '/' + id;
+ return available ? link(url + '?import=project', 'Import to project…', 'button primary') : link(url, 'Setup options ↗', 'quiet-link bridge-launch');
+}
+function skillCard(s,heading='h2'){const card=el('article','skill-card');const top=el('div','card-top');top.append(el('span','tag',names[s.category]||s.category),el('span','','☆ '+s.stars.toLocaleString('en-US')));card.append(top,el(heading,'',s.id),el('p','',s.summary),el('span','badge '+s.codex.status,statuses[s.codex.status]));const details=el('details');details.append(el('summary','','Evidence & installation'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Stars observed '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
 function renderSkills(){const query=$('#skill-search').value.trim().toLowerCase(),category=$('#category-select').value,compat=$('#compat-select').value;const found=skills.filter(s=>(category==='all'||s.category===category)&&(compat==='all'||s.codex.status===compat)&&JSON.stringify([s.id,s.invocation,s.summary,s.reason,s.requirements,s.repo]).toLowerCase().includes(query));const mode=normalizeSort($('#skill-sort')?.value);$('#skills').replaceChildren(...sortSkills(found,mode).map(s=>skillCard(s)));$('#library-results').textContent=found.length+' of '+skills.length+' skills · '+sortLabels[mode];$('#skill-empty').hidden=!!found.length;}
 
 for(const id of ['skill-search','category-select','compat-select','skill-sort'])$('#'+id).addEventListener(id==='skill-search'?'input':'change',()=>{renderSkills();const category=$('#category-select').value;const params=new URLSearchParams();if($('#skill-search').value)params.set('q',$('#skill-search').value);if($('#compat-select').value!=='all')params.set('evidence',$('#compat-select').value);if($('#skill-sort')?.value!=='curated')params.set('sort',normalizeSort($('#skill-sort')?.value));history.replaceState(null,'','#library'+(category==='all'?'':'/'+category)+(params.size?'?'+params:''));});
 function article(slug){const p=posts.find(p=>p.slug===slug);const container=$('#article');container.replaceChildren();if(!p){container.append(el('h1','','Report not found'),el('p','','Return to the reports to choose an available report.'));return;}
 const head=el('header','article-header');head.append(el('span','tag',p.category),el('h1','',p.title));const meta=el('div','meta');meta.append(el('span','',p.date),el('span','',p.readTime+' minute read'),el('span','','AI Skill Library'));head.append(meta);const actions=el('div','article-actions');actions.append(link(p.source,'View Markdown source ↗'));const exportButton=el('button','','Download report ↓');exportButton.type='button';exportButton.addEventListener('click',()=>download(p.slug+'.md',p.markdown));actions.append(exportButton);head.append(actions);const body=el('article','prose');body.innerHTML=p.html;container.append(head,body);document.title=p.title+' — AI Skill Library';}
-function route(){const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','draft','about','combinations','connect','install'];const target=page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install')renderBridge(key,itemId);if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
+function route(){const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','draft','about','combinations','connect','install'];const target=page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
 try{const stored=JSON.parse(localStorage.getItem('ai-skill-library-draft') || localStorage.getItem('fieldnotes-draft')||'null');if(stored){$('#draft-title').value=String(stored.title||'');$('#draft-body').value=String(stored.body||'');$('#draft-status').textContent='Your previous browser draft has been restored.';}}catch{$('#draft-status').textContent='Browser storage unavailable. Export your draft to keep it.';}
 $('#draft-form').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('ai-skill-library-draft',JSON.stringify({title:$('#draft-title').value,body:$('#draft-body').value}));$('#draft-status').textContent='Saved in this browser. Export Markdown to add it to the repository.';}catch{$('#draft-status').textContent='Could not save to browser storage. Use Export .md to keep your work.';}});
 $('#export-draft').addEventListener('click',()=>{if(!$('#draft-form').reportValidity())return;const title=$('#draft-title').value.trim(),body=$('#draft-body').value;const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'report';download(date+'-'+slug+'.md','# '+title+'\n\n'+body+'\n');$('#draft-status').textContent='Markdown exported. Add it to reports/ and rebuild to publish.';});
-// Skill Bridge prepares local installation; browsing/copying never installs a package.
+const browserImport = window.AI_SKILL_IMPORT;
+const agentNames = {codex: 'Codex', claude: 'Claude Code', cursor: 'Cursor'};
+let importBusy = false;
+let importState = {};
+
+function renderProjectImport(pkg, platform, scope) {
+ const panel = $('#project-import');
+ panel.hidden = !pkg || scope !== 'project';
+ if (panel.hidden) return;
+ const key = [pkg.kind, pkg.id, platform].join('/');
+ const state = importState.key === key ? importState : {};
+ const plan = bridgePlan(pkg, platform, 'project');
+ const available = browserImport.supported();
+ const button = $('#project-import-start');
+ $('#project-import-description').textContent = available
+  ? 'Choose the project you open in ' + agentNames[platform] + '. Allow folder access to save the reviewed files under ' + plan.directory + '.'
+  : 'For direct import, open this page in a desktop browser with folder access, such as Chrome or Edge. You can also use the installer ZIP below.';
+ $('#project-import-inventory').textContent = pkg.files + ' files in ' + pkg.folders.length + (pkg.folders.length === 1 ? ' skill folder' : ' skill folders');
+ const sourceRoot = 'https://github.com/' + codexInstaller.repo + '/tree/' + codexInstaller.ref + '/installables/codex/skills/';
+ $('#project-import-folders').replaceChildren(...pkg.folders.map(name => {
+  const item = el('li'); item.append(link(sourceRoot + name, name + ' ↗')); return item;
+ }));
+ button.hidden = !available;
+ button.disabled = importBusy;
+ button.textContent = state.done ? 'Import into another project…' : 'Choose project & install…';
+ $('#project-import-status').textContent = state.message || '';
+ $('#project-import-use').hidden = !state.done;
+ $('#project-import-zip').hidden = available && !state.error;
+ $('#project-import-zip').href = 'bridge/' + pkg.file;
+ $('#project-import-next').textContent = 'Open ' + state.project + ' in ' + agentNames[platform] + ' and use this in a new chat. Replace <your task> with your request.';
+ $('#project-import-invocation').textContent = plan.chat;
+ $('#project-import-copy').onclick = () => copy(plan.chat, $('#project-import-copy'));
+ const open = $('#project-import-open');
+ const promptUrl = agentPromptLink(platform, plan.chat);
+ open.hidden = !promptUrl;
+ if (promptUrl) { open.href = promptUrl; open.target = platform === 'cursor' ? '_blank' : '_self'; open.textContent = 'Open prompt in ' + agentNames[platform] + ' ↗'; }
+ else open.removeAttribute('href');
+ button.onclick = async () => {
+  if (importBusy) return;
+  importBusy = true;
+  let project;
+  function update(fields) {
+   importState = {key, ...fields};
+   const selected = bridgePackages.find(p => p.kind === $('#bridge-kind').value && p.id === $('#bridge-item').value);
+   renderProjectImport(selected, $('#bridge-platform').value, $('#bridge-scope').value);
+  }
+  try {
+   // Request access in the original click, before any network await consumes activation.
+   const choice = window.showDirectoryPicker({id: 'ai-skill-project', mode: 'readwrite'});
+   update({message: 'Choose your project folder in the browser dialog.'});
+   project = await choice;
+   update({message: 'Checking the package for ' + project.name + '…'});
+   const payload = await browserImport.readPackage(pkg, browserIndexHash);
+   update({message: 'Importing into ' + project.name + '…'});
+   const result = await navigator.locks.request('ai-skill-library-project-import', () => browserImport.install(project, platform, payload));
+   update({done: true, project: project.name, message: 'Ready in ' + project.name + '. ' + result.written + ' new files, ' + result.reused + ' already present.'});
+  } catch (error) {
+   const cancelled = !project && error.name === 'AbortError';
+   const denied = ['NotAllowedError', 'SecurityError'].includes(error.name);
+   const message = cancelled ? 'Folder selection cancelled.' : denied ? 'Folder access was blocked. Choose a writable project folder or use the installer ZIP.' : error.message;
+   update({message, error: !cancelled});
+  } finally {
+   importBusy = false;
+   update(importState);
+  }
+ };
+}
 function renderBridge(kind,ident){
  kind=kind==='combination'?'combination':'skill';$('#bridge-kind').value=kind;
  const records=kind==='skill'?skills:combinations;
@@ -43,11 +120,12 @@ function renderBridge(kind,ident){
  $('#bridge-requirements').textContent=record.requirements;
  $('#bridge-source').href=kind==='skill'?record.source:'https://github.com/Cold-ay/AI-Skills-Library/blob/main/catalog/combinations.json';
  $('#bridge-evidence').textContent=kind==='skill'?'Codex evidence: '+statuses[record.codex.status]+'. A portable package does not establish upstream support in another host.':record.compatibility;
+ renderProjectImport(pkg,$('#bridge-platform').value,$('#bridge-scope').value);
  $('#bridge-availability').textContent=pkg?'Portable installer available':'Upstream setup needed';
  $('#bridge-ready').hidden=!pkg;$('#bridge-upstream').hidden=!!pkg;
  const native=$('#bridge-platform').value==='codex'?codexInstallPlan(codexInstaller,kind,record.id,$('#bridge-scope').value):null;
  $('#codex-native').hidden=!native;
- if(native){$('#codex-native-destination').textContent=native.destination;$('#codex-native-paths').replaceChildren(...native.paths.map(path=>el('li','',path)));$('#codex-native-ref').textContent=native.ref;$('#codex-native-source').href=native.source;$('#codex-native-request').textContent=native.request;$('#codex-native-chat').textContent=native.chat;$('#codex-native-copy').onclick=()=>copy(native.request,$('#codex-native-copy'));}
+ if(native){$('#codex-native-open').href=agentPromptLink('codex', native.request);$('#codex-native-destination').textContent=native.destination;$('#codex-native-paths').replaceChildren(...native.paths.map(path=>el('li','',path)));$('#codex-native-ref').textContent=native.ref;$('#codex-native-source').href=native.source;$('#codex-native-request').textContent=native.request;$('#codex-native-chat').textContent=native.chat;$('#codex-native-copy').onclick=()=>copy(native.request,$('#codex-native-copy'));}
 
  if(pkg){
   const plan=bridgePlan(pkg,$('#bridge-platform').value,$('#bridge-scope').value,$('#bridge-computer').value);
@@ -108,7 +186,7 @@ function renderCombinations(){
    const purpose=el('dl','member-purpose');purpose.append(el('dt','','Purpose'),el('dd','',skill.summary),el('dt','','Workflow role'),el('dd','',stage.title+'. '+stage.task));
    li.append(link('#library/'+skill.category,names[skill.category]||skill.category,'tag member-category'),link('#library?q='+encodeURIComponent(skill.id),skill.id+' ↗','member-name'),purpose,el('span','badge '+skill.codex.status,'Codex: '+statuses[skill.codex.status]));list.append(li);
   }
-  card.append(list,link('#install/combination/'+b.id,bridgePackages.some(p=>p.kind==='combination'&&p.id===b.id)?'Install in your agent ↗':'Setup options ↗','quiet-link bridge-launch'));
+  card.append(list,importLink('combination',b.id));
   const details=el('details');details.append(el('summary','','Requirements & conflict handling'),el('p','',b.requirements),el('p','',b.conflicts),el('p','',b.compatibility));card.append(details);
   const nativeButton=codexInstallButton('combination',b.id);if(nativeButton)card.append(nativeButton);
   const artifact=downloads.find(d=>d.id===b.id);

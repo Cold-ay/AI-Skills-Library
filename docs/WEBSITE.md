@@ -85,4 +85,12 @@ The 2026-11-15 round adds six presentation entries under `#library/presentations
 
 ## Native Codex install actions
 
-Eligible skill and combination cards expose **Install with Codex**, copying a full-SHA `$skill-installer` request. The Skill Bridge page adds a scope-aware native option when Codex is selected. Direct card requests use the built-in personal default; project requests require the real project path. Source links point to the same immutable GitHub commit. `site/dist/codex-installer.json` is generated only after committing the exported tree; `site/build.py` validates its local index and content hashes. See [Codex installer publication](CODEX-INSTALLER.md). Existing portable ZIPs and other-platform flows are preserved.
+Eligible skill and combination cards expose **Open installer in Codex**, which opens a full-SHA `$skill-installer` request in the composer. The Skill Bridge page adds a scope-aware native option when Codex is selected. Direct card requests use the built-in personal default; project requests require the real project path. Source links point to the same immutable GitHub commit. `site/dist/codex-installer.json` is generated only after committing the exported tree; `site/build.py` validates its local index and content hashes. See [Codex installer publication](CODEX-INSTALLER.md). Existing portable ZIPs and other-platform flows are preserved.
+
+## Browser project import
+
+Eligible cards link to the project import screen with `?import=project`. A click on **Choose project & install…** requests a directory handle and imports the selected package under the chosen agent’s project skills directory. After completion, the page shows the invocation and supported chat links. Browsers without directory access offer the ZIP installer.
+
+`site/build.py` generates `bridge/browser-index.json` from the existing reviewed archives, checks the file list and every hash against the native export, and pins the index digest in `data.js`. The browser verifies both downloads, preflights all target skills and writes only package payloads. The fetches use static same-origin assets. There is no installation server.
+
+Run `node --test tests/test_browser_import.cjs` for byte comparisons across all published packages. With Playwright and Chromium available, run `node scripts/smoke_browser_import.cjs` for the button flow, all three agent directories, shared members, conflicts, cancellation and fallback. Set `CHROME_PATH` to use an existing Chrome binary. The smoke test substitutes an isolated browser directory for the operating system’s folder picker.

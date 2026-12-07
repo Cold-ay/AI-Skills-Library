@@ -113,3 +113,9 @@ The current redesign is local-only and not deployed. It applies the repositoryâ€
 ### Published GitHub download smoke check
 
 The actual bundled Codex installer subsequently passed network download and installation from the published immutable commit with Python 3.12, using temporary `--dest` directories: Microinteractions (one folder, eight files) and Clear Website Interactions (three folders, 21 files). Every installed file matched the exported source. The initial system-Python archive request was reset by GitHub; the bundled-runtime retry passed. No upstream scripts, personal skill folders or agent task workflows were executed/modified. Machine-readable evidence is in `docs/evidence/codex-native-installer-smoke.json`.
+
+## Browser project imports, 2026-12-07
+
+- The static build and JavaScript tests compare the browser payloads for all nine skills and five combinations with the reviewed export, including the original license files.
+- Chrome exercised the catalogue buttons with real, isolated browser directory handles for Codex, Claude Code and Cursor. The picker was substituted in this test. It covered shared members, repeat imports, a mid-write interruption and retry, edited files, permission denial, cancellation and the ZIP fallback.
+- The installed Codex CLI (0.174.0-alpha.17) returned all 14 project skills with zero discovery errors from `skills/list` in a temporary Git project containing the matching export. No agent task was submitted. The Claude Code and Cursor checks cover folder layout and invocation generation.

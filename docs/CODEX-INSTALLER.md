@@ -1,13 +1,13 @@
 # Install directly with Codex
 
-AI Skill Library publishes ordinary GitHub skill directories under `installables/codex/skills/`. Eligible skill and combination cards have an **Install with Codex** button. It copies a request for Codex's built-in `$skill-installer`; paste it into Codex to review and install. Clicking the website button does not open Codex, copy files or submit a chat message.
+AI Skill Library publishes ordinary GitHub skill directories under `installables/codex/skills/`. **Open installer in Codex** opens a new local chat with the pinned `$skill-installer` request in the composer. Review the destination and send the request. Skill Bridge also offers a copy button and a direct browser folder import. [Codex chat links](https://learn.chatgpt.com/docs/reference/commands#deep-links).
 
 The initial native distribution includes the same nine standalone skills and five combination wrappers as Skill Bridge. It preserves pinned original skill files and their license notices. Reference-only entries and recipes requiring upstream setup are excluded. ZIP installers remain available for other hosts and offline installation.
 
 ## Use it
 
-- On a skill or combination card, click **Install with Codex**, then paste into Codex. This direct card action uses the built-in installer's personal destination.
-- For project scope, open [Skill Bridge](https://ai-skill-library.vercel.app/#install), choose Codex and **One project**, then copy the native installer request. It asks Codex to substitute the actual absolute current-project path and use `--dest <project>/.agents/skills`.
+- On a skill or combination card, click **Open installer in Codex** and send the prepared request. This direct card action uses the built-in installer's personal destination.
+- For project scope, open [Skill Bridge](https://ai-skill-library.vercel.app/#install), choose Codex and **One project**, then open or copy the native installer request. It asks Codex to substitute the actual absolute current-project path and use `--dest <project>/.agents/skills`.
 - Codex reviews the pinned source and license notices, checks all destination folders, and calls its bundled `install-skill-from-github.py` helper.
 - After Codex confirms the installed folders, use the requested `$skill-name` or `$combination-name` on your next turn. If your client has not discovered it, start a new session and check the skill picker. This distribution does not validate upstream task behavior merely by copying files.
 

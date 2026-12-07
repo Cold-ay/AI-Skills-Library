@@ -31,7 +31,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((site.HERE/'dist/data.js').read_text().startswith('window.AI_SKILL_LIBRARY = '))
     def test_asset_versions_match_content(self):
         site.build();html=(site.HERE/'dist/index.html').read_text()
-        for name in ('style.css','data.js','library-ui.js','app.js'):
+        for name in ('style.css','data.js','library-ui.js','browser-import.js','app.js'):
             digest=hashlib.sha256((site.HERE/'dist'/name).read_bytes()).hexdigest()[:12]
             self.assertIn(name+'?v='+digest,html)
     def test_no_recurring_report_workflow(self):

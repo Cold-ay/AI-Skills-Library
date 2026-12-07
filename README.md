@@ -79,7 +79,7 @@ The optional `python3 report.py` collector is **manual only**. It reads public G
 
 ```sh
 python3 -m unittest discover -s tests -v
-node --test tests/test_library_ui.cjs
+node --test tests/test_library_ui.cjs tests/test_browser_import.cjs
 python3 skills.py validate
 python3 site/build.py
 ```
@@ -155,8 +155,10 @@ The [dated presentation review](reports/2026-11-15-presentation-skills.md) compa
 
 ## Skill Bridge — use the library in your agent
 
-Open [Use in your agent](https://ai-skill-library.vercel.app/#install) to download an available skill or combination, install its reviewed files into Codex, Claude Code or Cursor, and copy a matching chatbox prompt. Choose project or personal scope. The initial bridge includes nine standalone skills and five combinations; other entries retain their source/MCP setup routes. The portable Python installer previews by default, verifies payload hashes and preserves licenses, refuses existing folders, and never runs upstream code. See the [Skill Bridge guide](docs/SKILL-BRIDGE.md). Local installation does not upload skills to cloud accounts.
+On an eligible skill or combination card, click **Import to project…**, choose Codex, Claude Code or Cursor, then **Choose project & install…**. Grant the browser access to the same project you open in your agent. The site verifies the selected package, saves its skill folders and shows the invocation to use in a new chat. Try [Clear Website Interactions](https://ai-skill-library.vercel.app/#install/combination/clear-website-interactions?import=project).
+
+Browser import covers nine reviewed skills and five complete combinations. Use desktop Chrome or Edge with folder access. The ZIP installer supports personal scope and browsers without folder access. Reference-only entries link to their source and MCP setup. [Skill Bridge guide](docs/SKILL-BRIDGE.md)
 
 ## Codex built-in installer
 
-Eligible cards now offer **Install with Codex**: copy a pinned `$skill-installer` request directly into Codex. Nine standalone skill folders and five combination wrappers are published under `installables/codex/skills/`; combination requests include every member path. Choose project scope from Skill Bridge or use the direct card action for the built-in personal default. See [native Codex installation](docs/CODEX-INSTALLER.md) for paths, immutable publication and conflict handling.
+**Open installer in Codex** opens a draft request for the built-in `$skill-installer`. Review and send it in Codex. Card links use personal scope. Skill Bridge also offers project scope and a copyable request. Each request pins the Git commit and lists every required skill directory. [Native Codex guide](docs/CODEX-INSTALLER.md)

@@ -1,12 +1,24 @@
 # Skill Bridge: download, install, use in chat
 
-Skill Bridge is the local installation bridge between AI Skill Library and Codex, Claude Code or Cursor. Open [Use in your agent](https://ai-skill-library.vercel.app/#install), choose a skill or combination, choose your local agent and scope, download the ZIP, review/extract it, and follow the terminal and chatbox steps.
+Skill Bridge installs reviewed skill files into local projects for Codex, Claude Code and Cursor. [Open Skill Bridge](https://ai-skill-library.vercel.app/#install).
 
-The website cannot write into an agent's local skill folders. A download or copied prompt does not install a skill or send a chat message. The ZIP includes a standalone Python installer; it runs only when you run it locally. No account, API key, local web server, global npm package or repository clone is required. Python 3.9+ is required.
+## Import from your browser
+
+1. Click **Import to project…** on a skill or combination. Choose your local agent and **One project**.
+2. Expand the file count to see the included folders and their pinned sources. Click **Choose project & install…**, select the project root and grant folder access when the browser asks.
+3. When the site reports **Ready**, open that project in your agent and use the displayed invocation in a new chat. **Open prompt in Codex** and **Open prompt in Cursor** prepare an editable prompt. Select the imported project in the app before sending. Claude Code users can copy the displayed slash command into a project session.
+
+The import uses the browser's directory picker over HTTPS or localhost. Desktop Chrome and Edge support the required APIs. A browser or device policy can restrict folder access and individual file types. The ZIP download and the Codex installer request are available alternatives. Personal installs use those alternatives. [Browser folder access](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access), [Codex chat links](https://learn.chatgpt.com/docs/reference/commands#deep-links), [Cursor prompt links](https://cursor.com/docs/integrations/deeplinks).
+
+The browser fetches the existing reviewed ZIP from the site and checks its SHA-256, the extraction index and every payload file before writing. The index includes only native skill files and their licenses. Project files stay on the device. Matching files can be shared across combinations or reused on retry. Unexpected content in a target skill folder stops the import. Each write is checked after saving. If a write fails, the site reports the affected path and completed count. Completed files and any partially created folders remain available for inspection before retry. Support files are written first and the combination entry point is written last. Importing a package executes no upstream code.
 
 ## Codex built-in installer option
 
-When Codex is selected, eligible entries also offer **Install with Codex**. This copies a pinned GitHub-folder request for the built-in `$skill-installer`; the native method does not use the portable ZIP installer. Combinations list every member and wrapper explicitly. Project scope adds `--dest <project>/.agents/skills`; personal scope uses the built-in helper’s default, normally `$CODEX_HOME/skills` or `~/.codex/skills`, rather than the portable installer’s explicit `.agents` path. The built-in multi-path installer is sequential and is not transactional: check all destinations before it runs, and report any partial failure. See [the native installer guide](CODEX-INSTALLER.md).
+**Open installer in Codex** opens a draft containing the pinned GitHub paths for the selected skill or complete combination. Review and send the request in Codex. **Copy Codex install request** is available in Skill Bridge. The direct card action uses the built-in personal destination, normally `$CODEX_HOME/skills` or `~/.codex/skills`. Choosing project scope on the bridge adds `--dest <project>/.agents/skills`. The helper processes folders sequentially. [Native installer guide](CODEX-INSTALLER.md).
+
+## Portable ZIP option
+
+Download the ZIP, extract it and review the included Python installer and payload. The installer requires Python 3.9+. It previews the destination before copying files. The steps below cover project and personal installs.
 
 ## Supported local platforms
 
@@ -72,7 +84,7 @@ The initial bridge publishes nine standalone skills and five combinations, deriv
 
 Other catalogue entries remain selectable with clear upstream-setup messaging and an MCP/source route. `installable` in the legacy copy-only CLI is not sufficient proof of a complete licensed portable package. The bridge does not infer missing root licenses, silently drop support files or package reference-only presentation skills. More sources can be added after full dependency, license and packaging review.
 
-## Installer behavior
+## Portable installer behavior
 
 - Validates the package inventory and SHA-256 of every payload file before changing destination folders. Hashes detect content drift, not publisher authenticity; keep the downloaded installer itself within your source review.
 - Preserves original upstream skill bytes and copies pinned license notices inside each skill's `LICENSES/upstream/` folder. The library-authored workflow wrapper removes Codex-specific invocation wording while retaining stage file references.
@@ -87,7 +99,7 @@ Other catalogue entries remain selectable with clear upstream-setup messaging an
 python3 bridge.py --reviewed
 python3 site/build.py
 python3 -m unittest discover -s tests -q
-node --test tests/test_library_ui.cjs
+node --test tests/test_library_ui.cjs tests/test_browser_import.cjs
 ```
 
 `bridge.py` reads the existing verified archives and source catalogue offline. It verifies original file/license hashes, builds deterministic self-contained ZIPs under `site/dist/bridge/` and writes their index. `site/build.py` verifies each published bridge ZIP checksum before including its metadata. Rebuild bridge archives whenever the installer, source pins, source packages or workflow definitions change. Do not hand-edit the generated archives or index.
