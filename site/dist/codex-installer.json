@@ -1,8 +1,20 @@
 {
   "version": 1,
   "repo": "Cold-ay/AI-Skills-Library",
-  "ref": "d396aceec262c23b199f953852046bc2ebf19649",
+  "ref": "6980e2b66ba4c5815f80504f27a2f9f25d10790f",
   "entries": [
+    {
+      "kind": "skill",
+      "id": "audit-xls",
+      "title": "audit-xls",
+      "invocation": "audit-xls",
+      "folders": [
+        "audit-xls"
+      ],
+      "paths": [
+        "installables/codex/skills/audit-xls"
+      ]
+    },
     {
       "kind": "skill",
       "id": "beautiful-article",
@@ -13,6 +25,18 @@
       ],
       "paths": [
         "installables/codex/skills/beautiful-article"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "copy-editing",
+      "title": "copy-editing",
+      "invocation": "copy-editing",
+      "folders": [
+        "copy-editing"
+      ],
+      "paths": [
+        "installables/codex/skills/copy-editing"
       ]
     },
     {
@@ -194,5 +218,5 @@
       ]
     }
   ],
-  "index_sha256": "e99884b01638b41ff349a4e388e22523a78ad96a95c9fb6f926c21bc1b87b39b"
+  "index_sha256": "bf8ed3204c1039f1d076661024bf5566e76ecc8a26c0835354a25f06d7fe1df8"
 }

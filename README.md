@@ -159,7 +159,9 @@ The [dated presentation review](reports/2026-11-15-presentation-skills.md) compa
 
 On an eligible skill or combination card, click **Import to project…**, choose Codex, Claude Code or Cursor, then **Choose project & install…**. Grant the browser access to the same project you open in your agent. The site verifies the selected package, saves its skill folders and shows the invocation to use in a new chat. Try [Clear Website Interactions](https://ai-skill-library.vercel.app/#install/combination/clear-website-interactions?import=project).
 
-Browser import covers nine reviewed skills and five complete combinations. Use desktop Chrome or Edge with folder access. The ZIP installer supports personal scope and browsers without folder access. Reference-only entries link to their source and MCP setup. [Skill Bridge guide](docs/SKILL-BRIDGE.md)
+Browser import covers 11 reviewed skills and five complete combinations. Use desktop Chrome or Edge with folder access. The ZIP installer supports personal scope and browsers without folder access. Reference-only entries link to their source and MCP setup. [Skill Bridge guide](docs/SKILL-BRIDGE.md)
+
+For writing and Excel, choose [Copy Editing](https://ai-skill-library.vercel.app/#install/skill/copy-editing?import=project) or [Audit XLS](https://ai-skill-library.vercel.app/#install/skill/audit-xls?import=project). Select Codex or Claude Code and import into the project you use for chat. Select **Claude.ai · web chat** for a skill ZIP to upload and enable in Claude’s Skills settings.
 
 ## Codex built-in installer
 

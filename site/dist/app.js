@@ -67,7 +67,7 @@ let importState = {};
 
 function renderProjectImport(pkg, platform, scope) {
  const panel = $('#project-import');
- panel.hidden = !pkg || scope !== 'project';
+ panel.hidden = !pkg || scope !== 'project' || platform === 'claude-web';
  if (panel.hidden) return;
  const key = [pkg.kind, pkg.id, platform].join('/');
  const state = importState.key === key ? importState : {};
@@ -85,6 +85,7 @@ function renderProjectImport(pkg, platform, scope) {
  button.hidden = !available;
  button.disabled = importBusy;
  button.textContent = state.done ? 'Import into another project…' : 'Choose project & install…';
+ caption(button, state.done ? '匯入另一個專案…' : '選擇專案並安裝…');
  $('#project-import-status').textContent = state.message || '';
  $('#project-import-use').hidden = !state.done;
  $('#project-import-zip').hidden = available && !state.error;
@@ -134,25 +135,46 @@ function renderBridge(kind,ident){
  const record=records.find(r=>r.id===ident)||records.find(r=>bridgePackages.some(p=>p.kind===kind&&p.id===r.id))||records[0];
  $('#bridge-item').value=record.id;
  const pkg=bridgePackages.find(p=>p.kind===kind&&p.id===record.id);
+ const platform = $('#bridge-platform');
+ const webOption = platform.querySelector('[value="claude-web"]');
+ if (!pkg?.claude_upload && platform.value === 'claude-web') platform.value = 'claude';
+ webOption.disabled = webOption.hidden = !pkg?.claude_upload;
+ const web = platform.value === 'claude-web';
+ $('#bridge-scope').closest('label').hidden = web;
+ $('#bridge-computer').closest('label').hidden = web;
+ $('#claude-upload').hidden = !web;
+ if (web) {
+  const download = $('#claude-upload-download');
+  download.href = 'bridge/' + pkg.claude_upload.file;
+  download.download = pkg.claude_upload.file;
+  const prompt = $('#claude-upload-prompt');
+  const example = {
+   'audit-xls': ['Review the attached workbook with audit-xls and list the cells with formula errors.', '請用 audit-xls 審核附件中的試算表，列出公式有誤的儲存格。'],
+   'copy-editing': ['Use copy-editing to edit the paragraph below for clarity while keeping my tone.', '請用 copy-editing 校對以下段落，保留我的語氣。']
+  }[pkg.id] || ['Use ' + pkg.invocation + ' for the following task.', '請用 ' + pkg.invocation + ' 處理以下任務。'];
+  prompt.textContent = example[0];
+  caption(prompt, example[1]);
+  $('#claude-upload-copy').onclick = () => copy(prompt.innerText, $('#claude-upload-copy'));
+ }
  $('#bridge-title').textContent=record.title||record.id;$('#bridge-summary').textContent=record.summary;
  $('#bridge-zh').textContent=(kind==='skill'?readingNotes.skills:readingNotes.combinations)[record.id]||'';
  $('#bridge-requirements').textContent=record.requirements;
  $('#bridge-source').href=kind==='skill'?record.source:'https://github.com/Cold-ay/AI-Skills-Library/blob/main/catalog/combinations.json';
  $('#bridge-evidence').textContent=kind==='skill'?'Codex evidence: '+statuses[record.codex.status]+'. A portable package does not establish upstream support in another host.':record.compatibility;
  renderProjectImport(pkg,$('#bridge-platform').value,$('#bridge-scope').value);
- $('#bridge-availability').textContent=pkg?'Portable installer available':'Upstream setup needed';
- $('#bridge-ready').hidden=!pkg;$('#bridge-upstream').hidden=!!pkg;
+ $('#bridge-availability').textContent=web?'Claude skill ZIP available':pkg?'Portable installer available':'Upstream setup needed';
+ $('#bridge-ready').hidden=!pkg||web;$('#bridge-upstream').hidden=!!pkg;
  const native=$('#bridge-platform').value==='codex'?codexInstallPlan(codexInstaller,kind,record.id,$('#bridge-scope').value):null;
  $('#codex-native').hidden=!native;
  if(native){$('#codex-native-open').href=agentPromptLink('codex', native.request);$('#codex-native-destination').textContent=native.destination;$('#codex-native-paths').replaceChildren(...native.paths.map(path=>el('li','',path)));$('#codex-native-ref').textContent=native.ref;$('#codex-native-source').href=native.source;$('#codex-native-request').textContent=native.request;$('#codex-native-chat').textContent=native.chat;$('#codex-native-copy').onclick=()=>copy(native.request,$('#codex-native-copy'));}
 
- if(pkg){
+ if(pkg&&!web){
   const plan=bridgePlan(pkg,$('#bridge-platform').value,$('#bridge-scope').value,$('#bridge-computer').value);
   $('#bridge-download').href='bridge/'+pkg.file;$('#bridge-download').download=pkg.file;
   $('#bridge-download').textContent='Download for '+({codex:'Codex',claude:'Claude Code',cursor:'Cursor'}[$('#bridge-platform').value])+' ↓';
   $('#bridge-package-info').textContent=Math.ceil(pkg.bytes/1024)+' KB · '+pkg.folders.length+' skill folders · Extracted folder: '+pkg.root;
   $('#bridge-checksum').textContent=pkg.sha256;$('#bridge-preview').textContent=plan.preview;$('#bridge-install').textContent=plan.install;$('#bridge-chat').textContent=plan.chat;$('#bridge-destination').textContent=plan.directory;$('#bridge-setup-copy').onclick=()=>copy(plan.setup,$('#bridge-setup-copy'));
- }else{
+ }else if(!pkg){
   $('#bridge-download').removeAttribute('href');
   $('#bridge-blocked-reason').textContent=!record.installable&&kind==='skill'?record.requirements:'This source has not been published as a complete licensed portable package. Existing CLI/source setup may be available; review its requirements first.';
  }
@@ -273,6 +295,8 @@ function initReadingNotes() {
   '#library-view h1':'尋找適合任務的技能', '#combinations-view h1':'按任務選擇技能組合', '#reports-view h1':'研究報告',
   '#install-view h1':'在代理中使用技能', '#about-view h1':'如何判斷技能是否適用', '#draft-view h1':'撰寫報告',
   '#project-import-heading':'匯入本機專案', '.bridge-controls h2':'選擇安裝方式',
+  '#claude-upload-heading':'加入 Claude 網頁版', '#claude-upload-download':'下載技能 ZIP ↓',
+  '#claude-upload-settings':'開啟 Claude 技能設定 ↗', '#claude-upload-next':'啟用後，在新的 Claude 對話貼上下列指示，並附上你的文字或試算表。',
   '#skill-empty':'找不到相符的技能。請嘗試其他關鍵字或調整篩選條件。',
   '#report-empty':'找不到相符的報告。請嘗試其他關鍵字。'
  })) label($(selector), zh);
@@ -287,7 +311,8 @@ function initReadingNotes() {
  const values = {
   'compat-select':{all:'所有證據','verified-static':'官方靜態證據','upstream-claimed':'上游聲稱支援',unknown:'相容性未明'},
   'skill-sort':{curated:'編輯排序','stars-desc':'GitHub 星數：由高至低','stars-asc':'GitHub 星數：由低至高',name:'名稱：A–Z',recent:'最近研究優先',evidence:'Codex 證據等級'},
-  'bridge-kind':{skill:'獨立技能',combination:'技能組合'},'bridge-scope':{project:'單一專案',user:'所有本機專案'}
+  'bridge-kind':{skill:'獨立技能',combination:'技能組合'},'bridge-scope':{project:'單一專案',user:'所有本機專案'},
+  'bridge-platform':{codex:'Codex · 本機',claude:'Claude Code · 本機','claude-web':'Claude.ai · 網頁對話',cursor:'Cursor · 本機'}
  };
  for (const [id, translations] of Object.entries(values)) {
   for (const option of document.getElementById(id).options) label(option, translations[option.value]);

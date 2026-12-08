@@ -2,7 +2,7 @@
 
 AI Skill Library publishes ordinary GitHub skill directories under `installables/codex/skills/`. **Open installer in Codex** opens a new local chat with the pinned `$skill-installer` request in the composer. Review the destination and send the request. Skill Bridge also offers a copy button and a direct browser folder import. [Codex chat links](https://learn.chatgpt.com/docs/reference/commands#deep-links).
 
-The initial native distribution includes the same nine standalone skills and five combination wrappers as Skill Bridge. It preserves pinned original skill files and their license notices. Reference-only entries and recipes requiring upstream setup are excluded. ZIP installers remain available for other hosts and offline installation.
+The native distribution includes the same 11 standalone skills and five combination wrappers as Skill Bridge. It preserves pinned original skill files and their license notices. Reference-only entries and recipes requiring upstream setup are excluded. ZIP installers remain available for other hosts and offline installation.
 
 ## Use it
 
@@ -19,7 +19,7 @@ The generated request for Clear Website Interactions passes all three paths in o
 
 ```text
 --repo Cold-ay/AI-Skills-Library
---ref d396aceec262c23b199f953852046bc2ebf19649
+--ref 6980e2b66ba4c5815f80504f27a2f9f25d10790f
 --path installables/codex/skills/design-everyday-things installables/codex/skills/microinteractions installables/codex/skills/combination-clear-website-interactions
 ```
 

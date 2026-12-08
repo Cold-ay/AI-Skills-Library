@@ -27,11 +27,15 @@ These are suggested acceptance checks. This review did not run either workbook w
 |---|---:|---|---|
 | doc-coauthoring | 205,787 | Unknown for this Claude-oriented workflow | Source reference. No folder-specific license notice was found. |
 | content-research-writer | 81,240 | Collection-level upstream claim | Source reference. The repository describes Apache 2.0 and cautions that individual terms vary. |
-| copy-editing | 65,155 | Upstream Codex plugin documentation and local discovery | Copy-only CLI, including the MIT notice. |
+| copy-editing | 65,155 | Upstream Codex plugin documentation and local discovery | Browser project import, Claude.ai upload ZIP and copy-only CLI with the MIT notice. |
 | xlsx | 205,787 | Unknown | Source reference. The pinned skill has Apache 2.0 terms. Its full helper tree requires a separate runtime review. |
-| audit-xls | 41,743 | Local discovery. Workflow compatibility remains unknown. | Copy-only CLI, including the Apache 2.0 notice. |
+| audit-xls | 41,743 | Local discovery. Workflow compatibility remains unknown. | Browser project import, Claude.ai upload ZIP and copy-only CLI with the Apache 2.0 notice. |
 
-The library CLI copied copy-editing and audit-xls into an isolated project using their pinned Git blob hashes. Codex returned both names through its skills/list API. No agent task was submitted and no upstream helper was executed. None of these five entries is a browser import package. [Discovery record](https://github.com/Cold-ay/AI-Skills-Library/blob/main/reports/evidence/2026-12-08/codex-discovery.json)
+The library CLI copied copy-editing and audit-xls into an isolated project using their pinned Git blob hashes. Codex returned both names through its skills/list API. No agent task was submitted and no upstream helper was executed. [Discovery record](https://github.com/Cold-ay/AI-Skills-Library/blob/main/reports/evidence/2026-12-08/codex-discovery.json)
+
+## Use the reviewed skills in chat
+
+Open [Copy Editing](https://ai-skill-library.vercel.app/#install/skill/copy-editing?import=project) or [Audit XLS](https://ai-skill-library.vercel.app/#install/skill/audit-xls?import=project). For Codex or Claude Code, choose your project folder and use the displayed invocation in a new project chat. For Claude.ai, choose the web chat platform, upload the skill ZIP in Claude’s Skills settings and enable it.
 
 ## Search method and one deferred candidate
 

@@ -25,7 +25,11 @@
 
 本庫的命令列工具可複製 copy-editing（MIT）和 audit-xls（Apache 2.0）。我們在臨時專案核對檔案雜湊值，並確認 Codex 能列出這兩個技能。copy-editing 的上游亦有 Codex 外掛文件。這項檢查未涵蓋實際編輯文案或審核試算表。[Codex 檢查紀錄](https://github.com/Cold-ay/AI-Skills-Library/blob/main/reports/evidence/2026-12-08/codex-discovery.json)
 
-其餘三項提供來源參考。doc-coauthoring 未找到技能專屬授權說明；content-research-writer 所屬集合提及 Codex，但亦指出個別技能的授權可能不同。xlsx 在核對的版本內附 Apache 2.0 條款，其完整工具目錄仍需獨立審查。這五項均未加入瀏覽器匯入套件。
+其餘三項提供來源參考。doc-coauthoring 未找到技能專屬授權說明；content-research-writer 所屬集合提及 Codex，但亦指出個別技能的授權可能不同。xlsx 在核對的版本內附 Apache 2.0 條款，其完整工具目錄仍需獨立審查。
+
+## 在對話中使用
+
+打開 [Copy Editing](https://ai-skill-library.vercel.app/#install/skill/copy-editing?import=project) 或 [Audit XLS](https://ai-skill-library.vercel.app/#install/skill/audit-xls?import=project) 的安裝頁面。選 Codex 或 Claude Code，允許瀏覽器把檔案匯入專案，再於同一專案的新對話使用頁面提供的指令。若使用 Claude 網頁版，選「Claude.ai · web chat」，下載技能 ZIP，按頁面指引在 Claude 上傳並啟用。
 
 ## 搜尋方法與暫緩收錄的項目
 

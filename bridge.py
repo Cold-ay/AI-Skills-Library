@@ -107,16 +107,25 @@ def package(kind, record, payload, destination):
         members[root + '/payload/' + path] = content
     destination.mkdir(parents=True, exist_ok=True)
     output = destination / (kind + '-' + ident + '.zip')
+    write_zip(output, members)
+    result = dict(kind=kind, id=ident, title=record.get('title') or ident,
+                  file=output.name, root=root, invocation=invocation,
+                  sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+                  bytes=output.stat().st_size, files=len(payload), folders=folders)
+    if kind == 'skill' and ident in REVIEWED_STANDALONES:
+        upload = destination / ('claude-' + ident + '.zip')
+        write_zip(upload, payload)
+        result['claude_upload'] = dict(file=upload.name, sha256=hashlib.sha256(upload.read_bytes()).hexdigest())
+    return result
+
+
+def write_zip(output, members):
     with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as z:
         for name, content in sorted(members.items()):
             info = zipfile.ZipInfo(name, (2026, 11, 15, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, content)
-    return dict(kind=kind, id=ident, title=record.get('title') or ident,
-                file=output.name, root=root, invocation=invocation,
-                sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
-                bytes=output.stat().st_size, files=len(payload), folders=folders)
 
 
 def build(destination=DEST, reviewed=False):

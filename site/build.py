@@ -126,6 +126,12 @@ def build():
         archive = (dest / 'bridge' / package['file']).read_bytes()
         if hashlib.sha256(archive).hexdigest() != package['sha256']:
             raise ValueError('Bridge archive integrity mismatch')
+        upload = package.get('claude_upload')
+        if upload:
+            if package['kind'] != 'skill' or upload['file'] != 'claude-' + package['id'] + '.zip':
+                raise ValueError('Invalid Claude upload artifact')
+            if hashlib.sha256((dest / 'bridge' / upload['file']).read_bytes()).hexdigest() != upload['sha256']:
+                raise ValueError('Claude upload integrity mismatch')
         browser_index[package['sha256']] = browser_payload_index(archive, package, pinned_files)
     index_bytes = (json.dumps(browser_index, sort_keys=True, separators=(',', ':')) + '\n').encode()
     (dest / 'bridge/browser-index.json').write_bytes(index_bytes)

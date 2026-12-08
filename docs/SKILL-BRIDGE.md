@@ -80,7 +80,14 @@ Claude Code / Cursor use `/combination-clear-website-interactions`. Unlike the o
 
 ## What is available
 
-The initial bridge publishes nine standalone skills and five combinations, derived entirely from the five already-reviewed MIT download packs. The included skills are GSAP Core, GSAP Timeline, GSAP React, Nothing Design, Beautiful Article, Web Video Presentation, Scientific Critical Thinking, Design of Everyday Things and Microinteractions. All five current downloadable combinations are available.
+The bridge publishes 11 standalone skills and five combinations. Nine skills come from the five reviewed MIT packs. The two additional standalone packages contain the complete catalogue-pinned files and license notices for copy-editing (MIT, six files) and audit-xls (Apache 2.0, two files).
+
+| Skill | Codex project chat | Claude Code project chat |
+|---|---|---|
+| [Copy Editing](https://ai-skill-library.vercel.app/#install/skill/copy-editing?import=project) | `$copy-editing Edit this paragraph while preserving my voice.` | `/copy-editing Edit this paragraph while preserving my voice.` |
+| [Audit XLS](https://ai-skill-library.vercel.app/#install/skill/audit-xls?import=project) | `$audit-xls Review the attached workbook and identify suspect formulas by cell.` | `/audit-xls Review the attached workbook and identify suspect formulas by cell.` |
+
+For Claude.ai, choose **Claude.ai · web chat** on either skill’s install page and download the skill ZIP. Open **Customize → Skills**, choose **+ → Create skill → Upload a skill**, upload the ZIP and enable the skill. Start a chat with the example prompt and your text or workbook. These two upload ZIPs have one top-level skill folder with its original files and license. [Claude’s upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 Other catalogue entries remain selectable with clear upstream-setup messaging and an MCP/source route. `installable` in the legacy copy-only CLI is not sufficient proof of a complete licensed portable package. The bridge does not infer missing root licenses, silently drop support files or package reference-only presentation skills. More sources can be added after full dependency, license and packaging review.
 
@@ -102,6 +109,6 @@ python3 -m unittest discover -s tests -q
 node --test tests/test_library_ui.cjs tests/test_browser_import.cjs
 ```
 
-`bridge.py` reads the existing verified archives and source catalogue offline. It verifies original file/license hashes, builds deterministic self-contained ZIPs under `site/dist/bridge/` and writes their index. `site/build.py` verifies each published bridge ZIP checksum before including its metadata. Rebuild bridge archives whenever the installer, source pins, source packages or workflow definitions change. Do not hand-edit the generated archives or index.
+`bridge.py` reads the verified archives and the explicitly selected standalone files in `catalog/reviewed/` offline. Standalone inputs can be staged with the catalogue CLI’s reviewed install into that directory. The builder checks each source file and license against its catalogue Git blob before generating archives. It verifies original file/license hashes, builds deterministic self-contained ZIPs under `site/dist/bridge/` and writes their index. `site/build.py` verifies each published bridge ZIP checksum before including its metadata. Rebuild bridge archives whenever the installer, source pins, source packages or workflow definitions change. Do not hand-edit the generated archives or index.
 
 Validation covers all three local directory layouts, project/personal scope, dry-run behavior, conflict and hash failures, symlink rejection, rollback, original file/license preservation, deterministic builds and running a standalone packaged installer outside this repository. It does not claim a successful native skill session inside Codex, Claude Code or Cursor.

@@ -116,6 +116,23 @@ class BridgeTests(unittest.TestCase):
                     bridge.standalone_payload(entry, root)
                 target.write_bytes(payload[path])
 
+    def test_claude_uploads_contain_only_the_reviewed_skill_folder(self):
+        records = json.loads((bridge.DEST / 'index.json').read_text())
+        uploads = {p['id']: p['claude_upload'] for p in records if 'claude_upload' in p}
+        self.assertEqual(set(uploads), {'copy-editing', 'audit-xls'})
+        for entry in skills.catalogue():
+            if entry['id'] not in uploads:
+                continue
+            with self.subTest(skill=entry['id']):
+                upload = uploads[entry['id']]
+                path = bridge.DEST / upload['file']
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), upload['sha256'])
+                payload = bridge.standalone_payload(entry)
+                with zipfile.ZipFile(path) as archive:
+                    self.assertEqual(sorted(archive.namelist()), sorted(payload))
+                    for name, expected in payload.items():
+                        self.assertEqual(archive.read(name), expected)
+
     def test_self_contained_cli_works_outside_repository(self):
         path = bridge.DEST / 'combination-clear-website-interactions.zip'
         with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(path) as z:

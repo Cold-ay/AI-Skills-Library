@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover useful AI skills, review the evidence, and find a better workflow for your next project."><meta name="theme-color" content="#2854dc"><title>AI Skill Library</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3942f70d212d"><script src="data.js?v=f50ce50ddd4f" defer></script><script src="library-ui.js?v=a4e5c2349183" defer></script><script src="browser-import.js?v=dcd40fe39e86" defer></script><script src="app.js?v=d0f726aae498" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover useful AI skills, review the evidence, and find a better workflow for your next project."><meta name="theme-color" content="#2854dc"><title>AI Skill Library</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3942f70d212d"><script src="data.js?v=0ce521b34937" defer></script><script src="library-ui.js?v=a4e5c2349183" defer></script><script src="browser-import.js?v=dcd40fe39e86" defer></script><script src="app.js?v=58990f179437" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="masthead"><a class="brand" href="#home" aria-label="AI Skill Library home"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>AI Skill Library</span></a><nav aria-label="Main navigation"><a href="#home" data-nav="home">Discover</a><a href="#library" data-nav="library">Skills <span id="nav-count">53</span></a><a href="#combinations" data-nav="combinations">Combinations</a><a href="#mcp" data-nav="connect">MCP</a><a href="#install" data-nav="install">Use in your agent</a><a href="#reports" data-nav="reports">Reports</a><a href="#about" data-nav="about">About</a></nav><button id="reading-toggle" lang="zh-Hant" type="button" aria-pressed="false">繁體中文解說</button><a class="github-link" href="https://github.com/Cold-ay/AI-Skills-Library" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0019.5 5a5 5 0 00-.1-3s-1.2-.4-3.6 1.3a12 12 0 00-6.6 0C6.8 1.6 5.6 2 5.6 2a5 5 0 00-.1 3A5.4 5.4 0 004 8.5c0 5.4 3.2 6.6 6.5 7-.6.5-.6 1.2-.5 2V21"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a></header>
 <main id="content" tabindex="-1">
@@ -19,13 +19,22 @@
   <aside class="bridge-controls"><h2>Make it yours</h2>
    <label>What would you like to use?<select id="bridge-kind"><option value="skill">A skill</option><option value="combination">A combination</option></select></label>
    <label>Choose from the library<select id="bridge-item"></select></label>
-   <label>Your platform<select id="bridge-platform"><option value="codex">Codex · local</option><option value="claude">Claude Code · local</option><option value="cursor">Cursor · local</option></select></label>
+   <label>Your platform<select id="bridge-platform"><option value="codex">Codex · local</option><option value="claude">Claude Code · local</option><option value="claude-web" hidden disabled>Claude.ai · web chat</option><option value="cursor">Cursor · local</option></select></label>
    <label>Install for<select id="bridge-scope"><option value="project">One project</option><option value="user">All my local projects</option></select></label>
    <label>Your computer<select id="bridge-computer"><option value="posix">macOS / Linux</option><option value="windows">Windows · PowerShell</option></select></label>
    <p class="bridge-note">Local folders make skills available to the selected agent. Cloud chats and remote workers need their own setup.</p>
   </aside>
   <div class="bridge-content">
    <div class="bridge-selection"><span class="tag" id="bridge-availability"></span><h2 id="bridge-title"></h2><p id="bridge-summary"></p><p class="zh-note" lang="zh-Hant" id="bridge-zh"></p><details><summary>Requirements & source evidence</summary><p id="bridge-requirements"></p><p id="bridge-evidence"></p><a id="bridge-source" class="quiet-link">Review source ↗</a></details></div>
+   <section id="claude-upload" class="project-import" aria-labelledby="claude-upload-heading" hidden>
+    <h3 id="claude-upload-heading">Add to Claude.ai</h3>
+    <p>Download the skill ZIP. In Claude’s Skills settings, choose <strong>+ → Create skill → Upload a skill</strong>, select the ZIP, then enable it.</p>
+    <p class="zh-note" lang="zh-Hant">下載技能 ZIP，在 Claude 的「Customize → Skills」按「+ → Create skill → Upload a skill」，上傳整個 ZIP 並啟用技能。</p>
+    <a id="claude-upload-download" class="button primary" download>Download skill ZIP ↓</a>
+    <a id="claude-upload-settings" href="https://claude.ai/customize/skills" class="button small" target="_blank" rel="noopener noreferrer">Open Claude Skills ↗</a>
+    <p id="claude-upload-next">After enabling the skill, paste this request into a new Claude chat with your text or workbook.</p>
+    <code id="claude-upload-prompt"></code> <button id="claude-upload-copy" class="button small" type="button">Copy chat prompt</button>
+   </section>
    <section id="project-import" class="project-import" aria-labelledby="project-import-heading" hidden>
     <h3 id="project-import-heading">Import to your project</h3>
     <p id="project-import-description"></p><p class="zh-note" lang="zh-Hant">選擇代理實際開啟的專案資料夾，並允許瀏覽器存取。完成後，在同一專案的新對話輸入下方指令。</p>

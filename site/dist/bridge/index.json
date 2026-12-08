@@ -11,7 +11,11 @@
     "files": 2,
     "folders": [
       "audit-xls"
-    ]
+    ],
+    "claude_upload": {
+      "file": "claude-audit-xls.zip",
+      "sha256": "1473f268d043d3b5ddddf25518ab29470b68f9f1ca5f2bc68639b36bb83f8245"
+    }
   },
   {
     "kind": "skill",
@@ -39,7 +43,11 @@
     "files": 6,
     "folders": [
       "copy-editing"
-    ]
+    ],
+    "claude_upload": {
+      "file": "claude-copy-editing.zip",
+      "sha256": "ce51d03c55c44793252b39e0e3333a6a1fddf82b86fd575ec34369c2f1229006"
+    }
   },
   {
     "kind": "skill",
