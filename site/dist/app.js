@@ -55,14 +55,31 @@ function importLink(kind, id) {
  const url = '#install/' + kind + '/' + id;
  return available ? caption(link(url + '?import=project', 'Import to project…', 'button primary'),'匯入專案…') : caption(link(url, 'Setup options ↗', 'quiet-link bridge-launch'),'查看設定方式 ↗');
 }
-function skillCard(s,heading='h2'){const card=el('article','skill-card');const top=el('div','card-top');top.append(caption(el('span','tag',names[s.category]||s.category),readingNotes.categories[s.category]),cardStars(s));card.append(top,el(heading,'',s.id),el('p','',s.summary),chineseNote(readingNotes.skills[s.id]),caption(el('span','badge '+s.codex.status,statuses[s.codex.status]),evidenceZh[s.codex.status]));const details=el('details');details.append(caption(el('summary','','Evidence & installation'),'證據與安裝'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Research snapshot: '+formatStars(s.stars)+' stars on '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
-function renderSkills(){const query=$('#skill-search').value.trim().toLowerCase(),category=$('#category-select').value,compat=$('#compat-select').value;const found=skills.filter(s=>(category==='all'||s.category===category)&&(compat==='all'||s.codex.status===compat)&&JSON.stringify([s.id,s.invocation,s.summary,s.reason,s.requirements,s.repo,readingNotes.skills[s.id],readingNotes.categories[s.category]]).toLowerCase().includes(query));const mode=normalizeSort($('#skill-sort')?.value);$('#skills').replaceChildren(...sortSkills(found,mode,starCount).map(s=>skillCard(s)));$('#library-results').textContent=found.length+' of '+skills.length+' skills · '+sortLabels[mode];$('#skill-empty').hidden=!!found.length;}
+function skillCard(s,heading='h2'){const card=el('article','skill-card');card.dataset.skill=s.id;const top=el('div','card-top');top.append(caption(el('span','tag',names[s.category]||s.category),readingNotes.categories[s.category]),cardStars(s));card.append(top,el(heading,'',s.id),el('p','',s.summary),chineseNote(readingNotes.skills[s.id]),caption(el('span','badge '+s.codex.status,statuses[s.codex.status]),evidenceZh[s.codex.status]));const details=el('details');details.append(caption(el('summary','','Evidence & installation'),'證據與安裝'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Research snapshot: '+formatStars(s.stars)+' stars on '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
+function renderSkills() {
+ const query = $('#skill-search').value.trim().toLowerCase();
+ const category = $('#category-select').value, compat = $('#compat-select').value;
+ const found = skills.filter(s => (category === 'all' || s.category === category)
+  && (compat === 'all' || s.codex.status === compat)
+  && JSON.stringify([s.id,s.invocation,s.summary,s.reason,s.requirements,s.repo,readingNotes.skills[s.id],readingNotes.categories[s.category]]).toLowerCase().includes(query));
+ const mode = normalizeSort($('#skill-sort').value);
+ const grid = $('#skills');
+ const previous = new Map([...grid.children].map(card => [card.dataset.skill, card]));
+ const cards = sortSkills(found, mode, starCount).map(skill => previous.get(skill.id) || skillCard(skill));
+ if (cards.length !== grid.children.length || cards.some((card, i) => grid.children[i] !== card)) {
+  grid.replaceChildren(...cards);
+ }
+ $('#library-results').textContent = found.length + ' of ' + skills.length + ' skills · ' + sortLabels[mode];
+ $('#skill-empty').hidden = !!found.length;
+}
 
 for(const id of ['skill-search','category-select','compat-select','skill-sort'])$('#'+id).addEventListener(id==='skill-search'?'input':'change',()=>{renderSkills();const category=$('#category-select').value;const params=new URLSearchParams();if($('#skill-search').value)params.set('q',$('#skill-search').value);if($('#compat-select').value!=='all')params.set('evidence',$('#compat-select').value);if($('#skill-sort')?.value!=='curated')params.set('sort',normalizeSort($('#skill-sort')?.value));history.replaceState(null,'','#library'+(category==='all'?'':'/'+category)+(params.size?'?'+params:''));});
 function article(slug){const p=posts.find(p=>p.slug===slug);const container=$('#article');container.replaceChildren();if(!p){container.append(el('h1','','Report not found'),el('p','','Return to the reports to choose an available report.'));return;}
 const head=el('header','article-header');head.append(el('span','tag',p.category),el('h1','',p.title));const meta=el('div','meta');meta.append(el('span','',p.date),el('span','',p.readTime+' minute read'),el('span','','AI Skill Library'));head.append(meta,chineseNote(reportNote(p.slug)));const actions=el('div','article-actions');actions.append(link(p.source,'View Markdown source ↗'));const exportButton=el('button','','Download report ↓');exportButton.type='button';exportButton.addEventListener('click',()=>{const zh=p.zhMarkdown&&document.documentElement.hasAttribute('data-zh-notes');download(p.slug+(zh?'.zh-Hant':'')+'.md',zh?p.zhMarkdown:p.markdown);});actions.append(exportButton);head.append(actions);const body=el('article','prose');body.innerHTML=p.html;container.append(head,body);
 if(p.zhHtml){body.classList.add('paired-original');const localized=el('article','prose report-translation');localized.lang='zh-Hant';localized.innerHTML=p.zhHtml;container.append(localized);}document.title=p.title+' — AI Skill Library';}
-function route(){const value=location.hash.slice(1)||'stars';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['stars','home','reports','library','article','draft','about','combinations','connect','install'];const target=page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='stars'?'GitHub star tracker — AI Skill Library':target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
+function route(){
+ if (/^#stars(?:[/?]|$)/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/^#stars/, '#library'));
+ const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','draft','about','combinations','connect','install'];const target=page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='library'?'Skills — AI Skill Library':target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
 try{const stored=JSON.parse(localStorage.getItem('ai-skill-library-draft') || localStorage.getItem('fieldnotes-draft')||'null');if(stored){$('#draft-title').value=String(stored.title||'');$('#draft-body').value=String(stored.body||'');$('#draft-status').textContent='Your previous browser draft has been restored.';}}catch{$('#draft-status').textContent='Browser storage unavailable. Export your draft to keep it.';}
 $('#draft-form').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('ai-skill-library-draft',JSON.stringify({title:$('#draft-title').value,body:$('#draft-body').value}));$('#draft-status').textContent='Saved in this browser. Export Markdown to add it to the repository.';}catch{$('#draft-status').textContent='Could not save to browser storage. Use Export .md to keep your work.';}});
 $('#export-draft').addEventListener('click',()=>{if(!$('#draft-form').reportValidity())return;const title=$('#draft-title').value.trim(),body=$('#draft-body').value;const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'report';download(date+'-'+slug+'.md','# '+title+'\n\n'+body+'\n');$('#draft-status').textContent='Markdown exported. Add it to reports/ and rebuild to publish.';});
@@ -295,11 +312,10 @@ function initReadingNotes() {
   const text = [...node.childNodes].find(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
   if (text) labels.push({text, node, lang:node.lang, en:text.textContent, zh});
  }
- const nav = {stars:'星數追蹤',home:'探索',library:'技能',combinations:'技能組合',install:'在代理中使用',reports:'研究報告',about:'關於'};
+ const nav = {home:'探索',library:'技能',combinations:'技能組合',install:'在代理中使用',reports:'研究報告',about:'關於'};
  for (const a of document.querySelectorAll('[data-nav]')) label(a, nav[a.dataset.nav]);
  for (const [selector, zh] of Object.entries({
-  '#stars-title':'GitHub 星數追蹤', '#leaders-title':'星數最多的儲存庫', '#tracking-title':'技能排名',
-  '#stars-empty':'找不到相符的技能。請嘗試其他技能或儲存庫名稱。', '#library-view h1':'尋找適合任務的技能', '#combinations-view h1':'按任務選擇技能組合', '#reports-view h1':'研究報告',
+  '#library-view h1':'尋找適合任務的技能', '#combinations-view h1':'按任務選擇技能組合', '#reports-view h1':'研究報告',
   '#install-view h1':'在代理中使用技能', '#about-view h1':'如何判斷技能是否適用', '#draft-view h1':'撰寫報告',
   '#project-import-heading':'匯入本機專案', '.bridge-controls h2':'選擇安裝方式',
   '#claude-upload-heading':'加入 Claude 網頁版', '#claude-upload-download':'下載技能 ZIP ↓',
@@ -307,7 +323,7 @@ function initReadingNotes() {
   '#skill-empty':'找不到相符的技能。請嘗試其他關鍵字或調整篩選條件。',
   '#report-empty':'找不到相符的報告。請嘗試其他關鍵字。'
  })) label($(selector), zh);
- const filters = {'star-search':'搜尋','star-sort':'排序方式','category-select':'分類','compat-select':'Codex 相容性證據','skill-sort':'排序方式','bundle-purpose':'成員技能用途','bundle-agent':'提示適用平台','bridge-kind':'項目類型','bridge-item':'選擇項目','bridge-platform':'使用平台','bridge-scope':'安裝範圍','bridge-computer':'作業系統'};
+ const filters = {'category-select':'分類','compat-select':'Codex 相容性證據','skill-sort':'排序方式','bundle-purpose':'成員技能用途','bundle-agent':'提示適用平台','bridge-kind':'項目類型','bridge-item':'選擇項目','bridge-platform':'使用平台','bridge-scope':'安裝範圍','bridge-computer':'作業系統'};
  for (const [id, zh] of Object.entries(filters)) label(document.getElementById(id).closest('label'), zh);
  for (const id of ['category-select','bundle-purpose']) {
   for (const option of document.getElementById(id).options)
@@ -316,7 +332,6 @@ function initReadingNotes() {
  for (const tile of document.querySelectorAll('.category-tile')) label(tile.querySelector('h3'), readingNotes.categories[tile.dataset.category]);
  for (const a of document.querySelectorAll('#topic-links a')) label(a, readingNotes.categories[a.hash.split('/')[1]]);
  const values = {
-  'star-sort':{'stars-desc':'星數最多','stars-asc':'星數最少',change:'增幅最大',name:'技能名稱'},
   'compat-select':{all:'所有證據','verified-static':'官方靜態證據','upstream-claimed':'上游聲稱支援',unknown:'相容性未明'},
   'skill-sort':{curated:'編輯排序','stars-desc':'GitHub 星數：由高至低','stars-asc':'GitHub 星數：由低至高',name:'名稱：A–Z',recent:'最近研究優先',evidence:'Codex 證據等級'},
   'bridge-kind':{skill:'獨立技能',combination:'技能組合'},'bridge-scope':{project:'單一專案',user:'所有本機專案'},
@@ -326,7 +341,7 @@ function initReadingNotes() {
   for (const option of document.getElementById(id).options) label(option, translations[option.value]);
  }
  const searches = [
-  ['star-search','技能或儲存庫名稱'], ['skill-search','搜尋技能，例如「寫作」、「公式」或 React'],
+  ['skill-search','搜尋技能，例如「寫作」、「公式」或 React'],
   ['bundle-search','搜尋流程，例如「交接」或「簡報」'], ['report-search','搜尋研究報告']
  ].map(([id, zh]) => ({input:document.getElementById(id), en:document.getElementById(id).placeholder, zh}));
  function apply() {
@@ -350,108 +365,33 @@ function initReadingNotes() {
 initReadingNotes();
 
 function updateCardStars(node, reading) {
- const description = formatStars(reading.stars) + ' GitHub stars · ' + reading.date;
+ const description = reading.repo + ' · ' + formatStars(reading.stars) + ' GitHub stars observed ' + reading.date
+  + (reading.missed ? ' (last available count)' : '');
  node.textContent = '☆ ' + formatStars(reading.stars);
  node.title = description;
  node.setAttribute('aria-label', description);
 }
 
 function cardStars(skill) {
- const node = link('#stars', '', 'card-stars');
+ const node = link('https://github.com/' + skill.repo + '/stargazers', '', 'card-stars');
  node.dataset.repo = skill.repo.toLowerCase();
  updateCardStars(node, starReading(skill));
  return node;
 }
 
-function renderStarLeaders() {
- const leaders = [...repoReadings.values()].sort((a,b) => b.stars - a.stars || a.repo.localeCompare(b.repo)).slice(0,3);
- const rows = leaders.map(reading => {
-  const button = el('button','leader-row');
-  button.type = 'button';
-  button.title = 'Show skills from ' + reading.repo;
-  const meter = el('span','leader-meter');
-  const bar = el('span');
-  bar.style.width = (100 * reading.stars / (leaders[0].stars || 1)) + '%';
-  meter.append(bar);
-  button.append(el('span','leader-name',reading.repo), el('strong','',formatStars(reading.stars)), meter);
-  button.addEventListener('click', () => {
-   $('#star-search').value = reading.repo;
-   renderStarTable();
-   $('#star-search').focus();
-  });
-  return button;
- });
- $('#star-leaders').replaceChildren(...rows);
-}
-
-function renderStarTable() {
- const query = $('#star-search').value.trim().toLowerCase();
- const mode = $('#star-sort').value;
- const found = skills.filter(s => [s.id,s.repo,s.invocation,readingNotes.skills[s.id]].some(value => value?.toLowerCase().includes(query)));
- const sorted = sortSkills(found, mode === 'change' ? 'stars-desc' : mode, starCount);
- if (mode === 'change') {
-  sorted.sort((a,b) => {
-   const left = starReading(a).change, right = starReading(b).change;
-   if (left === right) return 0;
-   if (left === null) return 1;
-   if (right === null) return -1;
-   return right - left;
-  });
- }
- const rows = sorted.map(skill => {
-  const reading = starReading(skill);
-  const row = el('tr');
-  const name = el('th','tracker-skill');
-  name.scope = 'row';
-  name.append(link('#library?q=' + encodeURIComponent(skill.id), skill.id),
-   link('https://github.com/' + skill.repo, skill.repo, 'tracker-source'));
-  const change = reading.change;
-  const delta = el('td', 'tracker-change');
-  if (change === null) {
-   delta.append(el('span','', '—'), el('small','', 'First reading'));
-  } else {
-   const value = (change > 0 ? '+' : '') + formatStars(change);
-   delta.append(el('strong',change > 0 ? 'gain' : change < 0 ? 'loss' : '',value),
-    el('small','','since ' + reading.previousDate));
-  }
-  const observed = el('td','tracker-observed');
-  const history = el('details');
-  const summary = el('summary','',reading.date);
-  summary.setAttribute('aria-label', 'Star history for ' + skill.id + ', last observed ' + reading.date);
-  history.append(summary);
-  const list = el('ul','tracker-history');
-  for (const [date, count] of reading.dates.length ? reading.dates : [[reading.date, reading.stars]]) {
-   const item = el('li');
-   item.append(el('span','',date),el('strong','',formatStars(count)));
-   list.append(item);
-  }
-  history.append(list);
-  observed.append(history);
-  if (reading.missed) observed.append(el('small','','Last known count'));
-  row.append(name, el('td','tracker-count',formatStars(reading.stars)), delta, observed);
-  return row;
- });
- $('#star-rows').replaceChildren(...rows);
- $('#star-result-count').textContent = found.length + ' of ' + skills.length + ' skills';
- $('#stars-empty').hidden = !!found.length;
-}
-
-$('#tracker-skills').textContent = skills.length;
-$('#tracker-repos').textContent = repoReadings.size;
-$('#star-search').addEventListener('input', renderStarTable);
-$('#star-sort').addEventListener('change', renderStarTable);
-let displayedHistory;
+let displayedHistory = starHistory;
 starTracker.watch(starHistory, (snapshot, offline) => {
  if (snapshot !== displayedHistory) {
   displayedHistory = snapshot;
   repoReadings = starTracker.readings(skills, snapshot, starHistory);
-  renderStarLeaders();
-  renderStarTable();
   for (const node of document.querySelectorAll('.card-stars')) updateCardStars(node, repoReadings.get(node.dataset.repo));
   if ($('#skill-sort').value.startsWith('stars-')) renderSkills();
  }
  const stamp = new Date(snapshot.updated_at).toISOString().slice(0,16).replace('T',' ');
  const missed = snapshot.unavailable.length;
- $('#star-freshness').textContent = (offline ? 'Saved snapshot' : 'Last collection') + ' · ' + stamp + ' UTC'
-  + (missed ? ' · ' + missed + ' unavailable' : '');
+ const status = $('#skill-star-status');
+ status.textContent = (offline ? 'Saved GitHub star counts' : 'Daily GitHub star counts') + ' · ' + stamp + ' UTC.'
+  + (missed ? ' Earlier counts shown for ' + missed + ' repositories.' : '');
+ caption(status, (offline ? '已儲存的 GitHub 星數' : '每日更新的 GitHub 星數') + ' · ' + stamp + ' UTC。'
+  + (missed ? missed + ' 個儲存庫顯示上次取得的星數。' : ''));
 });

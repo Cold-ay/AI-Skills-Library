@@ -64,7 +64,7 @@ Codex labels distinguish static official evidence, upstream support claims and u
 
 The redesigned AI Skill Library uses static HTML, CSS and JavaScript. See [Vercel setup](docs/VERCEL.md) for its hosting configuration.
 
-The star tracker opens on the home URL and at `#stars`. Search by skill or repository, sort by total or gain, and expand an observation date to see its history. GitHub Actions collects repository stars daily at 00:17 UTC (08:17 Hong Kong). Each skill from a shared repository uses the same readings. [Star tracking and publishing](docs/WEBSITE.md#github-star-tracker)
+Each card on the [Skills page](https://ai-skill-library.vercel.app/#library) shows its source repository’s GitHub star count. GitHub Actions refreshes the counts daily at 00:17 UTC (08:17 Hong Kong). Both star sort options use those counts. [How star updates work](docs/WEBSITE.md#skill-card-star-counts)
 
 Reports are added manually under `reports/`. The existing 2026-10-21 snapshot is preserved, including its collection errors. The video review and the 2026-10-21 weekly review are separate dated articles. No weekly schedule, report automation or scheduling template is included.
 

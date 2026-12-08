@@ -1,4 +1,4 @@
-/* Daily repository observations shared by the tracker and catalogue cards. */
+/* Daily GitHub star readings for skill cards and catalogue sorting. */
 (function (root) {
   'use strict';
   const feed = 'https://raw.githubusercontent.com/Cold-ay/AI-Skills-Library/star-history/stars.json';
@@ -16,17 +16,19 @@
     const byRepo = new Map();
     for (const skill of skills) {
       const key = skill.repo.toLowerCase();
-      const current = byRepo.get(key);
-      if (current && (current.dates.length || current.date >= skill.observed_at.slice(0, 10))) continue;
-      const history = snapshot.repositories[key];
-      const dates = Object.entries(history || bundled.repositories[key] || {}).sort(([a], [b]) => b.localeCompare(a));
-      const [date, stars] = dates[0] || [skill.observed_at.slice(0, 10), skill.stars];
-      const previous = dates[1];
-      byRepo.set(key, {
-        repo: skill.repo, stars, date, dates,
-        previousDate: previous?.[0], change: previous ? stars - previous[1] : null,
-        missed: !history || !dates.length || snapshot.unavailable.includes(key)
-      });
+      const date = skill.observed_at.slice(0, 10);
+      if (!byRepo.has(key) || date > byRepo.get(key).date) {
+        byRepo.set(key, {repo: skill.repo, date, stars: skill.stars, missed: true});
+      }
+    }
+    for (const [key, reading] of byRepo) {
+      const history = {...bundled.repositories[key], ...snapshot.repositories[key]};
+      const date = Object.keys(history).sort().pop();
+      if (date && date >= reading.date) {
+        reading.date = date;
+        reading.stars = history[date];
+        reading.missed = !Object.hasOwn(snapshot.repositories[key] || {}, date) || snapshot.unavailable.includes(key);
+      }
     }
     return byRepo;
   }

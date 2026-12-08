@@ -10,11 +10,11 @@ AI Skill Library is a static, English-language journal generated from the review
 - New note: a browser-local Markdown draft editor with explicit save and export.
 - Curation: evidence labels and the manual editorial standard.
 
-The static site includes a bundled star snapshot. Its tracker can also read a newer public data feed without visitor credentials.
+The static site includes a bundled star snapshot. Skill cards also read a newer public data feed when available.
 
-## GitHub star tracker
+## Skill card star counts
 
-The landing page and `#stars` show the latest count for each skill's source repository. Select a repository in the chart to filter the rankings. The change column compares the two most recent dated observations and shows the comparison date. Expand the last observation to inspect up to 30 recorded days. Skills under the same repository share one history. Historical articles and catalogue evidence keep their original counts.
+On the Skills page (`#library`), each card shows the latest GitHub star count for its source repository. The count links to the repository’s stargazers, and its tooltip includes the observation date. The collection time appears beneath the filters. Both star sort options use the displayed counts. Skills in a shared repository show the same total.
 
 The [refresh workflow](../.github/workflows/update-stars.yml) runs on the default branch daily at 00:17 UTC with GitHub Actions enabled. **Actions → Update repository stars → Run workflow** also starts a collection. The workflow uses the built-in token with permission to write the `star-history` branch. It publishes a single `stars.json` there. The browser checks that public feed on load and every 15 minutes while visible. Later observations reach an existing site deployment without a rebuild. If hosted from a fork, set the feed URL in `site/dist/star-tracker.js` to that fork.
 

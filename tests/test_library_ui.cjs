@@ -20,8 +20,9 @@ test('catalogue star sorting shares the latest repository reading across skills'
  assert.ok(!validSnapshot({...feed,repositories:{'dev/tools':{'2026-12-08':null}}}));
  const byRepo = readings(skills,feed);
  assert.equal(byRepo.size,2);
- assert.equal(byRepo.get('dev/tools').change,-10);
- assert.equal(byRepo.get('other/skills').change,null);
+ assert.equal(byRepo.get('dev/tools').stars,0);
+ assert.equal(byRepo.get('dev/tools').date,'2026-12-08');
+ assert.equal(byRepo.get('other/skills').stars,2);
  assert.equal(byRepo.get('other/skills').missed,true);
  const getStars = skill => byRepo.get(skill.repo.toLowerCase()).stars;
  assert.deepEqual(ids(sortSkills(skills,'stars-desc',getStars)), ['alpha','beta','zulu']);
