@@ -2,7 +2,7 @@
 
 An evidence-based catalogue of useful AI skills, with a small discovery/install CLI and an editorial report website. Covers website/UI, presentations/PPT, mobile app design, video, coding, token/context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, diagrams/visualization, planning and specs, and Excel workbooks.
 
-**76 curated entries · 33 combinations · 5 downloadable packs · English originals and Traditional Chinese reading notes · Manual reports · No scheduled updates**
+**76 curated entries · 33 combinations · 5 downloadable packs · English originals and Traditional Chinese reading notes · Daily GitHub star tracking · Manual reports**
 
 Use **繁體中文解說** on the website for Traditional Chinese explanations of skills, combinations and research reports. Search accepts terms such as 寫作 and 公式. The latest report compares three writing skills and two Excel skills. [English report](reports/2026-12-08-writing-excel.md) · [繁體中文全文](reports/translations/zh-Hant/2026-12-08-writing-excel.md)
 
@@ -63,6 +63,8 @@ Codex labels distinguish static official evidence, upstream support claims and u
 ## Reports and website
 
 The redesigned AI Skill Library uses static HTML, CSS and JavaScript. See [Vercel setup](docs/VERCEL.md) for its hosting configuration.
+
+The star tracker opens on the home URL and at `#stars`. Search by skill or repository, sort by total or gain, and expand an observation date to see its history. GitHub Actions collects repository stars daily at 00:17 UTC (08:17 Hong Kong). Each skill from a shared repository uses the same readings. [Star tracking and publishing](docs/WEBSITE.md#github-star-tracker)
 
 Reports are added manually under `reports/`. The existing 2026-10-21 snapshot is preserved, including its collection errors. The video review and the 2026-10-21 weekly review are separate dated articles. No weekly schedule, report automation or scheduling template is included.
 

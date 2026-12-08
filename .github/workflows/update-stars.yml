@@ -1,0 +1,51 @@
+name: Update repository stars
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/skills.json'
+      - 'scripts/update_stars.py'
+      - '.github/workflows/update-stars.yml'
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-star-history
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - name: Refresh the star history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/star-history; then
+            git show origin/star-history:stars.json > "$RUNNER_TEMP/stars.json"
+          else
+            cp catalog/star-history.json "$RUNNER_TEMP/stars.json"
+          fi
+          python3 scripts/update_stars.py --output "$RUNNER_TEMP/stars.json"
+      - name: Publish the data feed
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/star-history; then
+            git switch --detach origin/star-history
+          else
+            git switch --orphan star-history
+          fi
+          cp "$RUNNER_TEMP/stars.json" stars.json
+          git add -- stars.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh GitHub star counts"
+            git push origin HEAD:refs/heads/star-history
+          fi

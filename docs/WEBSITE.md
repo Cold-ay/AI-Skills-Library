@@ -10,7 +10,15 @@ AI Skill Library is a static, English-language journal generated from the review
 - New note: a browser-local Markdown draft editor with explicit save and export.
 - Curation: evidence labels and the manual editorial standard.
 
-No external fonts, analytics, runtime packages, API credentials or network data fetching are required by the static site. Opening repository/source links leaves the site.
+The static site includes a bundled star snapshot. Its tracker can also read a newer public data feed without visitor credentials.
+
+## GitHub star tracker
+
+The landing page and `#stars` show the latest count for each skill's source repository. Select a repository in the chart to filter the rankings. The change column compares the two most recent dated observations and shows the comparison date. Expand the last observation to inspect up to 30 recorded days. Skills under the same repository share one history. Historical articles and catalogue evidence keep their original counts.
+
+The [refresh workflow](../.github/workflows/update-stars.yml) runs on the default branch daily at 00:17 UTC with GitHub Actions enabled. **Actions → Update repository stars → Run workflow** also starts a collection. The workflow uses the built-in token with permission to write the `star-history` branch. It publishes a single `stars.json` there. The browser checks that public feed on load and every 15 minutes while visible. Later observations reach an existing site deployment without a rebuild. If hosted from a fork, set the feed URL in `site/dist/star-tracker.js` to that fork.
+
+Failed repository reads retain the last count with its date. If every read fails, the job fails and the published feed stays at its last successful collection. If the browser cannot reach the feed, it uses the newest snapshot available from its cache or the site build. To update the bundled copy, run `python3 scripts/update_stars.py` followed by `python3 site/build.py`. The collector accepts an optional `GH_TOKEN` environment variable for authenticated GitHub API access.
 
 ## Write a report
 
@@ -55,7 +63,7 @@ Reference: [Claude Code project memory](https://code.claude.com/docs/en/memory).
 
 ## Skill sorting and member purposes
 
-The Skills page supports curated order, GitHub stars (descending/ascending), alphabetical name, newest research observation, and documentary Codex evidence level. Sorting applies after category, evidence and text filters, preserves the source catalogue order, and uses names to break ties. The URL's `sort` parameter restores the selection on reload; unknown values fall back to curated order. Research date means `observed_at`, not upstream update time. Repository stars come from different dated snapshots and are not quality scores.
+The Skills page supports curated order, latest tracked GitHub stars (descending/ascending), alphabetical name, newest research observation, and documentary Codex evidence level. Sorting applies after category, evidence and text filters, preserves the source catalogue order, and uses names to break ties. The URL's `sort` parameter restores the selection on reload. Research date uses the catalogue's original `observed_at`. Each card's evidence details include the count recorded during that review.
 
 Combination members display their catalogue category, general purpose and task-specific workflow role as separate fields. **Contains skills for** selects workflows containing at least one skill in that category; all stages remain visible and in their original order. It intersects with the existing workflow search and works with either host prompt option.
 

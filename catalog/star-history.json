@@ -1,0 +1,193 @@
+{
+  "updated_at": "2026-12-08T15:46:23+00:00",
+  "unavailable": [],
+  "repositories": {
+    "addyosmani/agent-skills": {
+      "2026-10-21": 109160,
+      "2026-12-08": 123492
+    },
+    "aklofas/kicad-happy": {
+      "2026-10-27": 1508,
+      "2026-12-08": 1948
+    },
+    "aminblg/simpleenglish": {
+      "2026-12-06": 4811,
+      "2026-12-08": 4830
+    },
+    "anthropics/financial-services": {
+      "2026-12-08": 41743
+    },
+    "anthropics/skills": {
+      "2026-10-21": 182446,
+      "2026-12-08": 205792
+    },
+    "avdlee/swiftui-agent-skill": {
+      "2026-10-30": 3794,
+      "2026-12-08": 3957
+    },
+    "blader/humanizer": {
+      "2026-10-21": 59130,
+      "2026-12-08": 78309
+    },
+    "cathrynlavery/diagram-design": {
+      "2026-11-29": 74951,
+      "2026-12-08": 80712
+    },
+    "composiohq/awesome-claude-skills": {
+      "2026-12-08": 81242
+    },
+    "conardli/garden-skills": {
+      "2026-10-21": 13036,
+      "2026-12-08": 16432
+    },
+    "coreyhaines31/marketingskills": {
+      "2026-12-08": 65157
+    },
+    "currents-dev/playwright-best-practices-skill": {
+      "2026-11-05": 419,
+      "2026-12-08": 452
+    },
+    "dominikmartn/nothing-design-skill": {
+      "2026-10-21": 2833,
+      "2026-12-08": 2925
+    },
+    "dongshuyan/compass-skills": {
+      "2026-10-27": 761,
+      "2026-12-08": 773
+    },
+    "emilkowalski/skills": {
+      "2026-11-29": 60935,
+      "2026-12-08": 63717
+    },
+    "expo/skills": {
+      "2026-10-30": 3819,
+      "2026-12-08": 4352
+    },
+    "google-labs-code/stitch-skills": {
+      "2026-10-21": 8545,
+      "2026-12-08": 17333
+    },
+    "greensock/gsap-skills": {
+      "2026-10-21": 16731,
+      "2026-12-08": 19694
+    },
+    "hugohe3/ppt-master": {
+      "2026-11-15": 76891,
+      "2026-12-08": 83273
+    },
+    "irenerachel/visual-style-ppt-skill": {
+      "2026-11-15": 398,
+      "2026-12-08": 404
+    },
+    "jakubkrehel/make-interfaces-feel-better": {
+      "2026-12-06": 4476,
+      "2026-12-08": 4517
+    },
+    "jame581/godotprompter": {
+      "2026-10-27": 873,
+      "2026-12-08": 1031
+    },
+    "janestreet/agent_skills": {
+      "2026-11-29": 12196,
+      "2026-12-08": 17745
+    },
+    "jimliu/baoyu-skills": {
+      "2026-11-15": 27549,
+      "2026-12-08": 28303
+    },
+    "k-dense-ai/scientific-agent-skills": {
+      "2026-10-21": 53459,
+      "2026-12-08": 59961
+    },
+    "kangarooking/cangjie-skill": {
+      "2026-10-27": 11767,
+      "2026-12-08": 13633
+    },
+    "leonxlnx/taste-skill": {
+      "2026-10-21": 99768,
+      "2026-12-08": 127052
+    },
+    "lewislulu/html-ppt-skill": {
+      "2026-11-15": 9091,
+      "2026-12-08": 9379
+    },
+    "mattpocock/skills": {
+      "2026-10-22": 300066,
+      "2026-12-06": 340513,
+      "2026-12-08": 342654
+    },
+    "muratcankoylan/agent-skills-for-context-engineering": {
+      "2026-10-21": 18178,
+      "2026-10-22": 18189,
+      "2026-10-30": 18252,
+      "2026-12-08": 18502
+    },
+    "nestjs/agent-skills": {
+      "2026-11-29": 170,
+      "2026-12-08": 181
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "2026-10-21": 137926,
+      "2026-12-08": 161045
+    },
+    "nutlope/hallmark": {
+      "2026-10-21": 30440,
+      "2026-12-08": 68534
+    },
+    "obra/superpowers": {
+      "2026-10-21": 302498,
+      "2026-10-22": 303236,
+      "2026-10-30": 309217,
+      "2026-12-08": 334858
+    },
+    "op7418/guizang-ppt-skill": {
+      "2026-11-15": 29800,
+      "2026-12-08": 31079
+    },
+    "openai/plugins": {
+      "2026-10-21": 7517,
+      "2026-12-08": 8607
+    },
+    "openai/skills": {
+      "2026-10-21": 28189,
+      "2026-12-08": 29387
+    },
+    "pbakaus/impeccable": {
+      "2026-10-21": 83690,
+      "2026-12-08": 123943
+    },
+    "product-on-purpose/pm-skills": {
+      "2026-10-27": 763,
+      "2026-12-08": 858
+    },
+    "remotion-dev/skills": {
+      "2026-10-21": 5431,
+      "2026-12-08": 8997
+    },
+    "rorkai/app-store-connect-cli-skills": {
+      "2026-10-27": 1106,
+      "2026-12-08": 1178
+    },
+    "t3dotgg/tstack": {
+      "2026-12-06": 4543,
+      "2026-12-08": 4590
+    },
+    "vercel-labs/agent-browser": {
+      "2026-10-21": 44368,
+      "2026-12-08": 55862
+    },
+    "vercel-labs/agent-skills": {
+      "2026-10-30": 33249,
+      "2026-12-08": 35655
+    },
+    "wondelai/skills": {
+      "2026-10-27": 2509,
+      "2026-11-05": 2590,
+      "2026-12-08": 3168
+    },
+    "zarazhangrui/frontend-slides": {
+      "2026-11-15": 32329,
+      "2026-12-08": 34088
+    }
+  }
+}

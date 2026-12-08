@@ -12,7 +12,7 @@ AI Skill Library is configured as a static Vercel project. The generated website
 6. The root `vercel.json` sets Output Directory to `site/dist`, with empty build and installation commands. Generated assets are already included, so the Vercel build does not require Python, Node packages or credentials.
 7. Review the intended account and project, then deploy.
 
-The empty build step is intentional: this version serves checked-in static output. If reports or catalogue data changes, run the local generator and include its data.js output in your commit. No scheduled reports, automatic source fetching or server-side storage are configured.
+Vercel serves the checked-in static output. After editing reports or catalogue data, run the local generator and include its data.js output in your commit. The [daily star collector](WEBSITE.md#github-star-tracker) publishes to a separate GitHub data branch. Routine star updates reach the production website through that feed.
 
 ## Standalone template archive
 

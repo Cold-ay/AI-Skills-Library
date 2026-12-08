@@ -8,6 +8,25 @@ const rows=[
  {id:'alpha',stars:100,observed_at:'2026-10-31',category:'token-context',codex:{status:'upstream-claimed'}}
 ];
 const ids=items=>items.map(s=>s.id);
+test('catalogue star sorting shares the latest repository reading across skills', () => {
+ const {readings, validSnapshot} = require('../site/dist/star-tracker.js');
+ const skills = [
+  {...rows[0], repo:'Dev/Tools'}, {...rows[1], repo:'dev/tools'}, {...rows[2], repo:'other/skills'}
+ ];
+ const feed = {updated_at:'2026-12-08T00:17:00Z', unavailable:['other/skills'], repositories:{
+  'dev/tools':{'2026-12-07':10,'2026-12-08':0}, 'other/skills':{'2026-12-06':2}
+ }};
+ assert.ok(validSnapshot(feed));
+ assert.ok(!validSnapshot({...feed,repositories:{'dev/tools':{'2026-12-08':null}}}));
+ const byRepo = readings(skills,feed);
+ assert.equal(byRepo.size,2);
+ assert.equal(byRepo.get('dev/tools').change,-10);
+ assert.equal(byRepo.get('other/skills').change,null);
+ assert.equal(byRepo.get('other/skills').missed,true);
+ const getStars = skill => byRepo.get(skill.repo.toLowerCase()).stars;
+ assert.deepEqual(ids(sortSkills(skills,'stars-desc',getStars)), ['alpha','beta','zulu']);
+ assert.equal(skills[0].stars,100);
+});
 test('star sorts are numeric with deterministic alphabetical ties',()=>{
  assert.deepEqual(ids(sortSkills(rows,'stars-desc')),['alpha','zulu','beta']);
  assert.deepEqual(ids(sortSkills(rows,'stars-asc')),['beta','alpha','zulu']);
