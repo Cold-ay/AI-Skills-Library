@@ -365,7 +365,7 @@ function initReadingNotes() {
 initReadingNotes();
 
 function updateCardStars(node, reading) {
- const description = reading.repo + ' · ' + formatStars(reading.stars) + ' GitHub stars observed ' + reading.date
+ const description = 'View ' + reading.repo + ' on GitHub · ' + formatStars(reading.stars) + ' stars observed ' + reading.date
   + (reading.missed ? ' (last available count)' : '');
  node.textContent = '☆ ' + formatStars(reading.stars);
  node.title = description;
@@ -373,7 +373,7 @@ function updateCardStars(node, reading) {
 }
 
 function cardStars(skill) {
- const node = link('https://github.com/' + skill.repo + '/stargazers', '', 'card-stars');
+ const node = link('https://github.com/' + skill.repo, '', 'card-stars');
  node.dataset.repo = skill.repo.toLowerCase();
  updateCardStars(node, starReading(skill));
  return node;

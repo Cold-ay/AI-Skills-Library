@@ -14,7 +14,7 @@ The static site includes a bundled star snapshot. Skill cards also read a newer 
 
 ## Skill card star counts
 
-On the Skills page (`#library`), each card shows the latest GitHub star count for its source repository. The count links to the repository’s stargazers, and its tooltip includes the observation date. The collection time appears beneath the filters. Both star sort options use the displayed counts. Skills in a shared repository show the same total.
+On the Skills page (`#library`), each card shows the latest GitHub star count for its source repository. Selecting the count opens the repository on GitHub. Its tooltip includes the observation date. The collection time appears beneath the filters. Both star sort options use the displayed counts. Skills in a shared repository show the same total.
 
 The [refresh workflow](../.github/workflows/update-stars.yml) runs on the default branch daily at 00:17 UTC with GitHub Actions enabled. **Actions → Update repository stars → Run workflow** also starts a collection. The workflow uses the built-in token with permission to write the `star-history` branch. It publishes a single `stars.json` there. The browser checks that public feed on load and every 15 minutes while visible. Later observations reach an existing site deployment without a rebuild. If hosted from a fork, set the feed URL in `site/dist/star-tracker.js` to that fork.
 
