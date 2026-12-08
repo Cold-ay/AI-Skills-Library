@@ -1,0 +1,54 @@
+{
+  "repo": "coreyhaines31/marketingskills",
+  "api": "https://api.github.com/repos/coreyhaines31/marketingskills",
+  "observed_at": "2026-12-08T15:24:03.379528+00:00",
+  "stars": 65155,
+  "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+  "tree": "2b2edae14d4e8ed7561add5a2f0f4377370a0c23",
+  "default_branch": "main",
+  "github_license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "documents": [
+    {
+      "path": "LICENSE",
+      "blob": "7c48dd638a9ebed49a8ef0c0c4eea90105381cdf"
+    },
+    {
+      "path": "README.md",
+      "blob": "bc6cc61d940f362442410121ba62016c7cd54edc"
+    },
+    {
+      "path": "skills/copy-editing/SKILL.md",
+      "blob": "2065709be9c2571fc34ad79a0f453fb040d8c1c0"
+    }
+  ],
+  "skills": {
+    "skills/copy-editing": [
+      {
+        "path": "skills/copy-editing/SKILL.md",
+        "blob": "2065709be9c2571fc34ad79a0f453fb040d8c1c0"
+      },
+      {
+        "path": "skills/copy-editing/evals/evals.json",
+        "blob": "583b3289c20d1f3f581192192210a0b4f4a8b0e6"
+      },
+      {
+        "path": "skills/copy-editing/references/checklist.md",
+        "blob": "1f33b2100a1d49db4858987e4b6bcbbd783d5b79"
+      },
+      {
+        "path": "skills/copy-editing/references/content-refresh.md",
+        "blob": "5def44f806c36e66b1d69400c33ec63a4e0d024d"
+      },
+      {
+        "path": "skills/copy-editing/references/plain-english-alternatives.md",
+        "blob": "2fc323557dabdee6ee9f0a52e2a4c24f473fc775"
+      }
+    ]
+  }
+}

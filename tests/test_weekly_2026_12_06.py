@@ -19,8 +19,8 @@ class Weekly20261206Tests(unittest.TestCase):
             'grilling': ('planning-specs', 'mattpocock/skills', 'f72828b1963140a33111a18bb3c4c64ebac305bc', 340513, 'upstream-claimed', True),
             'simple-english': ('writing-communication', 'AminBlg/SimpleEnglish', '300432a9e4c473229a7049ab61b8ca2522d9214c', 4811, 'upstream-claimed', True),
         }
-        self.assertEqual(len(skills.catalogue()), 71)
-        self.assertEqual(len(skills.CATEGORIES), 17)
+        self.assertEqual(sum(e['observed_at'][:10] <= '2026-12-06' for e in self.entries.values()), 71)
+        self.assertEqual(len({e['category'] for e in self.entries.values() if e['observed_at'][:10] <= '2026-12-06'}), 17)
         self.assertIn('planning-specs', skills.CATEGORIES)
         self.assertEqual({e['category'] for e in skills.catalogue()}, skills.CATEGORIES)
         for ident, (category, repo, commit, stars, status, installable) in expect.items():

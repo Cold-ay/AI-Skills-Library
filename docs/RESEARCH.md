@@ -4,7 +4,7 @@ Goal: find workflows that solve a stated task, record why they are useful, and p
 
 ## 1. Define the question
 
-Write the task, inputs, expected output, host (such as Codex), allowed services, budget and a concrete success check. Example: “Build a React animation that cleans up on unmount and respects reduced motion.” Choose one of website/UI, presentations/PPT, video, coding, context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, diagrams/visualization, or planning and specs. List existing skills so duplicates are not mistaken for new findings.
+Write the task, inputs, expected output, host (such as Codex), allowed services, budget and a concrete success check. Example: “Build a React animation that cleans up on unmount and respects reduced motion.” Choose one of website/UI, presentations/PPT, video, coding, context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, diagrams/visualization, planning and specs, or Excel and spreadsheets. List existing skills so duplicates are not mistaken for new findings.
 
 ## 2. Search through complementary lanes
 

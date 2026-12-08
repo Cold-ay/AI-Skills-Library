@@ -1,0 +1,10 @@
+{
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "method": "skills/list",
+  "found": [
+    "audit-xls",
+    "copy-editing"
+  ],
+  "project_files": 8,
+  "agent_tasks_run": 0
+}

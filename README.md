@@ -1,8 +1,10 @@
 # AI Skills Library
 
-An evidence-based catalogue of useful AI skills, with a small discovery/install CLI and an editorial report website. Covers website/UI, presentations/PPT, mobile app design, video, coding, token/context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, diagrams/visualization, and planning and specs.
+An evidence-based catalogue of useful AI skills, with a small discovery/install CLI and an editorial report website. Covers website/UI, presentations/PPT, mobile app design, video, coding, token/context efficiency, research/automation, skill engineering, writing/editing, product management, electronics/EDA, mobile release, game development, writing/communication, education/tutoring, diagrams/visualization, planning and specs, and Excel workbooks.
 
-**71 curated entries · 33 combinations · 5 downloadable packs · English documentation · Manual reports · No scheduled updates**
+**76 curated entries · 33 combinations · 5 downloadable packs · English originals and Traditional Chinese reading notes · Manual reports · No scheduled updates**
+
+Use **繁體中文解說** on the website for Traditional Chinese explanations of skills, combinations and research reports. Search accepts terms such as 寫作 and 公式. The latest report compares three writing skills and two Excel skills. [English report](reports/2026-12-08-writing-excel.md) · [繁體中文全文](reports/translations/zh-Hant/2026-12-08-writing-excel.md)
 
 ## Discover a skill
 

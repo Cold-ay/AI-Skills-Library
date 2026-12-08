@@ -1,0 +1,38 @@
+{
+  "repo": "ComposioHQ/awesome-claude-skills",
+  "api": "https://api.github.com/repos/ComposioHQ/awesome-claude-skills",
+  "observed_at": "2026-12-08T15:24:03.218339+00:00",
+  "stars": 81240,
+  "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+  "tree": "070545c75ce600c2f6e66ee84e78124887accc6f",
+  "default_branch": "master",
+  "github_license": null,
+  "documents": [
+    {
+      "path": "README.md",
+      "blob": "d28b9c3515147fba1242461eb2c11155ffca5bbf"
+    },
+    {
+      "path": "composio-skills/excel-automation/SKILL.md",
+      "blob": "e18eb13db57f068ed6b146fffb6ef0ef59c46bee"
+    },
+    {
+      "path": "content-research-writer/SKILL.md",
+      "blob": "d9e6f12fe51f61225fde6844dba8c3edf530703f"
+    }
+  ],
+  "skills": {
+    "content-research-writer": [
+      {
+        "path": "content-research-writer/SKILL.md",
+        "blob": "d9e6f12fe51f61225fde6844dba8c3edf530703f"
+      }
+    ],
+    "composio-skills/excel-automation": [
+      {
+        "path": "composio-skills/excel-automation/SKILL.md",
+        "blob": "e18eb13db57f068ed6b146fffb6ef0ef59c46bee"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Curated skills
 
-The authoritative catalogue is `catalog/skills.json`. As of the 2026-12-06 land it has 71 skills across 17 categories, including `planning-specs` (Planning & specs: turn a fuzzy idea into settled decisions and specs before code). The 2026-11-29 land had 67 skills across 16 categories, including `education-tutoring` and `diagrams-visualization`. The table below began as an earlier human listing and is not a complete index of every round; later entries through 2026-11-29 remain in `catalog/skills.json` and their dated reports. The four 2026-12-06 rows are appended here. Stars are dated repository observations, not quality scores. Follow each source record for its own observation date, fixed commit and requirements.
+The authoritative catalogue is `catalog/skills.json`. On 2026-12-08 it contains 76 skills across 18 categories, including Excel & spreadsheets. The table lists selected research rounds. Stars are dated repository observations. Each record supplies the source commit, license evidence and host compatibility assessment.
 
 | Skill | Purpose | Category | Stars | Codex evidence |
 |---|---|---|---:|---|
@@ -66,3 +66,8 @@ The authoritative catalogue is `catalog/skills.json`. As of the 2026-12-06 land 
 | [file-pr](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md) | File a short GitHub pull request on request | coding | 4,543 | upstream-claimed |
 | [grilling](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md) | Stress-test a plan before any code | planning-specs | 340,513 | upstream-claimed |
 | [simple-english](https://github.com/AminBlg/SimpleEnglish/blob/300432a9e4c473229a7049ab61b8ca2522d9214c/skills/simple-english/SKILL.md) | Plain technical English for docs and replies | writing-communication | 4,811 | upstream-claimed |
+| [doc-coauthoring](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md) | Draft proposals and decision documents with a reader test. | writing-editing | 205,787 | unknown |
+| [copy-editing](https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copy-editing/SKILL.md) | Edit existing marketing copy while preserving the author’s voice. | writing-editing | 65,155 | upstream-claimed |
+| [content-research-writer](https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md) | Turn research notes into a sourced article, section by section. | writing-editing | 81,240 | upstream-claimed |
+| [xlsx](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md) | Create and edit Excel workbooks with formulas and checked results. | excel-spreadsheets | 205,787 | unknown |
+| [audit-xls](https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md) | Audit Excel formulas and report the cells that need attention. | excel-spreadsheets | 41,743 | unknown |

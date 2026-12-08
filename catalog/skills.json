@@ -8325,5 +8325,225 @@
         "blob": "e3dd42a3e6dc3ba07a742a83d27b5377a719e814"
       }
     ]
+  },
+  {
+    "id": "doc-coauthoring",
+    "invocation": "doc-coauthoring",
+    "category": "writing-editing",
+    "summary": "Draft proposals and decision documents with a reader test.",
+    "reason": "Useful when the author knows the context but the eventual reader does not. Gather the decision and audience first, draft one section at a time, then test whether a fresh reader can answer the intended questions.",
+    "requirements": "Bring the brief, audience and source material. A fresh reader can test the draft manually. Connected documents and separate agent sessions are optional. The pinned folder has no local license notice and the README describes mixed skill licensing. Source review only.",
+    "repo": "anthropics/skills",
+    "path": "skills/doc-coauthoring",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "stars": 205787,
+    "observed_at": "2026-12-08T15:24:03.928553+00:00",
+    "stars_evidence": "reports/evidence/2026-12-08/anthropics--skills.json",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md",
+    "license": null,
+    "license_evidence": [
+      "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md",
+      "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md",
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "The reviewed upstream documentation describes Claude workflows. Codex execution was not established."
+    },
+    "installable": false,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "a5a69839ef4a161131d80b6daef10037a9686f4a"
+      }
+    ],
+    "license_files": []
+  },
+  {
+    "id": "copy-editing",
+    "invocation": "copy-editing",
+    "category": "writing-editing",
+    "summary": "Edit existing marketing copy while preserving the author’s voice.",
+    "reason": "A narrow edit changes only the requested line. For a full page, separate passes check clarity, evidence, reader benefit and friction. Useful when the claims and offer are already set.",
+    "requirements": "Provide the original copy, target reader and any brand vocabulary. The upstream Codex plugin is documented in the repository README. The copy-only CLI includes five passive files and the MIT notice. The evaluation fixtures were not run. Codex project discovery was checked with skills/list. Task execution remains untested.",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/copy-editing",
+    "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+    "stars": 65155,
+    "observed_at": "2026-12-08T15:24:03.379528+00:00",
+    "stars_evidence": "reports/evidence/2026-12-08/coreyhaines31--marketingskills.json",
+    "source": "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copy-editing/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/README.md",
+        "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copy-editing/SKILL.md",
+        "reports/evidence/2026-12-08/codex-discovery.json"
+      ],
+      "runtime_tested": false,
+      "note": "The README documents a Codex plugin installation. The installed Codex CLI listed this name in a temporary project. No task was run."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "2065709be9c2571fc34ad79a0f453fb040d8c1c0"
+      },
+      {
+        "path": "evals/evals.json",
+        "blob": "583b3289c20d1f3f581192192210a0b4f4a8b0e6"
+      },
+      {
+        "path": "references/checklist.md",
+        "blob": "1f33b2100a1d49db4858987e4b6bcbbd783d5b79"
+      },
+      {
+        "path": "references/content-refresh.md",
+        "blob": "5def44f806c36e66b1d69400c33ec63a4e0d024d"
+      },
+      {
+        "path": "references/plain-english-alternatives.md",
+        "blob": "2fc323557dabdee6ee9f0a52e2a4c24f473fc775"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "7c48dd638a9ebed49a8ef0c0c4eea90105381cdf"
+      }
+    ]
+  },
+  {
+    "id": "content-research-writer",
+    "invocation": "content-research-writer",
+    "category": "writing-editing",
+    "summary": "Turn research notes into a sourced article, section by section.",
+    "reason": "Use it when an article needs an outline and traceable claims before prose editing. Ask for a source beside each material claim and review the evidence before publishing.",
+    "requirements": "Provide sources or enable a suitable research tool in your agent. Check quotations and citations against the originals. The collection mentions Codex and warns that skill licenses can vary. No folder-specific license was found. Source review only.",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "path": "content-research-writer",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "stars": 81240,
+    "observed_at": "2026-12-08T15:24:03.218339+00:00",
+    "stars_evidence": "reports/evidence/2026-12-08/ComposioHQ--awesome-claude-skills.json",
+    "source": "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md",
+    "license": null,
+    "license_evidence": [
+      "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/README.md",
+      "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/README.md",
+        "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "The collection lists Codex among supported agents. The individual workflow was not run."
+    },
+    "installable": false,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "d9e6f12fe51f61225fde6844dba8c3edf530703f"
+      }
+    ],
+    "license_files": []
+  },
+  {
+    "id": "xlsx",
+    "invocation": "xlsx",
+    "category": "excel-spreadsheets",
+    "summary": "Create and edit Excel workbooks with formulas and checked results.",
+    "reason": "Fits a workbook deliverable such as a monthly sales sheet. Keep totals as formulas, recalculate, and compare selected outputs with known input rows. Opening the file alone cannot establish that a range is correct.",
+    "requirements": "The upstream workflow uses Python with openpyxl or pandas and a LibreOffice-based recalculation helper. Unsupported formulas may require checking in Excel. The reading manifest includes the instructions and local Apache 2.0 terms. The 53-file upstream folder has not been reviewed as a runnable distribution.",
+    "repo": "anthropics/skills",
+    "path": "skills/xlsx",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "stars": 205787,
+    "observed_at": "2026-12-08T15:24:03.928553+00:00",
+    "stars_evidence": "reports/evidence/2026-12-08/anthropics--skills.json",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md",
+    "license": {
+      "spdx_id": "Apache-2.0"
+    },
+    "license_evidence": [
+      "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/LICENSE.txt"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md",
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "The reviewed upstream documentation describes Claude workflows. Codex execution was not established."
+    },
+    "installable": false,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "419ecd344b776826107eef93a9727af3772cb755"
+      },
+      {
+        "path": "LICENSE.txt",
+        "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+      }
+    ],
+    "license_files": []
+  },
+  {
+    "id": "audit-xls",
+    "invocation": "audit-xls",
+    "category": "excel-spreadsheets",
+    "summary": "Audit Excel formulas and report the cells that need attention.",
+    "reason": "Choose a range, a sheet or an entire model. Identify broken references, pasted values and totals that fail to reconcile. Findings name the affected cells so the owner can review each proposed correction.",
+    "requirements": "Provide workbook formulas and values, or a host that can read the selected range. The instructions alone cannot read an Excel selection. Macro-driven calculations need separate review. The copy-only CLI includes the instruction file and Apache 2.0 notice. Codex project discovery was checked with skills/list. Task execution remains untested.",
+    "repo": "anthropics/financial-services",
+    "path": "plugins/agent-plugins/statement-auditor/skills/audit-xls",
+    "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+    "stars": 41743,
+    "observed_at": "2026-12-08T15:24:01.998659+00:00",
+    "stars_evidence": "reports/evidence/2026-12-08/anthropics--financial-services.json",
+    "source": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+    "license": {
+      "spdx_id": "Apache-2.0"
+    },
+    "license_evidence": [
+      "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/LICENSE"
+    ],
+    "codex": {
+      "status": "unknown",
+      "evidence": [
+        "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/README.md",
+        "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+        "reports/evidence/2026-12-08/codex-discovery.json"
+      ],
+      "runtime_tested": false,
+      "note": "The reviewed upstream documentation describes Claude workflows. Codex execution was not established. The installed Codex CLI listed this name in a temporary project. No task was run."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "a2cae1d11c5e6704b95623a0ffeec8863ef1b8c2"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      }
+    ]
   }
 ]

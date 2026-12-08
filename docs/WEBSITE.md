@@ -94,3 +94,11 @@ Eligible cards link to the project import screen with `?import=project`. A click
 `site/build.py` generates `bridge/browser-index.json` from the existing reviewed archives, checks the file list and every hash against the native export, and pins the index digest in `data.js`. The browser verifies both downloads, preflights all target skills and writes only package payloads. The fetches use static same-origin assets. There is no installation server.
 
 Run `node --test tests/test_browser_import.cjs` for byte comparisons across all published packages. With Playwright and Chromium available, run `node scripts/smoke_browser_import.cjs` for the button flow, all three agent directories, shared members, conflicts, cancellation and fallback. Set `CHROME_PATH` to use an existing Chrome binary. The smoke test substitutes an isolated browser directory for the operating system’s folder picker.
+
+## Traditional Chinese reading notes
+
+**繁體中文解說** shows editorial explanations alongside the original English. It follows Traditional Chinese browser preferences on first visit and remembers an explicit choice on that device. Readers can switch while retaining filters, drafts and installation choices. Both English and Chinese search terms work in the catalogue, combinations and report index.
+
+Maintain the explanations in `catalog/zh-Hant.json`, keyed by the original skill or workflow ID and report slug. Store a full translated report at `reports/translations/zh-Hant/<slug>.md`. The site renders that version and exports its Markdown while reading notes are enabled. Older reports have a Chinese synopsis and retain their original English body. Rebuild with `python3 site/build.py`.
+
+With the site served locally and Playwright available, run `node scripts/smoke_reading_notes.cjs` to check Chinese search, language preference, draft preservation and the translated Markdown download.

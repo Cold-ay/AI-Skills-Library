@@ -103,6 +103,11 @@ def build():
         else:
             excerpt=first_paragraph[:240]
         posts.append(dict(slug=file.stem,title=title,date=file.stem[:10],category='Discovery' if editorial or not video else 'Source review',readTime=max(1,len(source.split())//200),excerpt=excerpt,html=markdown('\n'.join(source.splitlines()[1:])),source=f'https://github.com/Cold-ay/AI-Skills-Library/blob/main/reports/{file.name}',markdown=source))
+        translation = ROOT / 'reports/translations/zh-Hant' / file.name
+        if translation.is_file():
+            localized = translation.read_text()
+            posts[-1]['zhMarkdown'] = localized
+            posts[-1]['zhHtml'] = markdown('\n'.join(localized.splitlines()[1:]))
     packs=combinations()
     artifacts=json.loads((dest/'downloads/index.json').read_text())
     for a in artifacts:
@@ -125,7 +130,8 @@ def build():
     index_bytes = (json.dumps(browser_index, sort_keys=True, separators=(',', ':')) + '\n').encode()
     (dest / 'bridge/browser-index.json').write_bytes(index_bytes)
     index_hash = hashlib.sha256(index_bytes).hexdigest()
-    payload=json.dumps(dict(skills=skills,posts=posts,combinations=packs,downloads=artifacts,bridgePackages=bridge_packages,codexInstaller=registry,browserIndexHash=index_hash,mcpGuide=markdown((ROOT/'docs/MCP.md').read_text())),ensure_ascii=True)
+    reading_notes = json.loads((ROOT / 'catalog/zh-Hant.json').read_text())
+    payload=json.dumps(dict(readingNotes=reading_notes,skills=skills,posts=posts,combinations=packs,downloads=artifacts,bridgePackages=bridge_packages,codexInstaller=registry,browserIndexHash=index_hash,mcpGuide=markdown((ROOT/'docs/MCP.md').read_text())),ensure_ascii=True)
     (dest/'data.js').write_text('window.AI_SKILL_LIBRARY = '+payload+';\n')
     # Version each asset so cached styles/scripts cannot mask a published UI change.
     index=dest/'index.html';html=index.read_text()

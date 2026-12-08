@@ -1,0 +1,38 @@
+{
+  "repo": "anthropics/financial-services",
+  "api": "https://api.github.com/repos/anthropics/financial-services",
+  "observed_at": "2026-12-08T15:24:01.998659+00:00",
+  "stars": 41743,
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "tree": "e67e62447568d1d1a3608b1275ca4884f8b6373d",
+  "default_branch": "main",
+  "github_license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+  },
+  "documents": [
+    {
+      "path": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "README.md",
+      "blob": "5c203c0ea8f19361b447c7f9592f4658b33b5fae"
+    },
+    {
+      "path": "plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+      "blob": "a2cae1d11c5e6704b95623a0ffeec8863ef1b8c2"
+    }
+  ],
+  "skills": {
+    "plugins/agent-plugins/statement-auditor/skills/audit-xls": [
+      {
+        "path": "plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+        "blob": "a2cae1d11c5e6704b95623a0ffeec8863ef1b8c2"
+      }
+    ]
+  }
+}
