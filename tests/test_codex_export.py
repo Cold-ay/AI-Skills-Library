@@ -22,7 +22,7 @@ class CodexExportTests(unittest.TestCase):
     def test_native_tree_matches_reviewed_bridge_payloads(self):
         index = json.loads((exporter.EXPORT / 'index.json').read_text())
         entries, combos, singles, groups = bridge.reviewed_payloads()
-        self.assertEqual(len(index['entries']), 14)
+        self.assertEqual(len(index['entries']), 16)
         for record in index['entries']:
             payload = singles[record['id']] if record['kind'] == 'skill' else groups[record['id']]
             for path, content in payload.items():
@@ -71,7 +71,7 @@ class CodexExportTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     result = installer.main(['--repo', exporter.REPO, '--path', *paths, '--dest', tmp])
                 self.assertEqual(result, 0)
-                self.assertEqual(len(list(Path(tmp).iterdir())), 14)
+                self.assertEqual(len(list(Path(tmp).iterdir())), 16)
                 for path in paths:
                     source = exporter.ROOT / path; installed = Path(tmp) / source.name
                     for file in source.rglob('*'):
@@ -82,7 +82,7 @@ class CodexExportTests(unittest.TestCase):
     def test_published_registry_matches_source_index(self):
         if not exporter.REGISTRY.exists(): self.skipTest('Export must be committed before publishing its registry')
         registry = exporter.validate_registry()
-        self.assertEqual(len(registry['entries']), 14)
+        self.assertEqual(len(registry['entries']), 16)
         self.assertRegex(registry['ref'], r'^[0-9a-f]{40}$')
 
 

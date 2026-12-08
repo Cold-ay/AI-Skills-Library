@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -82,8 +83,8 @@ class BridgeTests(unittest.TestCase):
     def test_published_packages_retain_pinned_sources_and_current_installer(self):
         entries = {e['id']: e for e in skills.catalogue()}
         index = json.loads((bridge.DEST / 'index.json').read_text())
-        self.assertEqual(len(index), 14)
-        self.assertEqual(len([p for p in index if p['kind'] == 'skill']), 9)
+        self.assertEqual(len(index), 16)
+        self.assertEqual(len([p for p in index if p['kind'] == 'skill']), 11)
         for record in index:
             path = bridge.DEST / record['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record['sha256'])
@@ -96,8 +97,24 @@ class BridgeTests(unittest.TestCase):
                     self.assertEqual(entry, entries[entry['id']])
                     for f in entry['files']:
                         self.assertEqual(skills.blob_hash(payload[entry['id'] + '/' + f['path']]), f['blob'])
+                    for f in entry.get('license_files', []):
+                        self.assertEqual(skills.blob_hash(payload[entry['id'] + '/LICENSES/upstream/' + f['path']]), f['blob'])
                     self.assertTrue(any(p.startswith(entry['id'] + '/LICENSES/upstream/') for p in payload))
                 self.assertNotIn('frontend-slides', manifest['folders'])
+
+    def test_standalone_source_changes_require_a_matching_catalogue_pin(self):
+        entry = next(e for e in skills.catalogue() if e['id'] == 'copy-editing')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(skills.ROOT / 'catalog/reviewed/copy-editing', root / 'copy-editing')
+            payload = bridge.standalone_payload(entry, root)
+            self.assertEqual(len(payload), 6)
+            for path in ('copy-editing/references/checklist.md', 'copy-editing/LICENSES/upstream/LICENSE'):
+                target = root / path
+                target.write_bytes(b'edited source')
+                with self.assertRaisesRegex(ValueError, 'integrity mismatch'):
+                    bridge.standalone_payload(entry, root)
+                target.write_bytes(payload[path])
 
     def test_self_contained_cli_works_outside_repository(self):
         path = bridge.DEST / 'combination-clear-website-interactions.zip'

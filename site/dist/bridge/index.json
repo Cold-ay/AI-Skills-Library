@@ -1,6 +1,20 @@
 [
   {
     "kind": "skill",
+    "id": "audit-xls",
+    "title": "audit-xls",
+    "file": "skill-audit-xls.zip",
+    "root": "ai-skill-library-skill-audit-xls",
+    "invocation": "audit-xls",
+    "sha256": "bd0f1fa2f5c32128c8cc3cd5692c5a539aedb4ed0ec87f9906f1a64311a3717b",
+    "bytes": 12490,
+    "files": 2,
+    "folders": [
+      "audit-xls"
+    ]
+  },
+  {
+    "kind": "skill",
     "id": "beautiful-article",
     "title": "beautiful-article",
     "file": "skill-beautiful-article.zip",
@@ -11,6 +25,20 @@
     "files": 59,
     "folders": [
       "beautiful-article"
+    ]
+  },
+  {
+    "kind": "skill",
+    "id": "copy-editing",
+    "title": "copy-editing",
+    "file": "skill-copy-editing.zip",
+    "root": "ai-skill-library-skill-copy-editing",
+    "invocation": "copy-editing",
+    "sha256": "5be46168d2cd3f4f2a9dca02356702a91d9dd1af37551f3379c0cb717b9eb160",
+    "bytes": 26894,
+    "files": 6,
+    "folders": [
+      "copy-editing"
     ]
   },
   {

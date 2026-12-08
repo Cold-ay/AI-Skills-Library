@@ -1,4 +1,4 @@
-"""Build portable Skill Bridge installers from the already-reviewed, inert ZIPs."""
+"""Build portable Skill Bridge installers from reviewed packs and standalone sources."""
 import argparse
 import hashlib
 import json
@@ -7,9 +7,28 @@ import re
 import zipfile
 
 import bundles
+from bridge_runtime import read_regular
 from skills import ROOT, blob_hash, catalogue, safe_path
 
 DEST = ROOT / 'site/dist/bridge'
+REVIEWED_STANDALONES = {'copy-editing': 'MIT', 'audit-xls': 'Apache-2.0'}
+
+
+def standalone_payload(entry, root=ROOT / 'catalog/reviewed'):
+    ident = entry['id']
+    if (ident not in REVIEWED_STANDALONES or not entry['installable'] or
+            (entry.get('license') or {}).get('spdx_id') != REVIEWED_STANDALONES[ident] or
+            not entry.get('license_files')):
+        raise ValueError('Unreviewed standalone skill or license')
+    payload = {}
+    for prefix, records in [('', entry['files']), ('LICENSES/upstream/', entry['license_files'])]:
+        for record in records:
+            path = ident + '/' + prefix + record['path']
+            content = read_regular(root, path)
+            if blob_hash(content) != record['blob']:
+                raise ValueError('Pinned standalone file integrity mismatch: ' + path)
+            payload[path] = content
+    return payload
 
 
 def reviewed_payloads():
@@ -55,6 +74,10 @@ def reviewed_payloads():
             wrapper = re.sub(r' for \$[a-z0-9-]+\.', '.', wrapper)
             group['combination-' + combo['id'] + '/SKILL.md'] = wrapper.encode()
             groups[combo['id']] = group
+    for ident in REVIEWED_STANDALONES:
+        if ident in singles:
+            raise ValueError('Duplicate standalone source: ' + ident)
+        singles[ident] = standalone_payload(entries[ident])
     return entries, combos, singles, groups
 
 

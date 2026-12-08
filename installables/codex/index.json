@@ -4,6 +4,18 @@
   "entries": [
     {
       "kind": "skill",
+      "id": "audit-xls",
+      "title": "audit-xls",
+      "invocation": "audit-xls",
+      "folders": [
+        "audit-xls"
+      ],
+      "paths": [
+        "installables/codex/skills/audit-xls"
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "beautiful-article",
       "title": "beautiful-article",
       "invocation": "beautiful-article",
@@ -12,6 +24,18 @@
       ],
       "paths": [
         "installables/codex/skills/beautiful-article"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "copy-editing",
+      "title": "copy-editing",
+      "invocation": "copy-editing",
+      "folders": [
+        "copy-editing"
+      ],
+      "paths": [
+        "installables/codex/skills/copy-editing"
       ]
     },
     {
@@ -194,6 +218,50 @@
     }
   ],
   "sources": [
+    {
+      "id": "audit-xls",
+      "invocation": "audit-xls",
+      "category": "excel-spreadsheets",
+      "summary": "Audit Excel formulas and report the cells that need attention.",
+      "reason": "Choose a range, a sheet or an entire model. Identify broken references, pasted values and totals that fail to reconcile. Findings name the affected cells so the owner can review each proposed correction.",
+      "requirements": "Provide workbook formulas and values, or a host that can read the selected range. The instructions alone cannot read an Excel selection. Macro-driven calculations need separate review. The copy-only CLI includes the instruction file and Apache 2.0 notice. Codex project discovery was checked with skills/list. Task execution remains untested.",
+      "repo": "anthropics/financial-services",
+      "path": "plugins/agent-plugins/statement-auditor/skills/audit-xls",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "stars": 41743,
+      "observed_at": "2026-12-08T15:24:01.998659+00:00",
+      "stars_evidence": "reports/evidence/2026-12-08/anthropics--financial-services.json",
+      "source": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+      "license": {
+        "spdx_id": "Apache-2.0"
+      },
+      "license_evidence": [
+        "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/LICENSE"
+      ],
+      "codex": {
+        "status": "unknown",
+        "evidence": [
+          "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/README.md",
+          "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md",
+          "reports/evidence/2026-12-08/codex-discovery.json"
+        ],
+        "runtime_tested": false,
+        "note": "The reviewed upstream documentation describes Claude workflows. Codex execution was not established. The installed Codex CLI listed this name in a temporary project. No task was run."
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a2cae1d11c5e6704b95623a0ffeec8863ef1b8c2"
+        }
+      ],
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        }
+      ]
+    },
     {
       "id": "beautiful-article",
       "invocation": "beautiful-article",
@@ -460,6 +528,66 @@
       ],
       "discovered_from": "https://www.youtube.com/shorts/33cXtiB5v_I",
       "video_direct_mention": false
+    },
+    {
+      "id": "copy-editing",
+      "invocation": "copy-editing",
+      "category": "writing-editing",
+      "summary": "Edit existing marketing copy while preserving the author\u2019s voice.",
+      "reason": "A narrow edit changes only the requested line. For a full page, separate passes check clarity, evidence, reader benefit and friction. Useful when the claims and offer are already set.",
+      "requirements": "Provide the original copy, target reader and any brand vocabulary. The upstream Codex plugin is documented in the repository README. The copy-only CLI includes five passive files and the MIT notice. The evaluation fixtures were not run. Codex project discovery was checked with skills/list. Task execution remains untested.",
+      "repo": "coreyhaines31/marketingskills",
+      "path": "skills/copy-editing",
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "stars": 65155,
+      "observed_at": "2026-12-08T15:24:03.379528+00:00",
+      "stars_evidence": "reports/evidence/2026-12-08/coreyhaines31--marketingskills.json",
+      "source": "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copy-editing/SKILL.md",
+      "license": {
+        "spdx_id": "MIT"
+      },
+      "license_evidence": [
+        "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/LICENSE"
+      ],
+      "codex": {
+        "status": "upstream-claimed",
+        "evidence": [
+          "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/README.md",
+          "https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/copy-editing/SKILL.md",
+          "reports/evidence/2026-12-08/codex-discovery.json"
+        ],
+        "runtime_tested": false,
+        "note": "The README documents a Codex plugin installation. The installed Codex CLI listed this name in a temporary project. No task was run."
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "2065709be9c2571fc34ad79a0f453fb040d8c1c0"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "583b3289c20d1f3f581192192210a0b4f4a8b0e6"
+        },
+        {
+          "path": "references/checklist.md",
+          "blob": "1f33b2100a1d49db4858987e4b6bcbbd783d5b79"
+        },
+        {
+          "path": "references/content-refresh.md",
+          "blob": "5def44f806c36e66b1d69400c33ec63a4e0d024d"
+        },
+        {
+          "path": "references/plain-english-alternatives.md",
+          "blob": "2fc323557dabdee6ee9f0a52e2a4c24f473fc775"
+        }
+      ],
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "blob": "7c48dd638a9ebed49a8ef0c0c4eea90105381cdf"
+        }
+      ]
     },
     {
       "id": "design-everyday-things",
@@ -1464,7 +1592,9 @@
     }
   ],
   "files": {
-    "README.md": "ef6d2e65dc97c4ed1bc7fbc3a8920de8a3ef654be120a6e777fad3aa25b6c176",
+    "README.md": "802e057ed8fbdff935fc3122237ee1bad2914e06027b5469ec6e778c8739df80",
+    "skills/audit-xls/LICENSES/upstream/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "skills/audit-xls/SKILL.md": "df771f6b90fc3b3d4996d5e8682ab00d4fa6f55beef308ea764b0f7a2a1c38e2",
     "skills/beautiful-article/LICENSES/upstream/LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
     "skills/beautiful-article/README.md": "85a0ef24db463dc6ecae790eb25b3697e18c67b2778e34d3a50f38eb00142b52",
     "skills/beautiful-article/README.zh-CN.md": "8462ffd5fc262c2d0987be7c8aff2c75b8a072ef600ad2f3a43ef226afddfe66",
@@ -1529,6 +1659,12 @@
     "skills/combination-evidence-to-article/SKILL.md": "ff08377d34dcfb1799a5fc75e0b0629fa4f65a40470e794ad77eace63956ab5d",
     "skills/combination-industrial-motion/SKILL.md": "d0a6527999759f328f89d85c0fefd28cfdafc737685b22420a351825008c11ed",
     "skills/combination-react-motion/SKILL.md": "9655d654424bab8612f3be0552817930435dde9ba2555761910764c6ff117c15",
+    "skills/copy-editing/LICENSES/upstream/LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+    "skills/copy-editing/SKILL.md": "ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e",
+    "skills/copy-editing/evals/evals.json": "cc18c9f51094058759267d465cfcc50da65f248f66b923326781aa642d622ca7",
+    "skills/copy-editing/references/checklist.md": "4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60",
+    "skills/copy-editing/references/content-refresh.md": "ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b",
+    "skills/copy-editing/references/plain-english-alternatives.md": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775",
     "skills/design-everyday-things/LICENSES/upstream/LICENSE": "87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579",
     "skills/design-everyday-things/SKILL.md": "cd14143973b32c84583e8d94175410188c255f24169e78826f5b4dbf11fa4fa6",
     "skills/design-everyday-things/references/affordances.md": "b6947e8977a32e323eba9c766a1420ac997a6e31e5cc917f9e24e300af7f639b",
