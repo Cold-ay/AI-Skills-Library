@@ -64,9 +64,6 @@ async function check() {
       assert.equal(await page.locator('#claude-upload-settings').getAttribute('href'), 'https://claude.ai/customize/skills');
       const prompt = page.locator('#claude-upload-prompt');
       assert.ok((await prompt.innerText()).includes(id));
-      await page.locator('#reading-toggle').click();
-      assert.ok((await prompt.innerText()).includes('請用 ' + id));
-      await page.locator('#reading-toggle').click();
       const pending = page.waitForEvent('download');
       await page.locator('#claude-upload-download').click();
       const file = await pending;

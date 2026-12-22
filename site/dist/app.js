@@ -1,5 +1,5 @@
 'use strict';
-const {skills,posts,combinations,downloads,mcpGuide,readingNotes,bridgePackages=[],codexInstaller,browserIndexHash}=window.AI_SKILL_LIBRARY;
+const {skills,posts,combinations,downloads,mcpGuide,bridgePackages=[],codexInstaller,browserIndexHash}=window.AI_SKILL_LIBRARY;
 const names={'presentations':'Presentations & PPT','website-ui':'Website & UI','mobile-app':'Mobile app design','video':'Video & storytelling','coding':'Coding','token-context':'Token & context','research-automation':'Research & automation','skill-engineering':'Skill engineering','writing-editing':'Writing & editing','product-management':'Product management','electronics-eda':'Electronics & EDA','mobile-release':'Mobile release','game-development':'Game development','writing-communication':'Writing & communication','education-tutoring':'Education & tutoring','diagrams-visualization':'Diagrams & visualization','planning-specs':'Planning & specs','excel-spreadsheets':'Excel & spreadsheets'};
 const {sortLabels,normalizeSort,sortSkills,matchesPurpose,mcpSetupPlan,bridgePlan,codexInstallPlan,agentPromptLink}=window.AI_SKILL_UI;
 const statuses={'verified-static':'Official static evidence','upstream-claimed':'Upstream claims support','unknown':'Unknown compatibility'};
@@ -13,23 +13,6 @@ const formatStars = count => count.toLocaleString('en-US');
 if($('#mcp-guide'))$('#mcp-guide').innerHTML=mcpGuide||'';
 function mcpSkillPrompt(id){return 'Use the ai_skill_library MCP server to inspect get_skill for '+id+', then read_skill_file for its SKILL.md and remaining pages. Review requirements and use the skill for: <your task>. Do not assume reading source installs its dependencies.';}
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
-function reportNote(slug) {
- const note = readingNotes.reports[slug];
- return note ? note.title + '｜' + note.summary : '';
-}
-function caption(node, zh) {
- const original = el('span','reading-en',node.textContent);
- const translated = el('span','reading-zh',zh);
- translated.lang = 'zh-Hant';
- node.replaceChildren(original, translated);
- return node;
-}
-const evidenceZh = {'verified-static':'官方靜態證據','upstream-claimed':'上游聲稱支援','unknown':'相容性未明'};
-function chineseNote(text) {
- const note = el('p', 'zh-note', text);
- note.lang = 'zh-Hant';
- return note;
-}
 function link(href,text,cls){const node=el('a',cls,text);node.href=href;if(href.startsWith('https:')){node.target='_blank';node.rel='noopener noreferrer';}return node;}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const a=link(url,'');a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -41,25 +24,25 @@ const categories=[...Object.keys(names).filter(category=>skills.some(s=>s.catego
 if($('#category-count'))$('#category-count').textContent=String(categories.length);
 for(const category of categories){const name=names[category]||category,short=shortNames[category]||name;const count=skills.filter(s=>s.category===category).length;const a=link('#library/'+category,name);a.append(el('span','',String(count).padStart(2,'0')));$('#topic-links').append(a);const tile=link('#library/'+category,'','category-tile');tile.dataset.category=category;const symbol=el('span','category-icon');symbol.setAttribute('aria-hidden','true');symbol.append(categoryIcon(category));tile.append(symbol,el('h3','',short),el('span','',count+(count===1?' skill':' skills')));$('#category-grid').append(tile);const o=el('option','',name);o.value=category;$('#category-select').append(o);}
 let postFilter='All';
-function renderPosts(){const query=$('#report-search').value.trim().toLowerCase();const found=posts.filter(p=>(postFilter==='All'||p.category===postFilter)&&JSON.stringify([p.title,p.excerpt,p.markdown,p.zhMarkdown,readingNotes.reports[p.slug]]).toLowerCase().includes(query));$('#posts').replaceChildren();$('#report-empty').hidden=!!found.length;for(const p of found){const row=link('#article/'+p.slug,'','post-row');const icon=el('div','post-icon'+(p.category==='Discovery'?' discovery':''),p.category==='Discovery'?'↗':'10');icon.setAttribute('aria-hidden','true');icon.append(el('small','',p.category==='Discovery'?'Discovery':'Design review'));const info=el('div','post-info');const meta=el('div','meta');meta.append(el('span','tag',p.category),el('span','',p.date+' / '+p.readTime+' min read'));info.append(meta,el('h3','post-title',p.title),el('p','',p.excerpt),chineseNote(reportNote(p.slug)));row.append(icon,info,el('span','post-arrow','↗'));$('#posts').append(row);}}
+function renderPosts(){const query=$('#report-search').value.trim().toLowerCase();const found=posts.filter(p=>(postFilter==='All'||p.category===postFilter)&&JSON.stringify([p.title,p.excerpt,p.markdown]).toLowerCase().includes(query));$('#posts').replaceChildren();$('#report-empty').hidden=!!found.length;for(const p of found){const row=link('#article/'+p.slug,'','post-row');const icon=el('div','post-icon'+(p.category==='Discovery'?' discovery':''),p.category==='Discovery'?'↗':'10');icon.setAttribute('aria-hidden','true');icon.append(el('small','',p.category==='Discovery'?'Discovery':'Design review'));const info=el('div','post-info');const meta=el('div','meta');meta.append(el('span','tag',p.category),el('span','',p.date+' / '+p.readTime+' min read'));info.append(meta,el('h3','post-title',p.title),el('p','',p.excerpt));row.append(icon,info,el('span','post-arrow','↗'));$('#posts').append(row);}}
 $('#report-search').addEventListener('input',renderPosts);$('#post-filters').addEventListener('click',e=>{const button=e.target.closest('[data-post-filter]');if(!button)return;postFilter=button.dataset.postFilter;for(const b of $('#post-filters').querySelectorAll('button')){b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',b===button?'true':'false');}renderPosts();});
 function codexInstallButton(kind, id) {
  const plan = codexInstallPlan(codexInstaller, kind, id, 'user');
  if (!plan) return null;
  const action = link(agentPromptLink('codex', plan.request), 'Open installer in Codex ↗', 'button small codex-install-action');
  action.title = 'Review and send the personal install request in Codex';
- return caption(action,'在 Codex 開啟安裝要求 ↗');
+ return action;
 }
 function importLink(kind, id) {
- return caption(link('#install/' + kind + '/' + id, 'Setup options ↗', 'quiet-link bridge-launch'), '查看設定方式 ↗');
+ return link('#install/' + kind + '/' + id, 'Setup options ↗', 'quiet-link bridge-launch');
 }
-function skillCard(s,heading='h2'){const card=el('article','skill-card');card.dataset.skill=s.id;const top=el('div','card-top');top.append(caption(el('span','tag',names[s.category]||s.category),readingNotes.categories[s.category]),cardStars(s));card.append(top,el(heading,'',s.id),el('p','',s.summary),chineseNote(readingNotes.skills[s.id]),caption(el('span','badge '+s.codex.status,statuses[s.codex.status]),evidenceZh[s.codex.status]));const details=el('details');details.append(caption(el('summary','','Evidence & installation'),'證據與安裝'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Research snapshot: '+formatStars(s.stars)+' stars on '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
+function skillCard(s,heading='h2'){const card=el('article','skill-card');card.dataset.skill=s.id;const top=el('div','card-top');top.append(el('span','tag',names[s.category]||s.category),cardStars(s));card.append(top,el(heading,'',s.id),el('p','',s.summary),el('span','badge '+s.codex.status,statuses[s.codex.status]));const details=el('details');details.append(el('summary','','Evidence & installation'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Research snapshot: '+formatStars(s.stars)+' stars on '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
 function renderSkills() {
  const query = $('#skill-search').value.trim().toLowerCase();
  const category = $('#category-select').value, compat = $('#compat-select').value;
  const found = skills.filter(s => (category === 'all' || s.category === category)
   && (compat === 'all' || s.codex.status === compat)
-  && JSON.stringify([s.id,s.invocation,s.summary,s.reason,s.requirements,s.repo,readingNotes.skills[s.id],readingNotes.categories[s.category]]).toLowerCase().includes(query));
+  && JSON.stringify([s.id,s.invocation,s.summary,s.reason,s.requirements,s.repo,s.category,names[s.category]]).toLowerCase().includes(query));
  const mode = normalizeSort($('#skill-sort').value);
  const grid = $('#skills');
  const previous = new Map([...grid.children].map(card => [card.dataset.skill, card]));
@@ -73,8 +56,8 @@ function renderSkills() {
 
 for(const id of ['skill-search','category-select','compat-select','skill-sort'])$('#'+id).addEventListener(id==='skill-search'?'input':'change',()=>{renderSkills();const category=$('#category-select').value;const params=new URLSearchParams();if($('#skill-search').value)params.set('q',$('#skill-search').value);if($('#compat-select').value!=='all')params.set('evidence',$('#compat-select').value);if($('#skill-sort')?.value!=='curated')params.set('sort',normalizeSort($('#skill-sort')?.value));history.replaceState(null,'','#library'+(category==='all'?'':'/'+category)+(params.size?'?'+params:''));});
 function article(slug){const p=posts.find(p=>p.slug===slug);const container=$('#article');container.replaceChildren();if(!p){container.append(el('h1','','Report not found'),el('p','','Return to the reports to choose an available report.'));return;}
-const head=el('header','article-header');head.append(el('span','tag',p.category),el('h1','',p.title));const meta=el('div','meta');meta.append(el('span','',p.date),el('span','',p.readTime+' minute read'),el('span','','AI Skill Library'));head.append(meta,chineseNote(reportNote(p.slug)));const actions=el('div','article-actions');actions.append(link(p.source,'View Markdown source ↗'));const exportButton=el('button','','Download report ↓');exportButton.type='button';exportButton.addEventListener('click',()=>{const zh=p.zhMarkdown&&document.documentElement.hasAttribute('data-zh-notes');download(p.slug+(zh?'.zh-Hant':'')+'.md',zh?p.zhMarkdown:p.markdown);});actions.append(exportButton);head.append(actions);const body=el('article','prose');body.innerHTML=p.html;container.append(head,body);
-if(p.zhHtml){body.classList.add('paired-original');const localized=el('article','prose report-translation');localized.lang='zh-Hant';localized.innerHTML=p.zhHtml;container.append(localized);}document.title=p.title+' — AI Skill Library';}
+const head=el('header','article-header');head.append(el('span','tag',p.category),el('h1','',p.title));const meta=el('div','meta');meta.append(el('span','',p.date),el('span','',p.readTime+' minute read'),el('span','','AI Skill Library'));head.append(meta);const actions=el('div','article-actions');actions.append(link(p.source,'View Markdown source ↗'));const exportButton=el('button','','Download report ↓');exportButton.type='button';exportButton.addEventListener('click',()=>download(p.slug+'.md',p.markdown));actions.append(exportButton);head.append(actions);const body=el('article','prose');body.innerHTML=p.html;container.append(head,body);
+document.title=p.title+' — AI Skill Library';}
 function route(){
  if (/^#stars(?:[/?]|$)/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/^#stars/, '#library'));
  const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','about','combinations','connect','install'];const target=page==='draft'?'reports':page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='library'?'Skills — AI Skill Library':target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
@@ -98,16 +81,13 @@ function renderBridge(kind,ident){
   download.href = 'bridge/' + pkg.claude_upload.file;
   download.download = pkg.claude_upload.file;
   const prompt = $('#claude-upload-prompt');
-  const example = {
-   'audit-xls': ['Review the attached workbook with audit-xls and list the cells with formula errors.', '請用 audit-xls 審核附件中的試算表，列出公式有誤的儲存格。'],
-   'copy-editing': ['Use copy-editing to edit the paragraph below for clarity while keeping my tone.', '請用 copy-editing 校對以下段落，保留我的語氣。']
-  }[pkg.id] || ['Use ' + pkg.invocation + ' for the following task.', '請用 ' + pkg.invocation + ' 處理以下任務。'];
-  prompt.textContent = example[0];
-  caption(prompt, example[1]);
-  $('#claude-upload-copy').onclick = () => copy(prompt.innerText, $('#claude-upload-copy'));
+  prompt.textContent = {
+   'audit-xls': 'Review the attached workbook with audit-xls and list the cells with formula errors.',
+   'copy-editing': 'Use copy-editing to edit the paragraph below for clarity while keeping my tone.'
+  }[pkg.id] || 'Use ' + pkg.invocation + ' for the following task.';
+  $('#claude-upload-copy').onclick = () => copy(prompt.textContent, $('#claude-upload-copy'));
  }
  $('#bridge-title').textContent=record.title||record.id;$('#bridge-summary').textContent=record.summary;
- $('#bridge-zh').textContent=(kind==='skill'?readingNotes.skills:readingNotes.combinations)[record.id]||'';
  $('#bridge-requirements').textContent=record.requirements;
  $('#bridge-source').href=kind==='skill'?record.source:'https://github.com/Cold-ay/AI-Skills-Library/blob/main/catalog/combinations.json';
  $('#bridge-evidence').textContent=kind==='skill'?'Codex evidence: '+statuses[record.codex.status]+'. A portable package does not establish upstream support in another host.':record.compatibility;
@@ -145,7 +125,7 @@ const featuredIds=['taste-skill','react-best-practices','gsap-core','context-com
 for(const id of featuredIds){const s=skills.find(s=>s.id===id);if(s)$('#featured-skills').append(skillCard(s,'h3'));}
 const starterIds={website:'taste-skill',coding:'systematic-debugging',video:'remotion-best-practices'};
 let starterSkill;
-function setStarter(task){starterSkill=skills.find(s=>s.id===starterIds[task]);$('#starter-category').textContent=names[starterSkill.category];$('#starter-name').textContent=starterSkill.id;$('#starter-description').textContent=starterSkill.summary;$('#starter-zh').textContent=readingNotes.skills[starterSkill.id]||'';$('#starter-status').textContent=statuses[starterSkill.codex.status];$('#starter-status').className='badge '+starterSkill.codex.status;$('#starter-code').textContent='$'+starterSkill.invocation;$('#starter-detail').href='#library/'+starterSkill.category;for(const button of document.querySelectorAll('[data-task]')){const active=button.dataset.task===task;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));}}
+function setStarter(task){starterSkill=skills.find(s=>s.id===starterIds[task]);$('#starter-category').textContent=names[starterSkill.category];$('#starter-name').textContent=starterSkill.id;$('#starter-description').textContent=starterSkill.summary;$('#starter-status').textContent=statuses[starterSkill.codex.status];$('#starter-status').className='badge '+starterSkill.codex.status;$('#starter-code').textContent='$'+starterSkill.invocation;$('#starter-detail').href='#library/'+starterSkill.category;for(const button of document.querySelectorAll('[data-task]')){const active=button.dataset.task===task;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));}}
 for(const button of document.querySelectorAll('[data-task]'))button.addEventListener('click',()=>setStarter(button.dataset.task));
 $('#starter-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('$'+starterSkill.invocation+' <your task>');toast('Invocation copied. Paste into Codex after installing the skill.');}catch{toast('Select the invocation text to copy it.');}});
 setStarter('website');
@@ -159,21 +139,21 @@ function renderCombinations(){
  const host=mcp?'your connected MCP client':claude?'Claude Code':'Codex';
  const query=$('#bundle-search').value.trim().toLowerCase();
  const purpose=$('#bundle-purpose')?.value||'all';
- const found=combinations.filter(b=>matchesPurpose(b,skills,purpose)&&JSON.stringify([b,readingNotes.combinations[b.id],...b.skills.map(id=>readingNotes.skills[id])]).toLowerCase().includes(query));
+ const found=combinations.filter(b=>matchesPurpose(b,skills,purpose)&&JSON.stringify(b).toLowerCase().includes(query));
  $('#bundle-results').textContent=found.length+(found.length===1?' workflow · ':' workflows · ')+found.filter(b=>b.downloadable).length+' downloadable '+(found.filter(b=>b.downloadable).length===1?'pack':'packs');
  $('#combinations').replaceChildren();
  if(!found.length)$('#combinations').append(el('p','empty','No workflows match. Try a task such as React, article or research.'));
  for(const b of found){
   const card=el('article','skill-card combination-card');
-  card.append(el('span','tag',b.downloadable?'Downloadable workflow':'Recipe · upstream setup'),el('h2','',b.title),el('p','',b.summary),chineseNote(readingNotes.combinations[b.id]));
+  card.append(el('span','tag',b.downloadable?'Downloadable workflow':'Recipe · upstream setup'),el('h2','',b.title),el('p','',b.summary));
   const list=el('ol','combination-stages');
   for(const stage of b.stages){
    const li=el('li');const skill=skills.find(s=>s.id===stage.skill);
-   const purpose=el('dl','member-purpose');purpose.append(caption(el('dt','','Purpose'),'技能用途'),el('dd','',skill.summary),Object.assign(el('dd','zh-note',readingNotes.skills[skill.id]),{lang:'zh-Hant'}),caption(el('dt','','Workflow role'),'此步驟的工作（英文原文）'),el('dd','',stage.title+'. '+stage.task));
+   const purpose=el('dl','member-purpose');purpose.append(el('dt','','Purpose'),el('dd','',skill.summary),el('dt','','Workflow role'),el('dd','',stage.title+'. '+stage.task));
    li.append(link('#library/'+skill.category,names[skill.category]||skill.category,'tag member-category'),link('#library?q='+encodeURIComponent(skill.id),skill.id+' ↗','member-name'),purpose,el('span','badge '+skill.codex.status,'Codex: '+statuses[skill.codex.status]));list.append(li);
   }
   card.append(list,importLink('combination',b.id));
-  const details=el('details');details.append(caption(el('summary','','Requirements & conflict handling'),'使用條件與衝突處理'),el('p','',b.requirements),el('p','',b.conflicts),el('p','',b.compatibility));card.append(details);
+  const details=el('details');details.append(el('summary','','Requirements & conflict handling'),el('p','',b.requirements),el('p','',b.conflicts),el('p','',b.compatibility));card.append(details);
   const nativeButton=codexInstallButton('combination',b.id);if(nativeButton)card.append(nativeButton);
   const artifact=downloads.find(d=>d.id===b.id);
   if(b.downloadable&&artifact){const a=link('downloads/'+artifact.file,'Download ZIP ↓','button primary');a.download=artifact.file;const prompt=mcp?'Use the ai_skill_library MCP server to get_combination for '+b.id+'. Read each stage skill with read_skill_file, including remaining pages, only as needed. Review requirements and help me with: <your task>.':claude?'Read CLAUDE.md and follow .agents/skills/combination-'+b.id+'/SKILL.md for this task: <your task>':'$combination-'+b.id+' <your task>';
@@ -210,81 +190,9 @@ $('#mcp-command-copy').addEventListener('click',()=>copy($('#mcp-step-command').
 $('#mcp-start').addEventListener('click',()=>{$('#mcp-setup').scrollIntoView({block:'start'});$('#mcp-client').focus({preventScroll:true});});
 $('#mcp-skill-count').textContent=skills.length;$('#mcp-workflow-count').textContent=combinations.length;
 const mcpDemos={mobile:{question:'Help me choose skills for a mobile app.',category:'mobile-app',ids:['expo-design-system','swiftui-expert']},coding:{question:'Help me review code and verify the result.',category:'coding',ids:['receiving-code-review','verification-before-completion']},context:{question:'Help me keep a long session focused.',category:'token-context',ids:['filesystem-context','context-compression']}};
-function renderMcpDemo(key){const demo=mcpDemos[key];$('#mcp-demo-question').textContent=demo.question;$('#mcp-demo-tool').textContent='search_skills({ category: "'+demo.category+'" })';$('#mcp-demo-results').replaceChildren();for(const id of demo.ids){const skill=skills.find(s=>s.id===id);if(!skill)continue;const card=link('#library?q='+encodeURIComponent(id),'','mcp-demo-result');card.append(el('span','tag',names[skill.category]||skill.category),el('h3','',skill.id),el('p','',skill.summary),chineseNote(readingNotes.skills[skill.id]),el('span','mcp-demo-link','Review the skill ↗'));$('#mcp-demo-results').append(card);}for(const button of document.querySelectorAll('[data-mcp-demo]')){const selected=button.dataset.mcpDemo===key;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));}}
+function renderMcpDemo(key){const demo=mcpDemos[key];$('#mcp-demo-question').textContent=demo.question;$('#mcp-demo-tool').textContent='search_skills({ category: "'+demo.category+'" })';$('#mcp-demo-results').replaceChildren();for(const id of demo.ids){const skill=skills.find(s=>s.id===id);if(!skill)continue;const card=link('#library?q='+encodeURIComponent(id),'','mcp-demo-result');card.append(el('span','tag',names[skill.category]||skill.category),el('h3','',skill.id),el('p','',skill.summary),el('span','mcp-demo-link','Review the skill ↗'));$('#mcp-demo-results').append(card);}for(const button of document.querySelectorAll('[data-mcp-demo]')){const selected=button.dataset.mcpDemo===key;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));}}
 for(const button of document.querySelectorAll('[data-mcp-demo]'))button.addEventListener('click',()=>renderMcpDemo(button.dataset.mcpDemo));
 renderMcpSetup();renderMcpDemo('mobile');
-
-// The reading aid supplements the English original. Switching it must preserve
-// the current filter, draft, install selection and any active browser import.
-function initReadingNotes() {
- const key = 'ai-skill-library-zh-Hant';
- const toggle = $('#reading-toggle');
- const browserWantsNotes = (navigator.languages || [navigator.language]).some(lang =>
-  /^zh-(?:Hant(?:-|$)|(?:HK|MO|TW)(?:-|$))/i.test(lang));
- let enabled = browserWantsNotes;
- try {
-  const saved = localStorage.getItem(key);
-  if (saved === 'on' || saved === 'off') enabled = saved === 'on';
- } catch { /* Preferences remain usable for this visit. */ }
-
- // Bind only the direct text node so nested counters and controls keep their state.
- const labels = [];
- function label(node, zh) {
-  if (!node || !zh) return;
-  const text = [...node.childNodes].find(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
-  if (text) labels.push({text, node, lang:node.lang, en:text.textContent, zh});
- }
- const nav = {home:'探索',library:'技能',combinations:'技能組合',install:'在代理中使用',reports:'研究報告',about:'關於'};
- for (const a of document.querySelectorAll('[data-nav]')) label(a, nav[a.dataset.nav]);
- for (const [selector, zh] of Object.entries({
-  '#library-view h1':'尋找適合任務的技能', '#combinations-view h1':'按任務選擇技能組合', '#reports-view h1':'研究報告',
-  '#install-view h1':'在代理中使用技能', '#about-view h1':'如何判斷技能是否適用', 
-  '.bridge-controls h2':'選擇安裝方式',
-  '#claude-upload-heading':'加入 Claude 網頁版', '#claude-upload-download':'下載技能 ZIP ↓',
-  '#claude-upload-settings':'開啟 Claude 技能設定 ↗', '#claude-upload-next':'啟用後，在新的 Claude 對話貼上下列指示，並附上你的文字或試算表。',
-  '#skill-empty':'找不到相符的技能。請嘗試其他關鍵字或調整篩選條件。',
-  '#report-empty':'找不到相符的報告。請嘗試其他關鍵字。'
- })) label($(selector), zh);
- const filters = {'category-select':'分類','compat-select':'Codex 相容性證據','skill-sort':'排序方式','bundle-purpose':'成員技能用途','bundle-agent':'提示適用平台','bridge-kind':'項目類型','bridge-item':'選擇項目','bridge-platform':'使用平台','bridge-scope':'安裝範圍','bridge-computer':'作業系統'};
- for (const [id, zh] of Object.entries(filters)) label(document.getElementById(id).closest('label'), zh);
- for (const id of ['category-select','bundle-purpose']) {
-  for (const option of document.getElementById(id).options)
-   label(option, option.value === 'all' ? '所有分類' : readingNotes.categories[option.value]);
- }
- for (const tile of document.querySelectorAll('.category-tile')) label(tile.querySelector('h3'), readingNotes.categories[tile.dataset.category]);
- for (const a of document.querySelectorAll('#topic-links a')) label(a, readingNotes.categories[a.hash.split('/')[1]]);
- const values = {
-  'compat-select':{all:'所有證據','verified-static':'官方靜態證據','upstream-claimed':'上游聲稱支援',unknown:'相容性未明'},
-  'skill-sort':{curated:'編輯排序','stars-desc':'GitHub 星數：由高至低','stars-asc':'GitHub 星數：由低至高',name:'名稱：A–Z',recent:'最近研究優先',evidence:'Codex 證據等級'},
-  'bridge-kind':{skill:'獨立技能',combination:'技能組合'},'bridge-scope':{project:'單一專案',user:'所有本機專案'},
-  'bridge-platform':{codex:'Codex · 本機',claude:'Claude Code · 本機','claude-web':'Claude.ai · 網頁對話',cursor:'Cursor · 本機'}
- };
- for (const [id, translations] of Object.entries(values)) {
-  for (const option of document.getElementById(id).options) label(option, translations[option.value]);
- }
- const searches = [
-  ['skill-search','搜尋技能，例如「寫作」、「公式」或 React'],
-  ['bundle-search','搜尋流程，例如「交接」或「簡報」'], ['report-search','搜尋研究報告']
- ].map(([id, zh]) => ({input:document.getElementById(id), en:document.getElementById(id).placeholder, zh}));
- function apply() {
-  document.documentElement.toggleAttribute('data-zh-notes', enabled);
-  toggle.setAttribute('aria-pressed', String(enabled));
-  toggle.title = enabled ? '隱藏繁體中文解說 · Hide Chinese notes' : '顯示繁體中文解說 · Show Chinese notes';
-  for (const item of labels) {
-   item.text.textContent = enabled ? item.zh : item.en;
-   if (enabled || item.lang) item.node.lang = enabled ? 'zh-Hant' : item.lang;
-   else item.node.removeAttribute('lang');
-  }
-  for (const item of searches) item.input.placeholder = enabled ? item.zh : item.en;
- }
- toggle.addEventListener('click', () => {
-  enabled = !enabled;
-  apply();
-
- });
- apply();
-}
-initReadingNotes();
 
 function updateCardStars(node, reading) {
  const description = 'View ' + reading.repo + ' on GitHub · ' + formatStars(reading.stars) + ' stars observed ' + reading.date
@@ -314,6 +222,4 @@ starTracker.watch(starHistory, (snapshot, offline) => {
  const status = $('#skill-star-status');
  status.textContent = (offline ? 'Saved GitHub star counts' : 'Daily GitHub star counts') + ' · ' + stamp + ' UTC.'
   + (missed ? ' Earlier counts shown for ' + missed + ' repositories.' : '');
- caption(status, (offline ? '已儲存的 GitHub 星數' : '每日更新的 GitHub 星數') + ' · ' + stamp + ' UTC。'
-  + (missed ? missed + ' 個儲存庫顯示上次取得的星數。' : ''));
 });

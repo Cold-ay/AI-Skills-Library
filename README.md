@@ -4,8 +4,6 @@ Find an AI agent skill for a task, check its source and requirements, and use it
 
 **[Browse skills](https://ai-skill-library.vercel.app/#library)** · [Explore workflows](https://ai-skill-library.vercel.app/#combinations) · [Install in your agent](https://ai-skill-library.vercel.app/#install) · [Connect via MCP](docs/MCP.md)
 
-**繁體中文入門**　在技能頁搜尋「寫作」或「公式」，開啟「繁體中文解說」即可閱讀技能用途與使用條件。公開站只供瀏覽，搜尋在裝置上完成。按「查看設定方式」可查閱安裝步驟和下載套件。[瀏覽技能](https://ai-skill-library.vercel.app/#library) · [寫作與 Excel 選用指南](reports/translations/zh-Hant/2026-12-08-writing-excel.md)
-
 ## Choose a skill
 
 | What do you want to do? | Where to start |

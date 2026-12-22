@@ -98,10 +98,8 @@ Old `?import=project` links open the setup guide. The site offers downloads with
 
 Run `node --test tests/test_browser_import.cjs` to compare archive contents against reviewed files. With Playwright and Chromium installed, run `node scripts/smoke_browser_import.cjs` to verify local search, setup links, download contents and the absence of write controls. Set `CHROME_PATH` to use an existing browser binary.
 
-## Traditional Chinese reading notes
+## Publishing catalogue updates
 
-**繁體中文解說** shows editorial explanations alongside the original English. It follows the browser language or an existing preference. New choices last for the current page and preserve filters and setup selections. Both English and Chinese search terms work in the catalogue, combinations and report index.
+The website uses the English descriptions in `catalog/skills.json` and `catalog/combinations.json` for cards, workflow stages, search and setup. Reports and their Markdown downloads come from `reports/*.md`. Only these original sources need editorial updates.
 
-Maintain the explanations in `catalog/zh-Hant.json`, keyed by the original skill or workflow ID and report slug. Store a full translated report at `reports/translations/zh-Hant/<slug>.md`. The site renders that version and exports its Markdown while reading notes are enabled. Older reports have a Chinese synopsis and retain their original English body. Rebuild with `python3 site/build.py`.
-
-With the site served locally and Playwright available, run `node scripts/smoke_reading_notes.cjs` to check Chinese search, language toggling, legacy draft links and the translated Markdown download.
+Run `python3 skills.py validate` and `python3 site/build.py`. With the site served locally and Playwright available, run `node scripts/smoke_catalogue.cjs` to check search, navigation and report downloads.
