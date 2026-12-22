@@ -2,6 +2,10 @@ import importlib.util
 from pathlib import Path
 import unittest
 import hashlib
+import json
+import shutil
+import tempfile
+from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('site_builder',Path(__file__).resolve().parents[1]/'site/build.py')
 site=importlib.util.module_from_spec(spec);spec.loader.exec_module(site)
@@ -29,6 +33,27 @@ class SiteTests(unittest.TestCase):
         self.assertIn('humanizer',by['2026-10-21-weekly']['excerpt'])
         self.assertNotEqual(by['2026-10-21']['excerpt'],by['2026-10-21-weekly']['excerpt'])
         self.assertTrue((site.HERE/'dist/data.js').read_text().startswith('window.AI_SKILL_LIBRARY = '))
+    def test_publish_new_skill_and_report_from_english_sources_alone(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(site.HERE / 'dist', root / 'site/dist')
+            for path in ('catalog/star-history.json', 'docs/MCP.md'):
+                (root / path).parent.mkdir()
+                shutil.copyfile(site.ROOT / path, root / path)
+            skill = json.loads((site.ROOT / 'catalog/skills.json').read_text())[0]
+            skill.update(id='sample-new-skill', invocation='sample-new-skill', summary='A new English description.')
+            (root / 'catalog/skills.json').write_text(json.dumps([skill]))
+            (root / 'reports').mkdir()
+            source = '# New review\n\nA new finding.'
+            (root / 'reports/2026-12-08-example.md').write_text(source)
+            with patch.object(site, 'ROOT', root), patch.object(site, 'HERE', root / 'site'):
+                site.build()
+            script = (root / 'site/dist/data.js').read_text()
+            data = json.loads(script.removeprefix('window.AI_SKILL_LIBRARY = ').strip().removesuffix(';'))
+            self.assertEqual(data['skills'], [skill])
+            self.assertEqual(data['posts'][0]['markdown'], source)
+            self.assertNotIn('readingNotes', data)
+
     def test_asset_versions_match_content(self):
         site.build();html=(site.HERE/'dist/index.html').read_text()
         for name in ('style.css','data.js','library-ui.js','browser-import.js','star-tracker.js','app.js'):
