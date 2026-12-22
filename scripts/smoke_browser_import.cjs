@@ -1,5 +1,4 @@
-/* The picker returns an isolated browser directory. Supply a deployment URL
-   to check published assets, or omit it to serve the checked-in site. */
+// Check local catalogue search and download-only setup, including old import links.
 'use strict';
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -30,105 +29,35 @@ async function check() {
   const server = deployment ? null : await serveLocalSite();
   const origin = deployment ? new URL(deployment).origin + '/' : 'http://127.0.0.1:' + server.address().port + '/';
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block'});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', async route => {
-      const url = new URL(route.request().url());
+      const request = route.request();
+      const url = new URL(request.url());
+      if (!['GET', 'HEAD'].includes(request.method()) || /^\/(api|v1)\//.test(url.pathname)) {
+        errors.push(request.method() + ' ' + url.pathname);
+        return route.abort();
+      }
       if (url.origin + '/' !== origin) return route.abort();
       return route.continue();
     });
-    await page.addInitScript(() => {
-      window.showDirectoryPicker = async options => {
-        if (!navigator.userActivation.isActive || options.mode !== 'readwrite') throw Error('Invalid picker request');
-        return (await navigator.storage.getDirectory()).getDirectoryHandle('demo', {create: true});
-      };
-    });
-    const status = page.locator('#project-import-status');
-    async function importAndExpect(text) {
-      await page.locator('#project-import-start').click();
-      await status.filter({hasText: text}).waitFor();
-    }
-    await page.goto(origin + '#library?q=microinteractions');
-    await page.locator('#skills').getByRole('link', {name: 'Import to project…'}).click();
-    // Interrupt the second write. A retry must reuse the first file and
-    // finish the same package without publishing a premature skill entry.
-    await page.evaluate(() => {
-      const prototype = FileSystemFileHandle.prototype;
-      const original = prototype.createWritable;
-      let calls = 0;
-      prototype.createWritable = function (options) {
-        if (++calls === 2) {
-          prototype.createWritable = original;
-          throw new Error('simulated write interruption');
-        }
-        return original.call(this, options);
-      };
-    });
-    await importAndExpect('after 1 new file.');
-    assert.equal(await page.locator('#project-import-use').isVisible(), false);
-    assert.equal(await page.evaluate(async () => {
-      const project = await (await navigator.storage.getDirectory()).getDirectoryHandle('demo');
-      const skills = await (await project.getDirectoryHandle('.agents')).getDirectoryHandle('skills');
-      const folder = await skills.getDirectoryHandle('microinteractions');
-      return (await Array.fromAsync(folder.keys())).includes('SKILL.md');
-    }), false);
-    await importAndExpect('7 new files, 1 already present');
-    assert.match(await page.locator('#project-import-open').getAttribute('href'), /^codex:\/\/new\?prompt=%24microinteractions/);
-    await page.goto(origin + '#combinations');
-    await page.locator('#combinations a[href^="#install/combination/clear-website-interactions?"]').click();
-    await importAndExpect('13 new files, 8 already present');
-    await importAndExpect('0 new files, 21 already present');
-    for (const platform of ['claude', 'cursor']) {
-      await page.locator('#bridge-platform').selectOption(platform);
-      await importAndExpect('21 new files, 0 already present');
-      assert.equal(await page.locator('#project-import-invocation').textContent(), '/combination-clear-website-interactions <your task>');
-      assert.equal(await page.locator('#project-import-open').isVisible(), platform === 'cursor');
-    }
-    // A conflict in the last member must stop the import before filling a missing file.
-    await page.evaluate(async () => {
-      const project = await (await navigator.storage.getDirectory()).getDirectoryHandle('demo');
-      const skills = await (await project.getDirectoryHandle('.cursor')).getDirectoryHandle('skills');
-      const wrapper = await skills.getDirectoryHandle('combination-clear-website-interactions');
-      await wrapper.removeEntry('SKILL.md');
-      const edit = await (await (await skills.getDirectoryHandle('microinteractions')).getFileHandle('SKILL.md')).createWritable();
-      await edit.write('preserve local edits');
-      await edit.close();
-    });
-    await importAndExpect('Existing content differs');
-    assert.equal(await page.locator('#project-import-use').isVisible(), false);
-    assert.equal(await page.evaluate(async () => {
-      const project = await (await navigator.storage.getDirectory()).getDirectoryHandle('demo');
-      const skills = await (await project.getDirectoryHandle('.cursor')).getDirectoryHandle('skills');
-      const folder = await skills.getDirectoryHandle('combination-clear-website-interactions');
-      for await (const name of folder.keys()) if (name === 'SKILL.md') return false;
-      const micro = await skills.getDirectoryHandle('microinteractions');
-      return await (await (await micro.getFileHandle('SKILL.md')).getFile()).text() === 'preserve local edits';
-    }), true);
-    for (const [id, count] of [['copy-editing', 6], ['audit-xls', 2]]) {
-      await page.goto(origin + '#library?q=' + id);
-      await page.locator('#skills a[href="#install/skill/' + id + '?import=project"]').click();
-      for (const [platform, folder, prefix] of [['codex', '.agents', '$'], ['claude', '.claude', '/']]) {
-        await page.locator('#bridge-platform').selectOption(platform);
-        await importAndExpect(count + ' new files, 0 already present');
-        const chat = prefix + id + ' <your task>';
-        assert.equal(await page.locator('#project-import-invocation').innerText(), chat);
-        assert.equal(await page.locator('#project-import-copy').isVisible(), true);
-        if (platform === 'codex') {
-          const url = new URL(await page.locator('#project-import-open').getAttribute('href'));
-          assert.equal(url.protocol, 'codex:');
-          assert.equal(url.searchParams.get('prompt'), chat);
-        }
-        const [skill, license] = await page.evaluate(async ({folder, id}) => {
-          let dir = await navigator.storage.getDirectory();
-          for (const segment of ['demo', folder, 'skills', id]) dir = await dir.getDirectoryHandle(segment);
-          const read = async (dir, name) => (await (await dir.getFileHandle(name)).getFile()).text();
-          const upstream = await (await dir.getDirectoryHandle('LICENSES')).getDirectoryHandle('upstream');
-          return [await read(dir, 'SKILL.md'), await read(upstream, 'LICENSE')];
-        }, {folder, id});
-        assert.ok(skill.includes('name: ' + id + '\n'));
-        assert.match(license, id === 'copy-editing' ? /MIT License/i : /Apache License/i);
-      }
+    await page.goto(origin + '#library');
+    assert.equal(await page.locator('html').getAttribute('data-catalogue'), 'read-only');
+    await page.locator('#ask-task').fill('audit-xls');
+    await page.locator('#ask-form button').click();
+    await page.locator('#ask-result a[href="#install/skill/audit-xls"]').click();
+    await page.locator('#bridge-download').waitFor();
+    assert.equal(await page.locator('#bridge-title').innerText(), 'audit-xls');
+    assert.equal(await page.locator('#ask-edit-form, #draft-form, #project-import, #project-import-start').count(), 0);
+    for (const item of require('../site/dist/bridge/index.json')) {
+      await page.goto(origin + '#install/' + item.kind + '/' + item.id + '?import=project');
+      await page.waitForFunction(id => document.getElementById('bridge-item').value === id, item.id);
+      await page.locator('#bridge-platform').selectOption('codex');
+      assert.equal(await page.locator('#bridge-download').getAttribute('href'), 'bridge/' + item.file);
+      assert.equal(await page.locator('#project-import-start').count(), 0);
+      if (!item.claude_upload) continue;
+      const id = item.id;
       await page.locator('#bridge-platform').selectOption('claude-web');
       assert.equal(await page.locator('#project-import').isVisible(), false);
       assert.equal(await page.locator('#bridge-ready').isVisible(), false);
@@ -144,26 +73,12 @@ async function check() {
       assert.equal(file.suggestedFilename(), 'claude-' + id + '.zip');
       assert.deepEqual(await fs.readFile(await file.path()), await fs.readFile(path.join(dist, 'bridge', file.suggestedFilename())));
     }
-    await page.goto(origin + '#install/skill/gsap-core?import=project');
-    await page.locator('#project-import-start').waitFor();
-    assert.equal(await page.locator('#bridge-platform').inputValue(), 'claude');
-    assert.equal(await page.locator('#claude-upload').isVisible(), false);
-    await page.evaluate(() => { window.showDirectoryPicker = () => Promise.reject(new DOMException('cancelled', 'AbortError')); });
-    await importAndExpect('Folder selection cancelled');
-    await page.evaluate(() => { window.showDirectoryPicker = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
-    await importAndExpect('Folder access was blocked');
-    assert.equal(await page.locator('#project-import-zip').isVisible(), true);
-    await page.evaluate(() => { window.showDirectoryPicker = undefined; });
-    await page.locator('#bridge-platform').selectOption('codex');
-    assert.equal(await page.locator('#project-import-start').isVisible(), false);
-    assert.equal(await page.locator('#project-import-zip').isVisible(), true);
-    await page.locator('#bridge-scope').selectOption('user');
-    assert.equal(await page.locator('#project-import').isVisible(), false);
     await page.goto(origin + '#install/skill/frontend-slides?import=project');
     await page.locator('#bridge-upstream').waitFor();
-    assert.equal(await page.locator('#project-import').isVisible(), false);
+    assert.equal(await page.locator('#project-import').count(), 0);
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
     assert.deepEqual(errors, []);
-    console.log('Browser project imports, chat invocations and both Claude.ai ZIP downloads passed at ' + origin);
+    console.log('Read-only catalogue, setup links and Claude.ai downloads passed at ' + origin);
   } finally {
     await browser.close();
     if (server) server.close();

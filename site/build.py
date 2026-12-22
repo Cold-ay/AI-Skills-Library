@@ -142,7 +142,7 @@ def build():
     (dest/'data.js').write_text('window.AI_SKILL_LIBRARY = '+payload+';\n')
     # Version each asset so cached styles/scripts cannot mask a published UI change.
     index=dest/'index.html';html=index.read_text()
-    for filename in ('style.css','data.js','library-ui.js','browser-import.js','star-tracker.js','app.js'):
+    for filename in ('style.css','data.js','library-ui.js','star-tracker.js','app.js','ask-library.js'):
         digest=hashlib.sha256((dest/filename).read_bytes()).hexdigest()[:12]
         html=re.sub(r'((?:src|href)=")'+re.escape(filename)+r'(?:\?[^"]*)?"',lambda m:m[1]+filename+'?v='+digest+'"',html)
     index.write_text(html)

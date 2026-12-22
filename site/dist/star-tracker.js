@@ -61,7 +61,7 @@
         if (!validSnapshot(data)) throw new Error('Invalid feed');
         if (newer(data)) {
           latest = data;
-          try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* Keep in memory. */ }
+
         }
         notify(latest, false);
       } catch {

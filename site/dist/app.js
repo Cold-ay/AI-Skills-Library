@@ -51,9 +51,7 @@ function codexInstallButton(kind, id) {
  return caption(action,'在 Codex 開啟安裝要求 ↗');
 }
 function importLink(kind, id) {
- const available = bridgePackages.some(pkg => pkg.kind === kind && pkg.id === id);
- const url = '#install/' + kind + '/' + id;
- return available ? caption(link(url + '?import=project', 'Import to project…', 'button primary'),'匯入專案…') : caption(link(url, 'Setup options ↗', 'quiet-link bridge-launch'),'查看設定方式 ↗');
+ return caption(link('#install/' + kind + '/' + id, 'Setup options ↗', 'quiet-link bridge-launch'), '查看設定方式 ↗');
 }
 function skillCard(s,heading='h2'){const card=el('article','skill-card');card.dataset.skill=s.id;const top=el('div','card-top');top.append(caption(el('span','tag',names[s.category]||s.category),readingNotes.categories[s.category]),cardStars(s));card.append(top,el(heading,'',s.id),el('p','',s.summary),chineseNote(readingNotes.skills[s.id]),caption(el('span','badge '+s.codex.status,statuses[s.codex.status]),evidenceZh[s.codex.status]));const details=el('details');details.append(caption(el('summary','','Evidence & installation'),'證據與安裝'));details.append(el('p','',s.reason),el('p','',s.requirements),el('p','','Source: '+s.repo+' · Commit '+s.commit.slice(0,12)),el('p','','Research snapshot: '+formatStars(s.stars)+' stars on '+s.observed_at+'. No Codex runtime test recorded.'));const cmd=s.installable?'python3 skills.py install '+s.id+' --dest /path/to/project/.agents/skills --reviewed':'Upstream installation required; inspect the pinned README and dependencies.';details.append(el('code','',cmd),el('code','','$'+s.invocation+' <your task>'));details.append(link('https://github.com/'+s.repo+'/blob/'+s.commit+'/README.md','Pinned setup instructions ↗'));const actions=el('div','card-actions');actions.append(link(s.source,'Read source ↗'));const button=el('button','','Copy invocation');button.type='button';button.setAttribute('aria-label','Copy '+s.id+' invocation');button.addEventListener('click',()=>copy('$'+s.invocation+' <your task>',button));const mcpButton=el('button','','Copy MCP prompt');mcpButton.type='button';mcpButton.setAttribute('aria-label','Copy '+s.id+' MCP prompt');mcpButton.addEventListener('click',()=>copy(mcpSkillPrompt(s.id),mcpButton));actions.append(button,mcpButton);actions.append(importLink('skill',s.id));const nativeButton=codexInstallButton('skill',s.id);if(nativeButton)actions.append(nativeButton);card.append(details,actions);return card;}
 function renderSkills() {
@@ -79,78 +77,7 @@ const head=el('header','article-header');head.append(el('span','tag',p.category)
 if(p.zhHtml){body.classList.add('paired-original');const localized=el('article','prose report-translation');localized.lang='zh-Hant';localized.innerHTML=p.zhHtml;container.append(localized);}document.title=p.title+' — AI Skill Library';}
 function route(){
  if (/^#stars(?:[/?]|$)/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/^#stars/, '#library'));
- const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','draft','about','combinations','connect','install'];const target=page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='library'?'Skills — AI Skill Library':target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
-try{const stored=JSON.parse(localStorage.getItem('ai-skill-library-draft') || localStorage.getItem('fieldnotes-draft')||'null');if(stored){$('#draft-title').value=String(stored.title||'');$('#draft-body').value=String(stored.body||'');$('#draft-status').textContent='Your previous browser draft has been restored.';}}catch{$('#draft-status').textContent='Browser storage unavailable. Export your draft to keep it.';}
-$('#draft-form').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('ai-skill-library-draft',JSON.stringify({title:$('#draft-title').value,body:$('#draft-body').value}));$('#draft-status').textContent='Saved in this browser. Export Markdown to add it to the repository.';}catch{$('#draft-status').textContent='Could not save to browser storage. Use Export .md to keep your work.';}});
-$('#export-draft').addEventListener('click',()=>{if(!$('#draft-form').reportValidity())return;const title=$('#draft-title').value.trim(),body=$('#draft-body').value;const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'report';download(date+'-'+slug+'.md','# '+title+'\n\n'+body+'\n');$('#draft-status').textContent='Markdown exported. Add it to reports/ and rebuild to publish.';});
-const browserImport = window.AI_SKILL_IMPORT;
-const agentNames = {codex: 'Codex', claude: 'Claude Code', cursor: 'Cursor'};
-let importBusy = false;
-let importState = {};
-
-function renderProjectImport(pkg, platform, scope) {
- const panel = $('#project-import');
- panel.hidden = !pkg || scope !== 'project' || platform === 'claude-web';
- if (panel.hidden) return;
- const key = [pkg.kind, pkg.id, platform].join('/');
- const state = importState.key === key ? importState : {};
- const plan = bridgePlan(pkg, platform, 'project');
- const available = browserImport.supported();
- const button = $('#project-import-start');
- $('#project-import-description').textContent = available
-  ? 'Choose the project you open in ' + agentNames[platform] + '. Allow folder access to save the reviewed files under ' + plan.directory + '.'
-  : 'For direct import, open this page in a desktop browser with folder access, such as Chrome or Edge. You can also use the installer ZIP below.';
- $('#project-import-inventory').textContent = pkg.files + ' files in ' + pkg.folders.length + (pkg.folders.length === 1 ? ' skill folder' : ' skill folders');
- const sourceRoot = 'https://github.com/' + codexInstaller.repo + '/tree/' + codexInstaller.ref + '/installables/codex/skills/';
- $('#project-import-folders').replaceChildren(...pkg.folders.map(name => {
-  const item = el('li'); item.append(link(sourceRoot + name, name + ' ↗')); return item;
- }));
- button.hidden = !available;
- button.disabled = importBusy;
- button.textContent = state.done ? 'Import into another project…' : 'Choose project & install…';
- caption(button, state.done ? '匯入另一個專案…' : '選擇專案並安裝…');
- $('#project-import-status').textContent = state.message || '';
- $('#project-import-use').hidden = !state.done;
- $('#project-import-zip').hidden = available && !state.error;
- $('#project-import-zip').href = 'bridge/' + pkg.file;
- $('#project-import-next').textContent = 'Open ' + state.project + ' in ' + agentNames[platform] + ' and use this in a new chat. Replace <your task> with your request.';
- $('#project-import-invocation').textContent = plan.chat;
- $('#project-import-copy').onclick = () => copy(plan.chat, $('#project-import-copy'));
- const open = $('#project-import-open');
- const promptUrl = agentPromptLink(platform, plan.chat);
- open.hidden = !promptUrl;
- if (promptUrl) { open.href = promptUrl; open.target = platform === 'cursor' ? '_blank' : '_self'; open.textContent = 'Open prompt in ' + agentNames[platform] + ' ↗'; }
- else open.removeAttribute('href');
- button.onclick = async () => {
-  if (importBusy) return;
-  importBusy = true;
-  let project;
-  function update(fields) {
-   importState = {key, ...fields};
-   const selected = bridgePackages.find(p => p.kind === $('#bridge-kind').value && p.id === $('#bridge-item').value);
-   renderProjectImport(selected, $('#bridge-platform').value, $('#bridge-scope').value);
-  }
-  try {
-   // Request access in the original click, before any network await consumes activation.
-   const choice = window.showDirectoryPicker({id: 'ai-skill-project', mode: 'readwrite'});
-   update({message: 'Choose your project folder in the browser dialog.'});
-   project = await choice;
-   update({message: 'Checking the package for ' + project.name + '…'});
-   const payload = await browserImport.readPackage(pkg, browserIndexHash);
-   update({message: 'Importing into ' + project.name + '…'});
-   const result = await navigator.locks.request('ai-skill-library-project-import', () => browserImport.install(project, platform, payload));
-   update({done: true, project: project.name, message: 'Ready in ' + project.name + '. ' + result.written + ' new files, ' + result.reused + ' already present.'});
-  } catch (error) {
-   const cancelled = !project && error.name === 'AbortError';
-   const denied = ['NotAllowedError', 'SecurityError'].includes(error.name);
-   const message = cancelled ? 'Folder selection cancelled.' : denied ? 'Folder access was blocked. Choose a writable project folder or use the installer ZIP.' : error.message;
-   update({message, error: !cancelled});
-  } finally {
-   importBusy = false;
-   update(importState);
-  }
- };
-}
+ const value=location.hash.slice(1)||'home';const [path,query='']=value.split('?');const params=new URLSearchParams(query);const [page,key,itemId]=path.split('/');const known=['home','reports','library','article','about','combinations','connect','install'];const target=page==='draft'?'reports':page==='mcp'?'connect':known.includes(page)?page:'home';for(const view of document.querySelectorAll('.view'))view.hidden=view.id!==target+'-view';for(const a of document.querySelectorAll('[data-nav]')){const active=a.dataset.nav===(target==='article'?'reports':target);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}document.title=target==='library'?'Skills — AI Skill Library':target==='connect'?'MCP — AI Skill Library':'AI Skill Library';if(target==='install'){if(params.get('import')==='project')$('#bridge-scope').value='project';renderBridge(key,itemId);}if(target==='article')article(key);if(target==='library'){$('#category-select').value=[...$('#category-select').options].some(o=>o.value===key)?key:'all';$('#skill-search').value=params.get('q')||'';$('#compat-select').value=statuses[params.get('evidence')]?params.get('evidence'):'all';if($('#skill-sort'))$('#skill-sort').value=normalizeSort(params.get('sort'));renderSkills();}window.scrollTo(0,0);}
 function renderBridge(kind,ident){
  kind=kind==='combination'?'combination':'skill';$('#bridge-kind').value=kind;
  const records=kind==='skill'?skills:combinations;
@@ -184,7 +111,7 @@ function renderBridge(kind,ident){
  $('#bridge-requirements').textContent=record.requirements;
  $('#bridge-source').href=kind==='skill'?record.source:'https://github.com/Cold-ay/AI-Skills-Library/blob/main/catalog/combinations.json';
  $('#bridge-evidence').textContent=kind==='skill'?'Codex evidence: '+statuses[record.codex.status]+'. A portable package does not establish upstream support in another host.':record.compatibility;
- renderProjectImport(pkg,$('#bridge-platform').value,$('#bridge-scope').value);
+
  $('#bridge-availability').textContent=web?'Claude skill ZIP available':pkg?'Portable installer available':'Upstream setup needed';
  $('#bridge-ready').hidden=!pkg||web;$('#bridge-upstream').hidden=!!pkg;
  const native=$('#bridge-platform').value==='codex'?codexInstallPlan(codexInstaller,kind,record.id,$('#bridge-scope').value):null;
@@ -222,11 +149,6 @@ function setStarter(task){starterSkill=skills.find(s=>s.id===starterIds[task]);$
 for(const button of document.querySelectorAll('[data-task]'))button.addEventListener('click',()=>setStarter(button.dataset.task));
 $('#starter-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('$'+starterSkill.invocation+' <your task>');toast('Invocation copied. Paste into Codex after installing the skill.');}catch{toast('Select the invocation text to copy it.');}});
 setStarter('website');
-
-let draftDirty=false;
-for(const field of ['draft-title','draft-body'])$('#'+field).addEventListener('input',()=>{draftDirty=true;});
-$('#draft-form').addEventListener('submit',()=>{if($('#draft-status').textContent.startsWith('Saved in this browser'))draftDirty=false;});
-window.addEventListener('beforeunload',event=>{if(draftDirty){event.preventDefault();event.returnValue='';}});
 
 for(const category of categories){
  if(combinations.some(b=>matchesPurpose(b,skills,category))){const option=el('option','',names[category]||category);option.value=category;$('#bundle-purpose')?.append(option);}
@@ -316,8 +238,8 @@ function initReadingNotes() {
  for (const a of document.querySelectorAll('[data-nav]')) label(a, nav[a.dataset.nav]);
  for (const [selector, zh] of Object.entries({
   '#library-view h1':'尋找適合任務的技能', '#combinations-view h1':'按任務選擇技能組合', '#reports-view h1':'研究報告',
-  '#install-view h1':'在代理中使用技能', '#about-view h1':'如何判斷技能是否適用', '#draft-view h1':'撰寫報告',
-  '#project-import-heading':'匯入本機專案', '.bridge-controls h2':'選擇安裝方式',
+  '#install-view h1':'在代理中使用技能', '#about-view h1':'如何判斷技能是否適用', 
+  '.bridge-controls h2':'選擇安裝方式',
   '#claude-upload-heading':'加入 Claude 網頁版', '#claude-upload-download':'下載技能 ZIP ↓',
   '#claude-upload-settings':'開啟 Claude 技能設定 ↗', '#claude-upload-next':'啟用後，在新的 Claude 對話貼上下列指示，並附上你的文字或試算表。',
   '#skill-empty':'找不到相符的技能。請嘗試其他關鍵字或調整篩選條件。',
@@ -358,7 +280,7 @@ function initReadingNotes() {
  toggle.addEventListener('click', () => {
   enabled = !enabled;
   apply();
-  try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch { /* Session only. */ }
+
  });
  apply();
 }

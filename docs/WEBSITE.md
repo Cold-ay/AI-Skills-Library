@@ -7,7 +7,7 @@ AI Skill Library is a static, English-language journal generated from the review
 - Journal: featured video review, searchable report archive and topic filters.
 - Articles: full reports, readable comparison tables, original Markdown links and downloads.
 - Skill library: keyword search, category filters for every catalogue category (including Education & tutoring and Diagrams & visualization), compatibility filters, evidence details and copyable invocation prompts.
-- New note: a browser-local Markdown draft editor with explicit save and export.
+- **Ask the Library** matches task descriptions against the local catalogue. The example shows a fixed email revision. Queries stay on the device.
 - Curation: evidence labels and the manual editorial standard.
 
 The static site includes a bundled star snapshot. Skill cards also read a newer public data feed when available.
@@ -20,14 +20,11 @@ The [refresh workflow](../.github/workflows/update-stars.yml) runs on the defaul
 
 Failed repository reads retain the last count with its date. If every read fails, the job fails and the published feed stays at its last successful collection. If the browser cannot reach the feed, it uses the newest snapshot available from its cache or the site build. To update the bundled copy, run `python3 scripts/update_stars.py` followed by `python3 site/build.py`. The collector accepts an optional `GH_TOKEN` environment variable for authenticated GitHub API access.
 
-## Write a report
+## Publish a report from the repository
 
-1. Open New note. Enter an English title and Markdown body.
-2. Save browser draft to keep it on that browser, or export a Markdown copy. Browser storage can be cleared or unavailable; export important work.
-3. Add the exported file to reports/ with a dated filename, for example 2026-10-22-design-review.md. You can use the GitHub link in the editor.
-4. Review the report sources and compatibility claims. A saved browser draft is not a published report.
-5. Run python3 site/build.py. It regenerates site/dist/data.js from reports/*.md and catalog/skills.json.
-6. Commit the source and generated data, then redeploy the site.
+1. Create a dated Markdown file in `reports/` and check its sources and compatibility claims.
+2. Run `python3 site/build.py` to regenerate the catalogue and asset versions.
+3. Review and commit the source and updated static files together. The public site has no draft editor.
 
 The renderer supports headings, paragraphs, bullet lists, fenced code, tables, inline code, bold text and HTTPS/HTTP links. Raw HTML is escaped. Keep documents within this subset for predictable output. Repository links remain the source of truth.
 
@@ -39,7 +36,7 @@ python3 -m http.server 8765 --directory site/dist
 python3 -m unittest discover -s tests -v
 ```
 
-Open http://localhost:8765. Article and library filters use hash routes and work on static hosts without rewrite rules. Browser testing should cover article navigation, back behavior, search, category/evidence filters, empty states, copy buttons, browser draft save/restore, Markdown export, mobile layout and horizontal table scrolling.
+Open http://localhost:8765. Article and library filters use hash routes and work on static hosts without rewrite rules. Browser testing should cover article navigation, back behavior, search, category/evidence filters, empty states, copy buttons, local task matching, Markdown downloads, mobile layout and horizontal table scrolling.
 
 ## Hosting and preview status
 
@@ -95,18 +92,16 @@ The 2026-11-15 round adds six presentation entries under `#library/presentations
 
 Eligible skill and combination cards expose **Open installer in Codex**, which opens a full-SHA `$skill-installer` request in the composer. The Skill Bridge page adds a scope-aware native option when Codex is selected. Direct card requests use the built-in personal default; project requests require the real project path. Source links point to the same immutable GitHub commit. `site/dist/codex-installer.json` is generated only after committing the exported tree; `site/build.py` validates its local index and content hashes. See [Codex installer publication](CODEX-INSTALLER.md). Existing portable ZIPs and other-platform flows are preserved.
 
-## Browser project import
+## Read-only setup guides
 
-Eligible cards link to the project import screen with `?import=project`. A click on **Choose project & install…** requests a directory handle and imports the selected package under the chosen agent’s project skills directory. After completion, the page shows the invocation and supported chat links. Browsers without directory access offer the ZIP installer.
+Old `?import=project` links open the setup guide. The site offers downloads without requesting access to a project folder. The package reader in `site/browser-import.js` stays outside the public directory.
 
-`site/build.py` generates `bridge/browser-index.json` from the existing reviewed archives, checks the file list and every hash against the native export, and pins the index digest in `data.js`. The browser verifies both downloads, preflights all target skills and writes only package payloads. The fetches use static same-origin assets. There is no installation server.
-
-Run `node --test tests/test_browser_import.cjs` for byte comparisons across all published packages. With Playwright and Chromium available, run `node scripts/smoke_browser_import.cjs` for the button flow, all three agent directories, shared members, conflicts, cancellation and fallback. Set `CHROME_PATH` to use an existing Chrome binary. The smoke test substitutes an isolated browser directory for the operating system’s folder picker.
+Run `node --test tests/test_browser_import.cjs` to compare archive contents against reviewed files. With Playwright and Chromium installed, run `node scripts/smoke_browser_import.cjs` to verify local search, setup links, download contents and the absence of write controls. Set `CHROME_PATH` to use an existing browser binary.
 
 ## Traditional Chinese reading notes
 
-**繁體中文解說** shows editorial explanations alongside the original English. It follows Traditional Chinese browser preferences on first visit and remembers an explicit choice on that device. Readers can switch while retaining filters, drafts and installation choices. Both English and Chinese search terms work in the catalogue, combinations and report index.
+**繁體中文解說** shows editorial explanations alongside the original English. It follows the browser language or an existing preference. New choices last for the current page and preserve filters and setup selections. Both English and Chinese search terms work in the catalogue, combinations and report index.
 
 Maintain the explanations in `catalog/zh-Hant.json`, keyed by the original skill or workflow ID and report slug. Store a full translated report at `reports/translations/zh-Hant/<slug>.md`. The site renders that version and exports its Markdown while reading notes are enabled. Older reports have a Chinese synopsis and retain their original English body. Rebuild with `python3 site/build.py`.
 
-With the site served locally and Playwright available, run `node scripts/smoke_reading_notes.cjs` to check Chinese search, language preference, draft preservation and the translated Markdown download.
+With the site served locally and Playwright available, run `node scripts/smoke_reading_notes.cjs` to check Chinese search, language toggling, legacy draft links and the translated Markdown download.

@@ -2,15 +2,9 @@
 
 Skill Bridge installs reviewed skill files into local projects for Codex, Claude Code and Cursor. [Open Skill Bridge](https://ai-skill-library.vercel.app/#install).
 
-## Import from your browser
+## Browse packages on the read-only site
 
-1. Click **Import to project…** on a skill or combination. Choose your local agent and **One project**.
-2. Expand the file count to see the included folders and their pinned sources. Click **Choose project & install…**, select the project root and grant folder access when the browser asks.
-3. When the site reports **Ready**, open that project in your agent and use the displayed invocation in a new chat. **Open prompt in Codex** and **Open prompt in Cursor** prepare an editable prompt. Select the imported project in the app before sending. Claude Code users can copy the displayed slash command into a project session.
-
-The import uses the browser's directory picker over HTTPS or localhost. Desktop Chrome and Edge support the required APIs. A browser or device policy can restrict folder access and individual file types. The ZIP download and the Codex installer request are available alternatives. Personal installs use those alternatives. [Browser folder access](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access), [Codex chat links](https://learn.chatgpt.com/docs/reference/commands#deep-links), [Cursor prompt links](https://cursor.com/docs/integrations/deeplinks).
-
-The browser fetches the existing reviewed ZIP from the site and checks its SHA-256, the extraction index and every payload file before writing. The index includes only native skill files and their licenses. Project files stay on the device. Matching files can be shared across combinations or reused on retry. Unexpected content in a target skill folder stops the import. Each write is checked after saving. If a write fails, the site reports the affected path and completed count. Completed files and any partially created folders remain available for inspection before retry. Support files are written first and the combination entry point is written last. Importing a package executes no upstream code.
+Select **Setup options** on a skill or combination, then choose your agent and scope. Review the source and checksum before downloading a package. Installation happens separately on your device. Older `?import=project` links open the setup guide without requesting directory access.
 
 ## Codex built-in installer option
 

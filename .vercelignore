@@ -1,0 +1,7 @@
+# Publish the static catalogue only. Keep server code and local tools outside the upload.
+/*
+!/vercel.json
+!/site/
+/site/*
+!/site/dist/
+/site/dist/browser-import.js

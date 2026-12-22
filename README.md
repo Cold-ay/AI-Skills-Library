@@ -4,7 +4,7 @@ Find an AI agent skill for a task, check its source and requirements, and use it
 
 **[Browse skills](https://ai-skill-library.vercel.app/#library)** · [Explore workflows](https://ai-skill-library.vercel.app/#combinations) · [Install in your agent](https://ai-skill-library.vercel.app/#install) · [Connect via MCP](docs/MCP.md)
 
-**繁體中文入門**　在技能頁搜尋「寫作」或「公式」，開啟「繁體中文解說」即可閱讀技能用途與使用條件。有 **匯入專案…** 按鈕的技能可直接加入本機專案。[瀏覽技能](https://ai-skill-library.vercel.app/#library) · [寫作與 Excel 選用指南](reports/translations/zh-Hant/2026-12-08-writing-excel.md)
+**繁體中文入門**　在技能頁搜尋「寫作」或「公式」，開啟「繁體中文解說」即可閱讀技能用途與使用條件。公開站只供瀏覽，搜尋在裝置上完成。按「查看設定方式」可查閱安裝步驟和下載套件。[瀏覽技能](https://ai-skill-library.vercel.app/#library) · [寫作與 Excel 選用指南](reports/translations/zh-Hant/2026-12-08-writing-excel.md)
 
 ## Choose a skill
 
@@ -19,10 +19,10 @@ Find an AI agent skill for a task, check its source and requirements, and use it
 ## Use a skill in your project
 
 1. Open a skill card and expand **Evidence & installation** to check its pinned source, prerequisites and compatibility evidence.
-2. For a reviewed package, choose **Import to project…**, select Codex, Claude Code or Cursor, then **Choose project & install…**. In desktop Chrome or Edge, select the project folder you use with that agent.
-3. Open a new chat in that project and use the invocation shown after import. For example, in Codex you can ask `$copy-editing Edit this introduction for clarity.`
+2. Select **Setup options** and choose your agent. For reviewed packages, download the ZIP, check its contents and follow the local installation guide.
+3. Start a new chat in the project and invoke the installed skill. For example, in Codex you can ask `$copy-editing Edit this introduction for clarity.`
 
-Browser import covers 11 skills and 5 workflow packs. Other cards link to upstream setup or source-reading options. For a personal installation, use the ZIP installer or **Open installer in Codex**. Copy Editing and Audit XLS also offer a skill ZIP for Claude.ai under **Claude.ai · web chat**. [Installation guide](docs/SKILL-BRIDGE.md) · [Codex installer](docs/CODEX-INSTALLER.md)
+The read-only site offers downloads for 11 skills and 5 workflow packs. Other cards link to upstream setup or source-reading options. For a personal installation, use the ZIP installer or **Open installer in Codex**. Copy Editing and Audit XLS also offer a skill ZIP for Claude.ai under **Claude.ai · web chat**. [Installation guide](docs/SKILL-BRIDGE.md) · [Codex installer](docs/CODEX-INSTALLER.md)
 
 ## Use the command line
 

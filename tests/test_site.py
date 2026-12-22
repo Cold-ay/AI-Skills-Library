@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 import hashlib
+import json
 
 spec=importlib.util.spec_from_file_location('site_builder',Path(__file__).resolve().parents[1]/'site/build.py')
 site=importlib.util.module_from_spec(spec);spec.loader.exec_module(site)
@@ -31,9 +32,33 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((site.HERE/'dist/data.js').read_text().startswith('window.AI_SKILL_LIBRARY = '))
     def test_asset_versions_match_content(self):
         site.build();html=(site.HERE/'dist/index.html').read_text()
-        for name in ('style.css','data.js','library-ui.js','browser-import.js','star-tracker.js','app.js'):
+        for name in ('style.css','data.js','library-ui.js','star-tracker.js','app.js','ask-library.js'):
             digest=hashlib.sha256((site.HERE/'dist'/name).read_bytes()).hexdigest()[:12]
             self.assertIn(name+'?v='+digest,html)
+    def test_deployment_stays_read_only(self):
+        config = json.loads((site.ROOT / 'vercel.json').read_text())
+        self.assertEqual(config['outputDirectory'], 'site/dist')
+        self.assertEqual((config['installCommand'], config['buildCommand']), ('', ''))
+        self.assertFalse({'functions', 'rewrites', 'routes', 'builds'} & config.keys())
+        self.assertFalse((site.ROOT / 'api').exists())
+        headers = {h['key'].lower(): h['value'] for rule in config['headers']
+                   if rule['source'] == '/(.*)' for h in rule['headers']}
+        self.assertIn("form-action 'none'", headers['content-security-policy'].split('; '))
+        dist = site.HERE / 'dist'
+        html = (dist / 'index.html').read_text()
+        self.assertIn('data-catalogue="read-only"', html)
+        self.assertIn('id="ask-task"', html)
+        for item in ('draft-form', 'ask-edit-form', 'project-import-start', 'browser-import.js'):
+            self.assertNotIn(item, html)
+        self.assertFalse((dist / 'browser-import.js').exists())
+        for script in dist.glob('*.js'):
+            if script.name == 'data.js':
+                continue  # Documentation and examples are inert catalogue data.
+            content = script.read_text()
+            for marker in ('/api/ask', 'showDirectoryPicker', 'localStorage.setItem'):
+                self.assertNotIn(marker, content, script.name)
+        self.assertNotIn('fetch(', (dist / 'ask-library.js').read_text())
+
     def test_no_recurring_report_workflow(self):
         self.assertFalse((site.ROOT/'docs/workflows/weekly.yml').exists())
         for path in (site.ROOT/'.github/workflows').glob('*.yml'):

@@ -1,6 +1,6 @@
 # Vercel setup for AI Skill Library
 
-AI Skill Library is configured as a static Vercel project. The generated website is checked in under site/dist/.
+The public release is read-only. The production branch is `main`. Vercel serves the checked-in files under `site/dist/` using the root `vercel.json`. Keep API handlers, credentials and workspace services out of the release. The root `.vercelignore` restricts uploads to the static output and its configuration.
 
 ## Deploy the repository when ready
 
@@ -14,16 +14,17 @@ AI Skill Library is configured as a static Vercel project. The generated website
 
 Vercel serves the checked-in static output. After editing reports or catalogue data, run the local generator and include its data.js output in your commit. The [daily star collector](WEBSITE.md#skill-card-star-counts) publishes to a separate GitHub data branch. Routine star updates reach the production website through that feed.
 
-## Standalone template archive
+## Verify an automatic deployment
 
-The exported template archive contains index.html, CSS, JavaScript, generated report/catalogue data, an SVG icon and its own vercel.json. For that archive, Output Directory is `.` because its files are already at the root. It is a snapshot; the repository remains the source for future report updates.
+Run `node --test tests/test_library_ui.cjs tests/test_browser_import.cjs` before release. In Vercel, check that the production domain points at the intended commit. Verify that the homepage has `data-catalogue="read-only"`, the catalogue search runs locally, and both `/api/ask` and `/v1/session` return 404. If verification fails, restore the last verified read-only deployment before accepting traffic.
 
 ## Behavior after deployment
 
 - Hash routes work without server rewrites.
 - All reports and skills are included at build time.
-- Drafts are stored in the visitor's browser and can be exported to Markdown.
-- Saving a draft does not publish a report or write to GitHub.
+- Task search runs in the browser. The email revision is a fixed example.
+- Old draft links show reports. Setup guides and package downloads remain available without folder access.
+
 - Clipboard copy requires the normal secure browser context, which Vercel provides over HTTPS.
 - The template does not add a login gate. Choose access settings separately when you deploy.
 

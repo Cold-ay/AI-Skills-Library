@@ -24,9 +24,10 @@ async function check() {
     assert.equal(await page.locator('#skills .zh-note:visible').count(), 0);
     assert.equal(page.url(), filteredURL);
     await page.reload();
-    assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+    await page.locator('#skills h2').first().waitFor();
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#skill-search').inputValue(), '公式');
-    await toggle.click();
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
     await page.goto(origin + '/#combinations');
     await page.locator('#bundle-search').fill('同事');
     await page.locator('#combinations .zh-note:visible').first().waitFor();
@@ -46,9 +47,9 @@ async function check() {
     await toggle.click();
     assert.equal(await page.locator('.paired-original').isVisible(), true);
     await page.goto(origin + '/#draft');
-    await page.locator('#draft-title').fill('測試草稿');
+    await page.locator('#reports-view').waitFor();
+    assert.equal(await page.locator('#draft-form').count(), 0);
     await toggle.click();
-    assert.equal(await page.locator('#draft-title').inputValue(), '測試草稿');
     await page.goto(origin + '/#install/combination/clear-website-interactions');
     await page.locator('#bridge-platform').selectOption('cursor');
     await toggle.click();
