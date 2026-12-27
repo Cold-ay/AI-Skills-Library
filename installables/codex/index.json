@@ -4,6 +4,18 @@
   "entries": [
     {
       "kind": "skill",
+      "id": "2d-essentials",
+      "title": "2d-essentials",
+      "invocation": "2d-essentials",
+      "folders": [
+        "2d-essentials"
+      ],
+      "paths": [
+        "installables/codex/skills/2d-essentials"
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "audit-xls",
       "title": "audit-xls",
       "invocation": "audit-xls",
@@ -52,6 +64,18 @@
     },
     {
       "kind": "skill",
+      "id": "gamedev-craft-audit",
+      "title": "gamedev-craft-audit",
+      "invocation": "gamedev-craft-audit",
+      "folders": [
+        "gamedev-craft-audit"
+      ],
+      "paths": [
+        "installables/codex/skills/gamedev-craft-audit"
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "gsap-core",
       "title": "gsap-core",
       "invocation": "gsap-core",
@@ -84,6 +108,30 @@
       ],
       "paths": [
         "installables/codex/skills/gsap-timeline"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "icon-design",
+      "title": "icon-design",
+      "invocation": "icon-design",
+      "folders": [
+        "icon-design"
+      ],
+      "paths": [
+        "installables/codex/skills/icon-design"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "make-interfaces-feel-better",
+      "title": "make-interfaces-feel-better",
+      "invocation": "make-interfaces-feel-better",
+      "folders": [
+        "make-interfaces-feel-better"
+      ],
+      "paths": [
+        "installables/codex/skills/make-interfaces-feel-better"
       ]
     },
     {
@@ -184,6 +232,22 @@
     },
     {
       "kind": "combination",
+      "id": "godot-2d-audit-fix",
+      "title": "Godot 2D audit to fix",
+      "invocation": "combination-godot-2d-audit-fix",
+      "folders": [
+        "gamedev-craft-audit",
+        "2d-essentials",
+        "combination-godot-2d-audit-fix"
+      ],
+      "paths": [
+        "installables/codex/skills/gamedev-craft-audit",
+        "installables/codex/skills/2d-essentials",
+        "installables/codex/skills/combination-godot-2d-audit-fix"
+      ]
+    },
+    {
+      "kind": "combination",
       "id": "industrial-motion",
       "title": "Industrial interface + motion",
       "invocation": "combination-industrial-motion",
@@ -196,6 +260,22 @@
         "installables/codex/skills/nothing-design",
         "installables/codex/skills/gsap-core",
         "installables/codex/skills/combination-industrial-motion"
+      ]
+    },
+    {
+      "kind": "combination",
+      "id": "polish-findings-to-icon-fix",
+      "title": "Polish findings to icon fix",
+      "invocation": "combination-polish-findings-to-icon-fix",
+      "folders": [
+        "make-interfaces-feel-better",
+        "icon-design",
+        "combination-polish-findings-to-icon-fix"
+      ],
+      "paths": [
+        "installables/codex/skills/make-interfaces-feel-better",
+        "installables/codex/skills/icon-design",
+        "installables/codex/skills/combination-polish-findings-to-icon-fix"
       ]
     },
     {
@@ -218,6 +298,68 @@
     }
   ],
   "sources": [
+    {
+      "id": "2d-essentials",
+      "invocation": "2d-essentials",
+      "category": "game-development",
+      "summary": "Godot 4.3+ 2D systems guidance",
+      "reason": "Godot 2D domain skill. The catalogue had no game-engine skills.",
+      "requirements": "Instruction and reference markdown only (SKILL.md and references/). No scripts in this skill folder. Godot 4.3+. Package this skill directory only; repository validators and hooks were not executed. MIT at the repository root; no per-skill LICENSE.",
+      "repo": "jame581/GodotPrompter",
+      "path": "skills/2d-essentials",
+      "commit": "d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6",
+      "stars": 873,
+      "observed_at": "2026-10-27",
+      "stars_evidence": "https://api.github.com/repos/jame581/GodotPrompter",
+      "source": "https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/skills/2d-essentials/SKILL.md",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "license_evidence": [
+        "https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/LICENSE",
+        "https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/README.md"
+      ],
+      "codex": {
+        "status": "upstream-claimed",
+        "evidence": [
+          "https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/README.md",
+          "https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/skills/2d-essentials/SKILL.md"
+        ],
+        "note": "Static source and name/description inspected. No skill instructions or bundled scripts executed. README Codex clone and symlink section is the support claim. Repository validators and hooks were not executed.",
+        "runtime_tested": false
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a7b541219f01ec678b12fb556cb292b6db85b5f2"
+        },
+        {
+          "path": "references/2d-particles.md",
+          "blob": "b29ca496f305f434038a3dfee09f4a449e4f4b96"
+        },
+        {
+          "path": "references/custom-drawing.md",
+          "blob": "e210ee2a4e59b093e6604c7fdb6c611e4ce67d98"
+        },
+        {
+          "path": "references/lights-and-shadows.md",
+          "blob": "e0d1323bc14184ad7e24e601678df6d97e21dded"
+        },
+        {
+          "path": "references/parallax.md",
+          "blob": "109032784fe017b9b6dc0236a6a819f7f1c68550"
+        },
+        {
+          "path": "references/tilemap.md",
+          "blob": "b40c8d3cc200076712a51c0d500054641d7d7876"
+        }
+      ]
+    },
     {
       "id": "audit-xls",
       "invocation": "audit-xls",
@@ -681,6 +823,49 @@
       ]
     },
     {
+      "id": "gamedev-craft-audit",
+      "invocation": "gamedev-craft-audit",
+      "category": "game-development",
+      "summary": "Read-only whole-game audit and improvement roadmap",
+      "reason": "Engine-agnostic read-only whole-game audit. Complements the Godot-specific 2d-essentials entry. MIT for the skill folder; assets/ screenshots are excluded.",
+      "requirements": "Skill folder only: SKILL.md. The other 19 gamedev-craft skills are not packaged. Repo tools/install.py and tests/test_collection.py are not packaged and were not run. Exclude assets/ screenshots: assets/README.md says those images are excluded from the MIT license and rights holders retain rights. The skill does not depend on those files. Read-only by default. An audit request does not authorize edits, purchases, telemetry, publishing, or save-file mutations. Documented install copies the folder to .agents/skills/ or .claude/skills/. That copy was not run. MIT, Copyright (c) 2026 Nemanja Dragun, for skills, code, and written documentation. Stars 434 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+      "repo": "ndragun92/gamedev-craft",
+      "path": "skills/gamedev-craft-audit",
+      "commit": "7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5",
+      "stars": 434,
+      "observed_at": "2026-12-27 09:24:17 HKT",
+      "stars_evidence": "reports/evidence/2026-12-27/ndragun92--gamedev-craft.json",
+      "source": "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md",
+      "license": {
+        "spdx_id": "MIT"
+      },
+      "license_evidence": [
+        "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/LICENSE"
+      ],
+      "codex": {
+        "status": "upstream-claimed",
+        "evidence": [
+          "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/README.md",
+          "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md"
+        ],
+        "runtime_tested": false,
+        "note": "README documents Codex install at .agents/skills/gamedev-craft-audit/SKILL.md and $gamedev-craft-audit invocation. The copy and tools/install.py were not run. runtime_tested is false. Stars 434 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "82f77b6ca8f7c894ecc93cb4680325bdf0ef2b70"
+        }
+      ],
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "blob": "6d72105d8997f793e92aa86d525fb0682f135f9d"
+        }
+      ]
+    },
+    {
       "id": "gsap-core",
       "invocation": "gsap-core",
       "category": "website-ui",
@@ -790,6 +975,225 @@
         {
           "path": "SKILL.md",
           "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55"
+        }
+      ]
+    },
+    {
+      "id": "icon-design",
+      "invocation": "icon-design",
+      "category": "website-ui",
+      "summary": "Audit, match, or build product SVG icon families",
+      "reason": "Standalone SVG icon-family skill for matching, auditing, and extending an existing UI icon system. MIT. Filed under website-ui.",
+      "requirements": "Whole skill folder at the pin: SKILL.md, agents/openai.yaml, 10 reference guides, examples, assets/gallery.html, scripts/icon_tool.py, and scripts/test_icon_tool.py. icon_tool.py is Python 3.10+ standard library only. The auditor and tests were not executed. Repo .githooks/pre-commit is contributor hygiene and is not packaged. No agent runtime hooks inside the skill folder. Static reading found no network calls, subprocess, or credential reads in icon_tool.py; the auditor flags external http(s), data, and javascript URLs in SVGs. Documented install is npx skills add Jaksenc/icon-design -g, or Codex plugin commands. Those installers were not run. MIT, Copyright (c) 2026 Jaksen. Stars 1156 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+      "repo": "Jaksenc/icon-design",
+      "path": "skills/icon-design",
+      "commit": "da41f91f2d72e467571eb4332a8c0d113279b795",
+      "stars": 1156,
+      "observed_at": "2026-12-27 09:24:17 HKT",
+      "stars_evidence": "reports/evidence/2026-12-27/Jaksenc--icon-design.json",
+      "source": "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md",
+      "license": {
+        "spdx_id": "MIT"
+      },
+      "license_evidence": [
+        "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/LICENSE"
+      ],
+      "codex": {
+        "status": "upstream-claimed",
+        "evidence": [
+          "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/README.md",
+          "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md"
+        ],
+        "runtime_tested": false,
+        "note": "README documents Codex plugin install (codex plugin marketplace add Jaksenc/icon-design, then codex plugin add icon-design@icon-design). agents/openai.yaml default_prompt uses $icon-design. The installer was not run. runtime_tested is false. Stars 1156 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "17a35416486b27447a162964c91332da4b0381cf"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "blob": "501c3418508125dc69cfa2eccbd446849cc6c8ee"
+        },
+        {
+          "path": "assets/gallery.html",
+          "blob": "db0949de6542e6a577ebe7445bd0f75da921e74b"
+        },
+        {
+          "path": "examples/basic/README.md",
+          "blob": "b4ae636d10535af49c4050a56427eae4923cf473"
+        },
+        {
+          "path": "examples/basic/file-16.svg",
+          "blob": "23aaff9ca9bc2912ac949b4578cc8d4cd27717c2"
+        },
+        {
+          "path": "examples/basic/file-24.svg",
+          "blob": "fd4ec0d2d4854860a1f5e4693b84e607710679b9"
+        },
+        {
+          "path": "examples/basic/file-check-16.svg",
+          "blob": "cba2769411f39f34c799a522a8dff95f6f8725ff"
+        },
+        {
+          "path": "examples/basic/file-check-24.svg",
+          "blob": "0b2f8ddf999e053aec466edd0f9af60df5282981"
+        },
+        {
+          "path": "examples/basic/file-filled-24.svg",
+          "blob": "cbf4f0375a5be3e5f93c6434fd56d220ab7c137d"
+        },
+        {
+          "path": "examples/basic/icons.json",
+          "blob": "654b91729aae253e9f53f8c224a4fd50119b583b"
+        },
+        {
+          "path": "examples/basic/plus-16.svg",
+          "blob": "f0cb6a5508a1c7595c421e458e8434ea89ccd04d"
+        },
+        {
+          "path": "examples/basic/plus-24.svg",
+          "blob": "ebdb503d1c397f81263b2632f98942e563cd66c9"
+        },
+        {
+          "path": "examples/basic/search-16.svg",
+          "blob": "aa5a3d82e1ba74d0b69e6cf1d26f8f24084c106d"
+        },
+        {
+          "path": "examples/basic/search-24.svg",
+          "blob": "bf0296512b07d388798149ac02589c6a50b277d0"
+        },
+        {
+          "path": "examples/joins-and-curves.html",
+          "blob": "cb8f350a021f42956807179409bd2a06920e4a85"
+        },
+        {
+          "path": "examples/refinement-study.html",
+          "blob": "3a9c9cc7f42c0b8129971b9872c6cfb02f799a1d"
+        },
+        {
+          "path": "references/choose-a-symbol.md",
+          "blob": "fddfa3a6cc346bf449bcf3d4cf630e9993214ee6"
+        },
+        {
+          "path": "references/delivery.md",
+          "blob": "ac1a13abe4ffd0c3c0c4edbf108ec818311f595f"
+        },
+        {
+          "path": "references/design-principles.md",
+          "blob": "631178f52ce0feea141cb2866b086bbfa219e453"
+        },
+        {
+          "path": "references/interface-design.md",
+          "blob": "a35969e763c1154e1926c50579e8cb30d6ae63b8"
+        },
+        {
+          "path": "references/optical-review.md",
+          "blob": "a61640c3e399f9e5a1661aa05ff67505b56b3e2e"
+        },
+        {
+          "path": "references/reference-matching.md",
+          "blob": "793c9cfaaa786217d1538d0ed5eacf5c2e8e11af"
+        },
+        {
+          "path": "references/review-loop.md",
+          "blob": "f6c9f176de6eae4c5b056a0e2fa44bc7537e92a6"
+        },
+        {
+          "path": "references/system-decisions.md",
+          "blob": "f615529f93c37d50f6f8feadd940f8980106244b"
+        },
+        {
+          "path": "references/tooling.md",
+          "blob": "2774a31cec7343d9bbdbf84089e7364e58035981"
+        },
+        {
+          "path": "references/vector-construction.md",
+          "blob": "a036f4e44c14c8854dea08b674f3cb22704f5280"
+        },
+        {
+          "path": "scripts/icon_tool.py",
+          "blob": "c4dcb45d6e1d6eed7de9427076b94930915289cd"
+        },
+        {
+          "path": "scripts/test_icon_tool.py",
+          "blob": "17fc9e6a9e481379e46e268b2d6c5560341d5428"
+        }
+      ],
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "blob": "7a909eedf1fcc49ac564ac60dd0528d1ff6478af"
+        }
+      ]
+    },
+    {
+      "id": "make-interfaces-feel-better",
+      "invocation": "make-interfaces-feel-better",
+      "category": "website-ui",
+      "summary": "Detail-level UI polish review with a verdict",
+      "reason": "A checklist of concrete interface-polish rules with quick and full review modes, a findings table, and a Block / Needs changes / Approve verdict. It is a polish pass on finished UI, narrower than impeccable and taste-skill, and it does not compete with review-animations as a motion-code owner.",
+      "requirements": "Instruction-only folder: SKILL.md, animations.md, icons.md, performance.md, surfaces.md, typography.md, and agents/openai.yaml (7 files). No scripts, hooks, credentials, or network destinations in the pinned folder. The reference files contain no external URLs. Documented install is npx skills add jakubkrehel/make-interfaces-feel-better; that installer was not run. Use it for a final polish pass on finished UI. It is not an art-direction or redesign skill. quick mode caps findings at 5; full mode caps them at 15. Output is a Severity / Location / Before / After / Why table, rejected candidates, verification, and a Block / Needs changes / Approve verdict. It edits UI code only when asked to fix, and only in the project's existing styling system. A browser Animations panel is needed for the 10% speed motion check; without it, mark motion Not verified. MIT, Copyright (c) 2026 Jakub Krehel. Stars 4476 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot, so no star-change figure. Codex support is unknown. Not executed.",
+      "repo": "jakubkrehel/make-interfaces-feel-better",
+      "path": "skills/make-interfaces-feel-better",
+      "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+      "stars": 4476,
+      "observed_at": "2026-12-06 09:29:45\u201309:30:23 HKT",
+      "stars_evidence": "reports/evidence/2026-12-06/jakubkrehel--make-interfaces-feel-better.json",
+      "source": "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
+      "license": {
+        "spdx_id": "MIT"
+      },
+      "license_evidence": [
+        "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/LICENSE"
+      ],
+      "codex": {
+        "status": "unknown",
+        "evidence": [
+          "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/README.md",
+          "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
+          "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/AGENTS.md"
+        ],
+        "runtime_tested": false,
+        "note": "The README does not name Codex. The folder ships agents/openai.yaml (UI metadata), and AGENTS.md gives Codex maintainer guidance for editing the repo. That is format evidence, not a support claim. Stars 4476 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot. Static reading only; the npx installer was not run."
+      },
+      "installable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "blob": "e47b87b369396655fa6bea7240c17f108ea494d5"
+        },
+        {
+          "path": "animations.md",
+          "blob": "d319874bb69b596b25c23f9bfcb5a933ab3e4dc0"
+        },
+        {
+          "path": "icons.md",
+          "blob": "6bdc0078c08cb6a6c0c2ebd7b4957870d0043554"
+        },
+        {
+          "path": "performance.md",
+          "blob": "c12257a2ba29c5f6275dfda77467f688a0339b11"
+        },
+        {
+          "path": "surfaces.md",
+          "blob": "e66d44cb83ff614d286b06b71fef8084b608d1cf"
+        },
+        {
+          "path": "typography.md",
+          "blob": "a9505359425ed0af9c8b6053937e3fa96f1142b2"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "blob": "e4ce76ae96b3709bf19bf4603ad8ec3a3666f0eb"
+        }
+      ],
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "blob": "6a067e906e1346e640a0cda6ed37c5fb793104e4"
         }
       ]
     },
@@ -1511,6 +1915,46 @@
       }
     },
     {
+      "id": "godot-2d-audit-fix",
+      "title": "Godot 2D audit to fix",
+      "summary": "Review a Godot 2D game, then fix one approved problem in its tile maps, parallax, lighting, particles, canvas layers, or custom drawing.",
+      "skills": [
+        "gamedev-craft-audit",
+        "2d-essentials"
+      ],
+      "stages": [
+        {
+          "skill": "gamedev-craft-audit",
+          "title": "Audit the game read-only",
+          "task": "Run a read-only audit and produce a prioritized roadmap. The user selects a finding within the scope of 2d-essentials. Hand off the audited game revision or build, plus the numbered finding the user approved: evidence location, reproduction step, smallest useful change, and pass condition. If the selected finding is outside 2d-essentials, stop."
+        },
+        {
+          "skill": "2d-essentials",
+          "title": "Implement only the approved fix",
+          "task": "Implement only the approved fix using the relevant Godot 4.3+ guidance and its implementation checklist. Return the changed scene or code and a record of the before-and-after check."
+        },
+        {
+          "skill": "gamedev-craft-audit",
+          "title": "Optional follow-up recheck",
+          "task": "Optional. Recheck the same player path under the original conditions. Do not start a new audit scope."
+        }
+      ],
+      "requirements": "A Godot 4.3+ 2D project. A runnable build is needed for observed gameplay evidence; the audit can also work from code alone. No account, credentials, or external service. The related Godot skills named by 2d-essentials and the specialist skills mentioned by gamedev-craft-audit are optional. gamedev-craft-audit: https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md (ndragun92/gamedev-craft @ 7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5, SKILL.md blob 82f77b6ca8f7c894ecc93cb4680325bdf0ef2b70). 2d-essentials: https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/skills/2d-essentials/SKILL.md (jame581/GodotPrompter @ d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6). Both members are catalogued, standalone, installable, and MIT. All 1 + 6 catalogued files match the recorded blob hashes; relative Markdown links stay within each skill folder. Licenses: gamedev-craft-audit MIT LICENSE blob 6d72105d8997f793e92aa86d525fb0682f135f9d; 2d-essentials MIT LICENSE blob f5058316879cd83ed9ee5eec4cb1a180479ffa38. Include both license files. Exclude the gamedev-craft repository assets/ screenshots, which have separate terms, and its installer tools/install.py. Evidence: gamedev-craft-audit Deliver the audit (next action with a repeatable before-and-after check; follow-up audit under original conditions); 2d-essentials sections 1-10 and implementation checklist. The 2026-10-27 report left 2d-essentials unpaired because no catalogued skill then provided a matching handoff. Static-reviewed only. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+      "conflicts": "gamedev-craft-audit owns priorities, severity, and the pass condition. 2d-essentials owns the Godot implementation. An audit alone does not authorize edits. Resolver: the user approves which finding to fix; if the implementation would change the pass condition, the user decides. Do not pair gamedev-craft-audit with threejs-cinematic-scenes as a general recipe.",
+      "downloadable": true,
+      "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+      "licenses": {
+        "gamedev-craft-audit": {
+          "path": "LICENSE",
+          "blob": "6d72105d8997f793e92aa86d525fb0682f135f9d"
+        },
+        "2d-essentials": {
+          "path": "LICENSE",
+          "blob": "f5058316879cd83ed9ee5eec4cb1a180479ffa38"
+        }
+      }
+    },
+    {
       "id": "industrial-motion",
       "title": "Industrial interface + motion",
       "summary": "Apply a deliberate monochrome identity, then add restrained interaction.",
@@ -1542,6 +1986,41 @@
         "gsap-core": {
           "path": "LICENSE",
           "blob": "fa2fe218371ee47b741db9d0fa7cf17cddc03eb8"
+        }
+      }
+    },
+    {
+      "id": "polish-findings-to-icon-fix",
+      "title": "Polish findings to icon fix",
+      "summary": "Fix inconsistent, misaligned, or missing icons on an existing web interface while preserving the app's icon system.",
+      "skills": [
+        "make-interfaces-feel-better",
+        "icon-design"
+      ],
+      "stages": [
+        {
+          "skill": "make-interfaces-feel-better",
+          "title": "Review the screen without editing",
+          "task": "Review the screen without editing it and produce its findings table. Hand off the reviewed screen and the selected Icons rows (Severity, Location, Before, After, Why), plus the host's icon package, wrapper, and tokens. If there are no icon findings, stop."
+        },
+        {
+          "skill": "icon-design",
+          "title": "Fix only the approved icon findings",
+          "task": "Take only the icon findings the user approves. Reuse an existing icon first, use an authoritative asset second, and draw a matching custom icon only for a gap. Integrate the result into the host's icon wrapper. Return the changed SVG or component files and the audit result."
+        }
+      ],
+      "requirements": "An existing web UI project. For SVG work, icon-design calls for its bundled icon_tool.py audit, which needs Python 3.10+ and only the standard library. A browser is needed to inspect the screen. No account or external service. The ZIP itself is inert; using the icon auditor later is a separate action by the user. make-interfaces-feel-better: https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md (jakubkrehel/make-interfaces-feel-better @ 7e2fab591128e6d41fa03e04f4a4926136c0b3cf, SKILL.md blob e47b87b369396655fa6bea7240c17f108ea494d5). icon-design: https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md (Jaksenc/icon-design @ da41f91f2d72e467571eb4332a8c0d113279b795, SKILL.md blob 17a35416486b27447a162964c91332da4b0381cf). Both members are catalogued, standalone, installable, and MIT. All 7 + 28 catalogued files match the recorded blob hashes; relative Markdown links stay within each skill folder. Licenses: make-interfaces-feel-better MIT LICENSE blob 6a067e906e1346e640a0cda6ed37c5fb793104e4; icon-design MIT LICENSE blob 7a909eedf1fcc49ac564ac60dd0528d1ff6478af. Include both license files. Exclude icon-design repository-level contributor hooks (.githooks/pre-commit). Evidence: make-interfaces-feel-better icons guide and Review Output Format; icon-design SKILL.md and interface integration guide. Complements interaction-spec-to-polish-review, which ends with a polish review, and clear-website-interactions. Static-reviewed only. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+      "conflicts": "Both skills give guidance on icon stroke weight, sizing, and alignment. make-interfaces-feel-better owns the initial review and other interface categories. Resolver: icon-design owns the icon assets and preserves the host icon system. If a polish suggestion would break that system, keep the host convention and report the difference to the user. Do not run a second design director such as impeccable or taste-skill in the same pass.",
+      "downloadable": true,
+      "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Codex support for each member stays as already catalogued and does not establish support for this combination. make-interfaces-feel-better Codex support is unknown.",
+      "licenses": {
+        "make-interfaces-feel-better": {
+          "path": "LICENSE",
+          "blob": "6a067e906e1346e640a0cda6ed37c5fb793104e4"
+        },
+        "icon-design": {
+          "path": "LICENSE",
+          "blob": "7a909eedf1fcc49ac564ac60dd0528d1ff6478af"
         }
       }
     },
@@ -1592,7 +2071,14 @@
     }
   ],
   "files": {
-    "README.md": "802e057ed8fbdff935fc3122237ee1bad2914e06027b5469ec6e778c8739df80",
+    "README.md": "a0b178f2d17610edcc10e5737b4cd71d3fa965921c6306bbe4b0003ff1b0125f",
+    "skills/2d-essentials/LICENSES/upstream/LICENSE": "075667c180b39c81507891dd1411f3861b7da6b860d9b912841ed9f949c66277",
+    "skills/2d-essentials/SKILL.md": "cbc35f72a1ace2a356adffc2e74629062919766df269ad6ce893244dc6440992",
+    "skills/2d-essentials/references/2d-particles.md": "737e03af277f5170421c0f9036c58a99e82b64f558f6368f4f28c29c165bb4b3",
+    "skills/2d-essentials/references/custom-drawing.md": "090e2e0c9b6d0ba8219563879a4e3f5918322910a508ea8f4c07ba75d7b27b9c",
+    "skills/2d-essentials/references/lights-and-shadows.md": "823cdd0efac7dfc8c3d3efa22b69ca1c98997ee3eadb84535437caa1ba0d9f77",
+    "skills/2d-essentials/references/parallax.md": "312e156dc496575c6239b068a7b04c02b06b38c5eec0f91fceadd17c09c33723",
+    "skills/2d-essentials/references/tilemap.md": "f90b57bf31468e3b2a35707454fce870372ac1ac48e576f326bf4545a13e3cf5",
     "skills/audit-xls/LICENSES/upstream/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "skills/audit-xls/SKILL.md": "df771f6b90fc3b3d4996d5e8682ab00d4fa6f55beef308ea764b0f7a2a1c38e2",
     "skills/beautiful-article/LICENSES/upstream/LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
@@ -1657,7 +2143,9 @@
     "skills/combination-article-to-presentation/SKILL.md": "629695bc048c3278552deaf336b882d1ca10bf7bf0d1e669b9e596c786d166de",
     "skills/combination-clear-website-interactions/SKILL.md": "755ec5c3c30ad8f0c3bf02e953e79e1ee82f240987e9995900f88db2109359bd",
     "skills/combination-evidence-to-article/SKILL.md": "ff08377d34dcfb1799a5fc75e0b0629fa4f65a40470e794ad77eace63956ab5d",
+    "skills/combination-godot-2d-audit-fix/SKILL.md": "7c5eb4c5e7547fefaa1bc488fabf8ceec1ee5d80795cb693bbe6c70f07b4aca6",
     "skills/combination-industrial-motion/SKILL.md": "d0a6527999759f328f89d85c0fefd28cfdafc737685b22420a351825008c11ed",
+    "skills/combination-polish-findings-to-icon-fix/SKILL.md": "27563b4b4a53d1fde75cb0a2f9ccefa7b185b91ba69ecc941a8dfa0ad2729599",
     "skills/combination-react-motion/SKILL.md": "9655d654424bab8612f3be0552817930435dde9ba2555761910764c6ff117c15",
     "skills/copy-editing/LICENSES/upstream/LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
     "skills/copy-editing/SKILL.md": "ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e",
@@ -1677,12 +2165,51 @@
     "skills/design-everyday-things/references/seven-stages.md": "87398e0a7c56469fed49a1610abbb28bd8b1c3aec4f597d7122a38efe0b7ed78",
     "skills/design-everyday-things/references/signifiers.md": "0ef65efd21d94bb6a61d731a3284667115edb5052ad6f59076d2d99355530e9a",
     "skills/design-everyday-things/references/two-gulfs.md": "bfe213515cbc3119d1ff7257ce01443b9d33245e7fdff3f4eeba67c6dce1846a",
+    "skills/gamedev-craft-audit/LICENSES/upstream/LICENSE": "abe14a16f8850f5002ba895ab55ad4090f5642c8ff6704004dd2b2fca901e0fa",
+    "skills/gamedev-craft-audit/SKILL.md": "4a182f2d3426e2d16c9463c3d0de0ba2ad412e8d8b2da5a1208a366ea4abe7b5",
     "skills/gsap-core/LICENSES/upstream/LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
     "skills/gsap-core/SKILL.md": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3",
     "skills/gsap-react/LICENSES/upstream/LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
     "skills/gsap-react/SKILL.md": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74",
     "skills/gsap-timeline/LICENSES/upstream/LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
     "skills/gsap-timeline/SKILL.md": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02",
+    "skills/icon-design/LICENSES/upstream/LICENSE": "cba69f1e82cfd90ad107f8dd2d8f40c92521ee0979eb4f54ebe7ddc64e93300a",
+    "skills/icon-design/SKILL.md": "b92287dfbf65107f0a4a950722fe4fc5849a03f886525945e51e5fc33ec4a5e2",
+    "skills/icon-design/agents/openai.yaml": "aa3920d6b0f6fb9f27b03203811489366ff5fd4a46b54a680eb7073cf0154950",
+    "skills/icon-design/assets/gallery.html": "adfe7515dca481a70c09db9abb62b1637198c4ae96135da4b48f001e8d92a845",
+    "skills/icon-design/examples/basic/README.md": "e8114cae4c34d529c2c194e89deed989291a2267afe71806d5ee1a210d01b1c8",
+    "skills/icon-design/examples/basic/file-16.svg": "26b562b147937a0031f133b64b44b7c3a8cb5f283f5cbaecd2135de55759a9d8",
+    "skills/icon-design/examples/basic/file-24.svg": "4f9c49a34ecd115d964d9798f54faa7b39d726965906ea2f58805ec33a043279",
+    "skills/icon-design/examples/basic/file-check-16.svg": "0d977a3cfef1579cba5c470d3d1f97a310ed4e4801f11ab7d01c49787e3895cf",
+    "skills/icon-design/examples/basic/file-check-24.svg": "3f3d85d3e71b67735a307ac77954f7580ca6344b8a586f446988bc5ef344883f",
+    "skills/icon-design/examples/basic/file-filled-24.svg": "fb188f77108ddd53565d2c5420090e4085b7df8e8c0791dbf44c2da2de9ae480",
+    "skills/icon-design/examples/basic/icons.json": "2b0fded0dbccab1c014b93b2f6e8605f58c4daea78fdd0eaf1765ccbb0e3e23b",
+    "skills/icon-design/examples/basic/plus-16.svg": "f81d33d21757253517589d5583e1242a2fb49bd7592571fb004c18ab1c0a0692",
+    "skills/icon-design/examples/basic/plus-24.svg": "9df5b18a5cd1dfebc17a8c7ff95b4ed0a4c132eff44512323454c618379129ae",
+    "skills/icon-design/examples/basic/search-16.svg": "75c22067a5d4293c32dc3b86f75011e431caff7df16e8f6472c49e5096d007c4",
+    "skills/icon-design/examples/basic/search-24.svg": "0279f46d28512ab9bfcfe65c1d170ec64d1bda156415462f5b5d86d7b7ba2f26",
+    "skills/icon-design/examples/joins-and-curves.html": "3db44996ec7c297396562d1aa0ee76321ff5a75bf597db6ca6f03958111a6f99",
+    "skills/icon-design/examples/refinement-study.html": "5e353272de71b57bc80c83188468639b25af98485cae43a0f9da89dc0fff9e79",
+    "skills/icon-design/references/choose-a-symbol.md": "3adfbb27aaa7dedeccf7b44f6bdfc2fba32cf2adec537216f562645c7fb7967b",
+    "skills/icon-design/references/delivery.md": "b8696ebaad87382a621b38873cbb2f5255b0453b650da08a9649e96de3f7ac43",
+    "skills/icon-design/references/design-principles.md": "d53fd752b474ce27e602d20e2db55e5f86c8439010d5ca16ec53c75467aab9f3",
+    "skills/icon-design/references/interface-design.md": "b1d25e8f688b8be77a3ed39e554763c3605199c0568d18baad016afce3e17802",
+    "skills/icon-design/references/optical-review.md": "343e3107ded2d8ed6c7eec3e17a848f04baed29ce4e2b7cf76bef45cb94158a5",
+    "skills/icon-design/references/reference-matching.md": "909df34bb1a16f572e833d27e2890d1ac3656e63a90908c8b39459638b59d5a6",
+    "skills/icon-design/references/review-loop.md": "cebab3c658d86831fe202cfda7c99c9f0468d92649bee5d056051c7f192e9aaa",
+    "skills/icon-design/references/system-decisions.md": "be9a325c360d0a5e7c430203ddce04fd92a2c0b37cc63f696ebe79f7364e6f9f",
+    "skills/icon-design/references/tooling.md": "bf6b601c16d53c3f9dcc06cd29e85f5a11e7bf6fde39f5bf1a35ab85596f9ede",
+    "skills/icon-design/references/vector-construction.md": "83a384897ecd1318e281d1d7bbd324b9637c0d5a525cd15efa37e37ce9044278",
+    "skills/icon-design/scripts/icon_tool.py": "48eb93e8c13f1bbad395290bb73af69af656c7722b9d40853979854c3ebd98f1",
+    "skills/icon-design/scripts/test_icon_tool.py": "61a49cd323f769d617c8f20b3f9d3fb1e0561084ed4e7a3a8caa0ad3b076fbc5",
+    "skills/make-interfaces-feel-better/LICENSES/upstream/LICENSE": "ed1dfe988fc40511b4845ccd9050a143a2002fee3bedc8064c47fa342b5d8d4f",
+    "skills/make-interfaces-feel-better/SKILL.md": "c1d508fa7bef8e47ee682b4f214c7a4ed1416b91d05a97285e555bad1c41a23e",
+    "skills/make-interfaces-feel-better/agents/openai.yaml": "3f5ae62f7339814fef24715c700a97c07458ec3ae15dbaa7ce12fde3ba7e9ec3",
+    "skills/make-interfaces-feel-better/animations.md": "248ad6d995b4a80038c7fec2ec2c4761fdad49738aca070bd3ca727e19a5f2c8",
+    "skills/make-interfaces-feel-better/icons.md": "746601dcf81a322c8ba5cc5730f991496dd94dc63279bc363f781666f84fa6b0",
+    "skills/make-interfaces-feel-better/performance.md": "f1e8b9f22de1081d1d22cd2923fdec4441ff6192082dc6988435310635e76e8f",
+    "skills/make-interfaces-feel-better/surfaces.md": "36d7845774eb331d9889112c5339c80bbe72a342c61dd941372e5e168b9ebf45",
+    "skills/make-interfaces-feel-better/typography.md": "518cae9f0d48d48081cd87739993d76e145c0fe2394bb9f95cbde2b003c44549",
     "skills/microinteractions/LICENSES/upstream/LICENSE": "87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579",
     "skills/microinteractions/SKILL.md": "6be3a21ff34d6fb0fa5213b728e2a9e50d7e7ec68dbaf090bef1c518d83a6e31",
     "skills/microinteractions/references/case-studies.md": "abc31683a0b3b85d81b1fcd367caa436fe60905a909e0959c122e5ab195ed4bb",

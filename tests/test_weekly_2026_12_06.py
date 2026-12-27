@@ -99,8 +99,10 @@ class Weekly20261206Tests(unittest.TestCase):
 
     def test_three_recipes_stay_unbundled_and_prior_packs_remain(self):
         downloadable = {'react-motion', 'industrial-motion', 'article-to-presentation', 'evidence-to-article', 'clear-website-interactions'}
-        self.assertEqual({ident for ident, pack in self.packs.items() if pack['downloadable']}, downloadable)
-        self.assertEqual(len(self.packs), 33)
+        # Later lands may add packs. The 2026-12-06 downloadable set stays present.
+        self.assertTrue(downloadable.issubset({ident for ident, pack in self.packs.items() if pack['downloadable']}))
+        # The 2026-12-27 combinations land added five workflows. Exact totals live in test_weekly_2026_12_27.
+        self.assertGreaterEqual(len(self.packs), 33)
         recipes = {
             'grill-to-prd': ['grilling', 'deliver-prd'],
             'verify-then-file-pr': ['verification-before-completion', 'file-pr'],

@@ -961,5 +961,158 @@
     "downloadable": false,
     "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. make-interfaces-feel-better Codex support is unknown. microinteractions stays as already catalogued.",
     "licenses": {}
+  },
+  {
+    "id": "godot-2d-audit-fix",
+    "title": "Godot 2D audit to fix",
+    "summary": "Review a Godot 2D game, then fix one approved problem in its tile maps, parallax, lighting, particles, canvas layers, or custom drawing.",
+    "skills": [
+      "gamedev-craft-audit",
+      "2d-essentials"
+    ],
+    "stages": [
+      {
+        "skill": "gamedev-craft-audit",
+        "title": "Audit the game read-only",
+        "task": "Run a read-only audit and produce a prioritized roadmap. The user selects a finding within the scope of 2d-essentials. Hand off the audited game revision or build, plus the numbered finding the user approved: evidence location, reproduction step, smallest useful change, and pass condition. If the selected finding is outside 2d-essentials, stop."
+      },
+      {
+        "skill": "2d-essentials",
+        "title": "Implement only the approved fix",
+        "task": "Implement only the approved fix using the relevant Godot 4.3+ guidance and its implementation checklist. Return the changed scene or code and a record of the before-and-after check."
+      },
+      {
+        "skill": "gamedev-craft-audit",
+        "title": "Optional follow-up recheck",
+        "task": "Optional. Recheck the same player path under the original conditions. Do not start a new audit scope."
+      }
+    ],
+    "requirements": "A Godot 4.3+ 2D project. A runnable build is needed for observed gameplay evidence; the audit can also work from code alone. No account, credentials, or external service. The related Godot skills named by 2d-essentials and the specialist skills mentioned by gamedev-craft-audit are optional. gamedev-craft-audit: https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md (ndragun92/gamedev-craft @ 7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5, SKILL.md blob 82f77b6ca8f7c894ecc93cb4680325bdf0ef2b70). 2d-essentials: https://github.com/jame581/GodotPrompter/blob/d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6/skills/2d-essentials/SKILL.md (jame581/GodotPrompter @ d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6). Both members are catalogued, standalone, installable, and MIT. All 1 + 6 catalogued files match the recorded blob hashes; relative Markdown links stay within each skill folder. Licenses: gamedev-craft-audit MIT LICENSE blob 6d72105d8997f793e92aa86d525fb0682f135f9d; 2d-essentials MIT LICENSE blob f5058316879cd83ed9ee5eec4cb1a180479ffa38. Include both license files. Exclude the gamedev-craft repository assets/ screenshots, which have separate terms, and its installer tools/install.py. Evidence: gamedev-craft-audit Deliver the audit (next action with a repeatable before-and-after check; follow-up audit under original conditions); 2d-essentials sections 1-10 and implementation checklist. The 2026-10-27 report left 2d-essentials unpaired because no catalogued skill then provided a matching handoff. Static-reviewed only. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "conflicts": "gamedev-craft-audit owns priorities, severity, and the pass condition. 2d-essentials owns the Godot implementation. An audit alone does not authorize edits. Resolver: the user approves which finding to fix; if the implementation would change the pass condition, the user decides. Do not pair gamedev-craft-audit with threejs-cinematic-scenes as a general recipe.",
+    "downloadable": true,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "licenses": {
+      "gamedev-craft-audit": {
+        "path": "LICENSE",
+        "blob": "6d72105d8997f793e92aa86d525fb0682f135f9d"
+      },
+      "2d-essentials": {
+        "path": "LICENSE",
+        "blob": "f5058316879cd83ed9ee5eec4cb1a180479ffa38"
+      }
+    }
+  },
+  {
+    "id": "polish-findings-to-icon-fix",
+    "title": "Polish findings to icon fix",
+    "summary": "Fix inconsistent, misaligned, or missing icons on an existing web interface while preserving the app's icon system.",
+    "skills": [
+      "make-interfaces-feel-better",
+      "icon-design"
+    ],
+    "stages": [
+      {
+        "skill": "make-interfaces-feel-better",
+        "title": "Review the screen without editing",
+        "task": "Review the screen without editing it and produce its findings table. Hand off the reviewed screen and the selected Icons rows (Severity, Location, Before, After, Why), plus the host's icon package, wrapper, and tokens. If there are no icon findings, stop."
+      },
+      {
+        "skill": "icon-design",
+        "title": "Fix only the approved icon findings",
+        "task": "Take only the icon findings the user approves. Reuse an existing icon first, use an authoritative asset second, and draw a matching custom icon only for a gap. Integrate the result into the host's icon wrapper. Return the changed SVG or component files and the audit result."
+      }
+    ],
+    "requirements": "An existing web UI project. For SVG work, icon-design calls for its bundled icon_tool.py audit, which needs Python 3.10+ and only the standard library. A browser is needed to inspect the screen. No account or external service. The ZIP itself is inert; using the icon auditor later is a separate action by the user. make-interfaces-feel-better: https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md (jakubkrehel/make-interfaces-feel-better @ 7e2fab591128e6d41fa03e04f4a4926136c0b3cf, SKILL.md blob e47b87b369396655fa6bea7240c17f108ea494d5). icon-design: https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md (Jaksenc/icon-design @ da41f91f2d72e467571eb4332a8c0d113279b795, SKILL.md blob 17a35416486b27447a162964c91332da4b0381cf). Both members are catalogued, standalone, installable, and MIT. All 7 + 28 catalogued files match the recorded blob hashes; relative Markdown links stay within each skill folder. Licenses: make-interfaces-feel-better MIT LICENSE blob 6a067e906e1346e640a0cda6ed37c5fb793104e4; icon-design MIT LICENSE blob 7a909eedf1fcc49ac564ac60dd0528d1ff6478af. Include both license files. Exclude icon-design repository-level contributor hooks (.githooks/pre-commit). Evidence: make-interfaces-feel-better icons guide and Review Output Format; icon-design SKILL.md and interface integration guide. Complements interaction-spec-to-polish-review, which ends with a polish review, and clear-website-interactions. Static-reviewed only. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "conflicts": "Both skills give guidance on icon stroke weight, sizing, and alignment. make-interfaces-feel-better owns the initial review and other interface categories. Resolver: icon-design owns the icon assets and preserves the host icon system. If a polish suggestion would break that system, keep the host convention and report the difference to the user. Do not run a second design director such as impeccable or taste-skill in the same pass.",
+    "downloadable": true,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Codex support for each member stays as already catalogued and does not establish support for this combination. make-interfaces-feel-better Codex support is unknown.",
+    "licenses": {
+      "make-interfaces-feel-better": {
+        "path": "LICENSE",
+        "blob": "6a067e906e1346e640a0cda6ed37c5fb793104e4"
+      },
+      "icon-design": {
+        "path": "LICENSE",
+        "blob": "7a909eedf1fcc49ac564ac60dd0528d1ff6478af"
+      }
+    }
+  },
+  {
+    "id": "nestjs-security-diff-review",
+    "title": "NestJS change to security diff review",
+    "summary": "Build or change a NestJS endpoint, then run a defensive security review of that change before handing it off.",
+    "skills": [
+      "nestjs",
+      "security-audit"
+    ],
+    "stages": [
+      {
+        "skill": "nestjs",
+        "title": "Implement the NestJS change",
+        "task": "Implement the requested module, controller, service, or DTO change, including authentication and validation where relevant. Hand off the git diff against a named base branch, the base and head references, and a short description of which users may call the changed endpoints."
+      },
+      {
+        "skill": "security-audit",
+        "title": "Review the change in diff review mode",
+        "task": "Use diff review mode only. Review the change read-only for security defects it introduces and report the gate result locally. Return review-comment.md and the gate exit status. Only exit status 0 counts as a pass. Exit 1 means blocking findings; exit 2 means the review did not complete; exit 4 means partial coverage. If the packet builder exits 10, nothing in the change was reviewed, and the result must not be described as a security review."
+      }
+    ],
+    "requirements": "A git repository with a NestJS 12 project (Node.js 20+), and Node.js for the diff-review helpers. NestJS documentation is fetched from the public docs site. Optional: Nest Observe, the sibling NestJS skills, dependency scanning by security-audit (which sends package names and versions to public registries after user approval), the optional second security check, and full multi-agent audits. No Cloudflare account or credentials are required for this diff review. Carry-over from security-audit: the skill ships scripts. deps/scan-deps.cjs queries public vulnerability and package registries after user approval. delegate/run-agents.cjs can spawn local CLI sub-agents that inherit environment variables. Cloudflare README: Run it in a container. The skill reads potentially untrusted target code. Codex delegation recommends --sandbox danger-full-access only inside a container or VM. nestjs: https://github.com/nestjs/agent-skills/blob/bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2/plugins/nestjs/skills/nestjs/SKILL.md (nestjs/agent-skills @ bbcc011bd4b90fa5d7408a0e9966ea8c4eaf09f2). security-audit: https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md and DIFF-REVIEW.md (cloudflare/security-audit-skill @ ff8913ca900023b4b50b7d0db54fb9c321d7d29f). Both are MIT, but nestjs remains reference-first (installable: false) because its catalogued manifest is incomplete. Evidence: nestjs Mistakes that pass tests, including sign-in and secret-length issues; security-audit DIFF-REVIEW.md steps, gate exit statuses, and limits; security-audit universal execution safety. Separate from nestjs-then-verify, which checks functional completion evidence rather than security. Leave that combination unchanged. Static-reviewed only. Recipe only; no ZIP.",
+    "conflicts": "nestjs owns implementation. security-audit owns the security findings and does not edit code. Resolver: the user decides whether to accept a finding; approved fixes go back to nestjs, followed by a new review of the changed diff. Publishing the review comment to a merge request is not part of this recipe. Keep the review local to the user's own or authorized repository. Do not pair security-audit with file-pr: security findings can contain sensitive details, and file-pr opens a real PR.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "licenses": {}
+  },
+  {
+    "id": "terraform-change-to-pr",
+    "title": "Terraform change to pull request",
+    "summary": "Prepare a Terraform or OpenTofu change and, when the user asks, open a pull request that carries its validation plan and rollback notes for review.",
+    "skills": [
+      "terrashark",
+      "file-pr"
+    ],
+    "stages": [
+      {
+        "skill": "terrashark",
+        "title": "Prepare the infrastructure change",
+        "task": "Capture runtime, providers, backend, and environment; prepare the HCL, migration, or CI changes; return assumptions, validation plan, and rollback notes. Hand off the infrastructure diff plus terrashark's output contract: assumptions and version floor, selected failure modes, chosen remediation and tradeoffs, validation/test plan, and rollback/recovery notes. Mark each validation command as run (with its result) or not run. Do not pass state files or secrets."
+      },
+      {
+        "skill": "file-pr",
+        "title": "File the pull request",
+        "task": "Only after the user asks for a PR, check for an existing PR, review the diff, and write the PR. If secrets or private details are found, stop and return to terrashark."
+      }
+    ],
+    "requirements": "A git repository containing the infrastructure change. Terraform or OpenTofu is needed only to run the proposed validation commands. Required for stage 2 only: an authenticated GitHub CLI (gh). file-pr opens a real, non-draft PR, with a REST fallback if GraphQL is rate-limited. Stage 1 does not require gh. HCP Terraform, Atlantis, and MCP integrations are optional and not needed for this recipe. No cloud credentials are needed to write the proposal. terrashark default branch last changed 2026-09-13 19:43:12 HKT. terrashark: https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/SKILL.md (LukasNiessen/terrashark @ 21f2c18b912818b6a8e2b7bdbf25a275ecb894b1). file-pr: https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md (t3dotgg/tstack @ 1a1d7b076a633d31a33b2f3b984b7f9a9351246d, blob 322710527cce9e65535d236294ef62da481fcbf5). Both members are MIT, standalone, and installable, and their 22 + 1 catalogued files match their pinned hashes. The workflow still depends on an authenticated GitHub service, so it stays a recipe, consistent with verify-then-file-pr. Evidence: terrashark steps 1-7; file-pr Verification section, secret check, and real PR behaviour. verify-then-file-pr starts from general test evidence; this starts from an infrastructure change and its rollback plan. Static-reviewed only. Recipe only; no ZIP.",
+    "conflicts": "terrashark owns infrastructure content and risk controls. file-pr owns PR wording and the final secret check. Resolver: the user approves opening the PR. If file-pr finds secrets or private details, stop and return to terrashark. Neither stage applies infrastructure; applying remains under the user's reviewed plan and approval process. Do not include tstack's full-send or babysit-pr. Do not pair terrashark with security-audit: terrashark already covers secret exposure, blast radius, and compliance gates, and the Cloudflare diff-review instructions do not specifically document Terraform coverage.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "licenses": {}
+  },
+  {
+    "id": "workbook-build-then-audit",
+    "title": "Workbook build then audit",
+    "summary": "Build a formula-driven Excel workbook and independently check that its formulas calculate the intended values, since a workbook without formula errors can still use wrong ranges or logic.",
+    "skills": [
+      "xlsx",
+      "audit-xls"
+    ],
+    "stages": [
+      {
+        "skill": "xlsx",
+        "title": "Build or edit the workbook",
+        "task": "Create or edit the workbook, document assumptions, and recalculate formulas. Hand off the recalculated workbook, its assumptions and input cells, and the recalculation result, including any formulas listed as not_computed."
+      },
+      {
+        "skill": "audit-xls",
+        "title": "Audit formulas without editing",
+        "task": "Audit the agreed sheet or model scope and report findings without changing the workbook. Return a findings table with Sheet, Cell/Range, Severity, Category, Issue, and Suggested Fix."
+      }
+    ],
+    "requirements": "The upstream xlsx skill and its scripts, Python with openpyxl or pandas, and LibreOffice for recalculation. audit-xls needs access to workbook formulas and values. No account or paid service is required by these instructions. xlsx: https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md (anthropics/skills @ c82f95bc9d46711013adb11f692bcd915f559ce0). audit-xls: https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md (anthropics/financial-services @ 18162e3e891fc005e5e44523e392e73a1a202da8). Both are Apache-2.0, and bundles.py currently packages only MIT members. xlsx is reference-first: its catalog entry has 2 reading files, while the upstream folder has 53 files. Evidence: xlsx recalculation (a green result proves formulas evaluate, not that they are right); audit-xls formula checks, report format, and no changes without asking. These two catalog entries arrived between 2026-12-06 and 2026-12-27 and are not in any existing combination. Static-reviewed only. Recipe only; no ZIP.",
+    "conflicts": "xlsx owns workbook construction and edits. audit-xls owns the audit findings. Resolver: the user chooses which findings to fix; xlsx then applies those fixes and recalculates. Existing workbook conventions take precedence over either skill's default formatting.",
+    "downloadable": false,
+    "compatibility": "Static-reviewed only. No end-to-end Codex or host runtime test. Recipe only; no ZIP. Codex support for each member stays as already catalogued and does not establish support for this combination.",
+    "licenses": {}
   }
 ]

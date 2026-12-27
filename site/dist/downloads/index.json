@@ -33,5 +33,19 @@
     "sha256": "c3cd2e9a7ca6f6dbf990e425b431d66f579b9dc5acc8eaae5725d512fa316ce8",
     "bytes": 117719,
     "files": 24
+  },
+  {
+    "id": "godot-2d-audit-fix",
+    "file": "godot-2d-audit-fix.zip",
+    "sha256": "ad1fe279f32f69e522d77d85ed542c8b8ce16321145bc50531bc1559d15634a7",
+    "bytes": 30071,
+    "files": 13
+  },
+  {
+    "id": "polish-findings-to-icon-fix",
+    "file": "polish-findings-to-icon-fix.zip",
+    "sha256": "a45e90b683e397516d8513435af65186f033c97ab1ef56d5889f59cbb6e3a0ae",
+    "bytes": 77656,
+    "files": 41
   }
 ]

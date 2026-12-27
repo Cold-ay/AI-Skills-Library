@@ -2,7 +2,7 @@
 
 AI Skill Library publishes ordinary GitHub skill directories under `installables/codex/skills/`. **Open installer in Codex** opens a new local chat with the pinned `$skill-installer` request in the composer. Review the destination and send the request. Skill Bridge also offers a copy button and a direct browser folder import. [Codex chat links](https://learn.chatgpt.com/docs/reference/commands#deep-links).
 
-The native distribution includes the same 11 standalone skills and five combination wrappers as Skill Bridge. It preserves pinned original skill files and their license notices. Reference-only entries and recipes requiring upstream setup are excluded. ZIP installers remain available for other hosts and offline installation.
+The native distribution includes the same 15 standalone skills and seven combination wrappers as Skill Bridge. It preserves pinned original skill files and their license notices. Reference-only entries and recipes requiring upstream setup are excluded. ZIP installers remain available for other hosts and offline installation.
 
 ## Use it
 
@@ -60,6 +60,6 @@ Commit the exported tree first. Then pin that commit in the website registry and
 
 Tests compare every generated source/license byte with the reviewed archive payloads, verify explicit combination membership and sibling references, check immutable request generation and both scopes, and exercise the installed Codex helper's real path validation/copying into a temporary directory with the checkout source supplied locally. This is installer compatibility testing, not an agent skill execution test.
 
-All five generated combination wrappers pass the bundled skill frontmatter validator. That validator flags extra upstream `version` metadata in Nothing Design and `compatibility` metadata in Scientific Critical Thinking; those pinned originals are preserved rather than silently rewritten. A validator warning about metadata is not evidence that a task workflow has been run successfully or failed inside Codex. Native skill-session behavior remains untested.
+The generated combination wrappers are library-authored staged sequences. Earlier publication checked five wrappers with the bundled skill frontmatter validator. That validator flags extra upstream `version` metadata in Nothing Design and `compatibility` metadata in Scientific Critical Thinking; those pinned originals are preserved rather than silently rewritten. A validator warning about metadata is not evidence that a task workflow has been run successfully or failed inside Codex. Native skill-session behavior remains untested.
 
 The published network smoke check also passed using the actual bundled installer with an immutable GitHub commit and temporary destinations: one standalone skill and its three-folder combination, with all 29 copied files matching the source. See [the result](evidence/codex-native-installer-smoke.json). This proves the tested download/install path, not runtime quality of the installed skills.

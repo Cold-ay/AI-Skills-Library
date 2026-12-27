@@ -1,6 +1,20 @@
 [
   {
     "kind": "skill",
+    "id": "2d-essentials",
+    "title": "2d-essentials",
+    "file": "skill-2d-essentials.zip",
+    "root": "ai-skill-library-skill-2d-essentials",
+    "invocation": "2d-essentials",
+    "sha256": "0bd0f009d7fee05d242c8f5cf7493c1156cd5bcccf764334b0fd51c0dbc937ce",
+    "bytes": 20425,
+    "files": 7,
+    "folders": [
+      "2d-essentials"
+    ]
+  },
+  {
+    "kind": "skill",
     "id": "audit-xls",
     "title": "audit-xls",
     "file": "skill-audit-xls.zip",
@@ -65,6 +79,20 @@
   },
   {
     "kind": "skill",
+    "id": "gamedev-craft-audit",
+    "title": "gamedev-craft-audit",
+    "file": "skill-gamedev-craft-audit.zip",
+    "root": "ai-skill-library-skill-gamedev-craft-audit",
+    "invocation": "gamedev-craft-audit",
+    "sha256": "0184f0bb398264e7a4470d4321159ea9db4553c7ada743facf76ea958ebaaa45",
+    "bytes": 12189,
+    "files": 2,
+    "folders": [
+      "gamedev-craft-audit"
+    ]
+  },
+  {
+    "kind": "skill",
     "id": "gsap-core",
     "title": "gsap-core",
     "file": "skill-gsap-core.zip",
@@ -103,6 +131,34 @@
     "files": 2,
     "folders": [
       "gsap-timeline"
+    ]
+  },
+  {
+    "kind": "skill",
+    "id": "icon-design",
+    "title": "icon-design",
+    "file": "skill-icon-design.zip",
+    "root": "ai-skill-library-skill-icon-design",
+    "invocation": "icon-design",
+    "sha256": "643af23bf1e818e9e62c73aff28f9298d6b1d3bd8464743d28c8da78c8651192",
+    "bytes": 55933,
+    "files": 29,
+    "folders": [
+      "icon-design"
+    ]
+  },
+  {
+    "kind": "skill",
+    "id": "make-interfaces-feel-better",
+    "title": "make-interfaces-feel-better",
+    "file": "skill-make-interfaces-feel-better.zip",
+    "root": "ai-skill-library-skill-make-interfaces-feel-better",
+    "invocation": "make-interfaces-feel-better",
+    "sha256": "0310dcd58c58f443a0065bcf89f3978fd9081b1e009059dc9594673fafdc9b14",
+    "bytes": 26616,
+    "files": 8,
+    "folders": [
+      "make-interfaces-feel-better"
     ]
   },
   {
@@ -211,6 +267,22 @@
   },
   {
     "kind": "combination",
+    "id": "godot-2d-audit-fix",
+    "title": "Godot 2D audit to fix",
+    "file": "combination-godot-2d-audit-fix.zip",
+    "root": "ai-skill-library-combination-godot-2d-audit-fix",
+    "invocation": "combination-godot-2d-audit-fix",
+    "sha256": "95e7fe7c2282ab3a5bc62c69e3ef1263fb9cd51014550026e8f1974bcea757a8",
+    "bytes": 31521,
+    "files": 10,
+    "folders": [
+      "2d-essentials",
+      "combination-godot-2d-audit-fix",
+      "gamedev-craft-audit"
+    ]
+  },
+  {
+    "kind": "combination",
     "id": "industrial-motion",
     "title": "Industrial interface + motion",
     "file": "combination-industrial-motion.zip",
@@ -223,6 +295,22 @@
       "combination-industrial-motion",
       "gsap-core",
       "nothing-design"
+    ]
+  },
+  {
+    "kind": "combination",
+    "id": "polish-findings-to-icon-fix",
+    "title": "Polish findings to icon fix",
+    "file": "combination-polish-findings-to-icon-fix.zip",
+    "root": "ai-skill-library-combination-polish-findings-to-icon-fix",
+    "invocation": "combination-polish-findings-to-icon-fix",
+    "sha256": "464a62763384c45218c0cf53d75d084131d536de6558d83ee4e1a4a3f9151e77",
+    "bytes": 82001,
+    "files": 38,
+    "folders": [
+      "combination-polish-findings-to-icon-fix",
+      "icon-design",
+      "make-interfaces-feel-better"
     ]
   },
   {

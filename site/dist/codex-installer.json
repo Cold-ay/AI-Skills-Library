@@ -1,8 +1,20 @@
 {
   "version": 1,
   "repo": "Cold-ay/AI-Skills-Library",
-  "ref": "6980e2b66ba4c5815f80504f27a2f9f25d10790f",
+  "ref": "a2a762c28ea745ed99e9cac424e784b7bec07618",
   "entries": [
+    {
+      "kind": "skill",
+      "id": "2d-essentials",
+      "title": "2d-essentials",
+      "invocation": "2d-essentials",
+      "folders": [
+        "2d-essentials"
+      ],
+      "paths": [
+        "installables/codex/skills/2d-essentials"
+      ]
+    },
     {
       "kind": "skill",
       "id": "audit-xls",
@@ -53,6 +65,18 @@
     },
     {
       "kind": "skill",
+      "id": "gamedev-craft-audit",
+      "title": "gamedev-craft-audit",
+      "invocation": "gamedev-craft-audit",
+      "folders": [
+        "gamedev-craft-audit"
+      ],
+      "paths": [
+        "installables/codex/skills/gamedev-craft-audit"
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "gsap-core",
       "title": "gsap-core",
       "invocation": "gsap-core",
@@ -85,6 +109,30 @@
       ],
       "paths": [
         "installables/codex/skills/gsap-timeline"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "icon-design",
+      "title": "icon-design",
+      "invocation": "icon-design",
+      "folders": [
+        "icon-design"
+      ],
+      "paths": [
+        "installables/codex/skills/icon-design"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "make-interfaces-feel-better",
+      "title": "make-interfaces-feel-better",
+      "invocation": "make-interfaces-feel-better",
+      "folders": [
+        "make-interfaces-feel-better"
+      ],
+      "paths": [
+        "installables/codex/skills/make-interfaces-feel-better"
       ]
     },
     {
@@ -185,6 +233,22 @@
     },
     {
       "kind": "combination",
+      "id": "godot-2d-audit-fix",
+      "title": "Godot 2D audit to fix",
+      "invocation": "combination-godot-2d-audit-fix",
+      "folders": [
+        "gamedev-craft-audit",
+        "2d-essentials",
+        "combination-godot-2d-audit-fix"
+      ],
+      "paths": [
+        "installables/codex/skills/gamedev-craft-audit",
+        "installables/codex/skills/2d-essentials",
+        "installables/codex/skills/combination-godot-2d-audit-fix"
+      ]
+    },
+    {
+      "kind": "combination",
       "id": "industrial-motion",
       "title": "Industrial interface + motion",
       "invocation": "combination-industrial-motion",
@@ -197,6 +261,22 @@
         "installables/codex/skills/nothing-design",
         "installables/codex/skills/gsap-core",
         "installables/codex/skills/combination-industrial-motion"
+      ]
+    },
+    {
+      "kind": "combination",
+      "id": "polish-findings-to-icon-fix",
+      "title": "Polish findings to icon fix",
+      "invocation": "combination-polish-findings-to-icon-fix",
+      "folders": [
+        "make-interfaces-feel-better",
+        "icon-design",
+        "combination-polish-findings-to-icon-fix"
+      ],
+      "paths": [
+        "installables/codex/skills/make-interfaces-feel-better",
+        "installables/codex/skills/icon-design",
+        "installables/codex/skills/combination-polish-findings-to-icon-fix"
       ]
     },
     {
@@ -218,5 +298,5 @@
       ]
     }
   ],
-  "index_sha256": "bf8ed3204c1039f1d076661024bf5566e76ecc8a26c0835354a25f06d7fe1df8"
+  "index_sha256": "0ebf35aa8e807be6cec515b65022d991a4ac1e5e9d5d2049964c5ab4592a513a"
 }

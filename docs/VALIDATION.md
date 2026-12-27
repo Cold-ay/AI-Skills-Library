@@ -112,9 +112,15 @@ The current redesign is local-only and not deployed. It applies the repository�
 
 ## Weekly land — 2026-12-27
 
-- Added five skills and three categories (`security`, `infrastructure-devops`, `3d-creative-coding`). Existing pins and star rows were not rewritten. Five downloadable archives stay unchanged. No new combinations. `runtime_tested` is false on the new records. `gamedev-craft-audit` does not package `assets/` screenshots. `security-audit` requirements record scripts, inherited environment variables, and the container warning. `terrashark` records the 2026-09-13 default-branch pin. `remotion-dev/skills` stays on license watch.
+- Added five skills and three categories (`security`, `infrastructure-devops`, `3d-creative-coding`). Existing pins and star rows were not rewritten. Five downloadable archives stay unchanged. No new combinations in that skills land. `runtime_tested` is false on the new records. `gamedev-craft-audit` does not package `assets/` screenshots. `security-audit` requirements record scripts, inherited environment variables, and the container warning. `terrashark` records the 2026-09-13 default-branch pin. `remotion-dev/skills` stays on license watch.
 - `python3 skills.py validate` reported 81 skills. `python3 bundles.py list` reported 33 combinations (5 ZIP, 28 recipe only). `python3 -m unittest discover -s tests -v` ran 89 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 13 articles and 81 skill records.
 - No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim. `site/build.py` has no category list; the new labels are in `site/dist/app.js`.
+
+## Combinations land — 2026-12-27
+
+- Added five static-reviewed combinations. `godot-2d-audit-fix` and `polish-findings-to-icon-fix` shipped as downloadable ZIPs after `bundles.py` validated installable MIT members, pinned license blobs, and the catalogued file manifests. Packs exclude gamedev-craft `assets/` and `tools/install.py`, and icon-design `.githooks/`. `nestjs-security-diff-review`, `terraform-change-to-pr`, and `workbook-build-then-audit` stay recipes. Existing 33 combinations and 5 original ZIPs were not rewritten. Catalogue stays at 81 skills. `runtime_tested` remains false. No combination is marked Codex-supported as a combination.
+- `python3 skills.py validate` reported 81 skills. `python3 bundles.py list` reported 38 combinations (7 ZIP, 31 recipe only). `python3 -m unittest discover -s tests -v` ran 90 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 13 articles and 81 skill records.
+- No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim. No combination was marked Codex-supported as a combination.
 
 ### Published GitHub download smoke check
 
