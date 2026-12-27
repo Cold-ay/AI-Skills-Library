@@ -105,12 +105,11 @@ class Weekly20261227Tests(unittest.TestCase):
                 self.assertEqual(self.entries[ident]['stars'], stars)
         self.assertEqual(self.entries['handoff']['observed_at'], '2026-10-22')
         self.assertIsNone(self.entries['remotion-best-practices']['license'])
-        downloadable = {'react-motion', 'industrial-motion', 'article-to-presentation', 'evidence-to-article', 'clear-website-interactions'}
+        prior_downloadable = {'react-motion', 'industrial-motion', 'article-to-presentation', 'evidence-to-article', 'clear-website-interactions'}
+        downloadable = prior_downloadable | {'godot-2d-audit-fix', 'polish-findings-to-icon-fix'}
         self.assertEqual({ident for ident, pack in self.packs.items() if pack['downloadable']}, downloadable)
-        self.assertEqual(len(self.packs), 33)
-        members = {skill for pack in self.packs.values() for skill in pack['skills']}
-        for ident in ('security-audit', 'icon-design', 'threejs-cinematic-scenes', 'terrashark', 'gamedev-craft-audit'):
-            self.assertNotIn(ident, members)
+        self.assertEqual(len(self.packs), 38)
+        self.assertEqual(sum(1 for pack in self.packs.values() if not pack['downloadable']), 31)
         report = (skills.ROOT / 'reports/2026-12-27-weekly.md').read_text()
         self.assertIn('security-audit', report)
         self.assertIn('terrashark', report)
@@ -119,8 +118,80 @@ class Weekly20261227Tests(unittest.TestCase):
         self.assertIn('remotion-dev/skills', report)
         self.assertIn('2026-09-13', report)
         self.assertIn('container', report)
-        self.assertIn('33 combinations', report)
-        self.assertIn('No new combinations', report)
+        self.assertIn('38 combinations', report)
+        self.assertIn('article-to-presentation', report)
+
+    def test_five_combinations_are_static_reviewed_and_prior_records_remain(self):
+        recipes = {
+            'nestjs-security-diff-review': ['nestjs', 'security-audit'],
+            'terraform-change-to-pr': ['terrashark', 'file-pr'],
+            'workbook-build-then-audit': ['xlsx', 'audit-xls'],
+        }
+        packs = {
+            'godot-2d-audit-fix': ['gamedev-craft-audit', '2d-essentials'],
+            'polish-findings-to-icon-fix': ['make-interfaces-feel-better', 'icon-design'],
+        }
+        for ident, members in {**recipes, **packs}.items():
+            pack = self.packs[ident]
+            self.assertEqual(pack['skills'], members)
+            self.assertNotIn('category', pack)
+            self.assertIn('Static-reviewed only', pack['compatibility'])
+            self.assertNotIn('runtime_tested', pack)
+            self.assertNotIn('Codex-supported', pack['compatibility'])
+        for ident, members in recipes.items():
+            self.assertFalse(self.packs[ident]['downloadable'])
+            self.assertEqual(self.packs[ident]['licenses'], {})
+        for ident, members in packs.items():
+            self.assertTrue(self.packs[ident]['downloadable'])
+            for member in members:
+                self.assertEqual(self.packs[ident]['licenses'][member]['path'], 'LICENSE')
+                self.assertRegex(self.packs[ident]['licenses'][member]['blob'], r'^[0-9a-f]{40}$')
+        godot = self.packs['godot-2d-audit-fix']
+        self.assertEqual(godot['licenses']['gamedev-craft-audit']['blob'], '6d72105d8997f793e92aa86d525fb0682f135f9d')
+        self.assertEqual(godot['licenses']['2d-essentials']['blob'], 'f5058316879cd83ed9ee5eec4cb1a180479ffa38')
+        self.assertIn('assets/', godot['requirements'])
+        self.assertIn('tools/install.py', godot['requirements'])
+        self.assertEqual(godot['stages'][2]['skill'], 'gamedev-craft-audit')
+        self.assertIn('Optional', godot['stages'][2]['title'])
+        icons = self.packs['polish-findings-to-icon-fix']
+        self.assertEqual(icons['licenses']['make-interfaces-feel-better']['blob'], '6a067e906e1346e640a0cda6ed37c5fb793104e4')
+        self.assertEqual(icons['licenses']['icon-design']['blob'], '7a909eedf1fcc49ac564ac60dd0528d1ff6478af')
+        self.assertIn('.githooks/pre-commit', icons['requirements'])
+        nest = self.packs['nestjs-security-diff-review']
+        self.assertIn('container', nest['requirements'])
+        self.assertIn('danger-full-access', nest['requirements'])
+        self.assertIn('environment variables', nest['requirements'])
+        self.assertIn('diff review mode only', nest['stages'][1]['task'])
+        self.assertFalse(self.entries['nestjs']['installable'])
+        terra = self.packs['terraform-change-to-pr']
+        self.assertIn('Required for stage 2 only', terra['requirements'])
+        self.assertIn('gh', terra['requirements'])
+        self.assertIn('real, non-draft', terra['requirements'])
+        self.assertIn('2026-09-13', terra['requirements'])
+        self.assertIn('full-send', terra['conflicts'])
+        workbook = self.packs['workbook-build-then-audit']
+        self.assertEqual(self.entries['xlsx']['license']['spdx_id'], 'Apache-2.0')
+        self.assertFalse(self.entries['xlsx']['installable'])
+        self.assertIn('Apache-2.0', workbook['requirements'])
+        members = {skill for pack in self.packs.values() for skill in pack['skills']}
+        self.assertNotIn('threejs-cinematic-scenes', members)
+        prior = {
+            'react-motion', 'industrial-motion', 'article-to-presentation', 'evidence-to-article',
+            'clear-website-interactions', 'nestjs-then-verify', 'verify-then-file-pr',
+            'interaction-spec-to-polish-review',
+        }
+        self.assertTrue(prior.issubset(self.packs))
+        self.assertEqual(self.packs['nestjs-then-verify']['skills'], ['nestjs', 'verification-before-completion'])
+        self.assertTrue(self.packs['article-to-presentation']['downloadable'])
+        report = (skills.ROOT / 'reports/2026-12-27-weekly.md').read_text()
+        self.assertIn('godot-2d-audit-fix', report)
+        self.assertIn('polish-findings-to-icon-fix', report)
+        self.assertIn('nestjs-security-diff-review', report)
+        self.assertIn('terraform-change-to-pr', report)
+        self.assertIn('workbook-build-then-audit', report)
+        self.assertIn('threejs-cinematic-scenes', report)
+        self.assertIn('Kept separate', report)
+        self.assertNotIn('No new combinations', report)
 
 
 if __name__ == '__main__':

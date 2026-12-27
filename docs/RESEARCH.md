@@ -49,7 +49,7 @@ Existing status vocabulary is `verified-static` (official documentary evidence),
 
 Copy `research/review-template.md`. Record include/defer/reject, the reason, exact evidence and uncertainty. Avoid a single invented quality score. Compare new observations with earlier snapshots for star growth only when both timestamps and repository identity match. Add selected entries to `catalog/skills.json`; others stay in the report. Preserve earlier reports even when a conclusion changes.
 
-For combinations, define task, stage order, skill owner, handoff artifact, prerequisites and conflicts. A design director and a second design director often compete; a designer followed by an animation specialist has clearer boundaries. Downloadable packs require standalone members, verified license files and all pinned assets. Service-based skills remain recipes until their setup has been reviewed. Optional services must not become hidden mandatory dependencies.
+For combinations, define task, stage order, skill owner, handoff artifact, prerequisites and conflicts. A design director and a second design director often compete; a designer followed by an animation specialist has clearer boundaries. Downloadable packs require standalone members, verified license files and all pinned assets. Service-based skills remain recipes until their setup has been reviewed. Optional services must not become hidden mandatory dependencies. The 2026-12-27 combinations land follows that gate: two MIT installable pairs became downloadable packs after pinned license blobs and exclusions were checked; three workflows stayed recipes because a member is reference-first, a GitHub service is required, or the licenses are Apache-2.0.
 
 ## 6. Validate and publish deliberately
 

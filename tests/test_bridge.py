@@ -83,8 +83,8 @@ class BridgeTests(unittest.TestCase):
     def test_published_packages_retain_pinned_sources_and_current_installer(self):
         entries = {e['id']: e for e in skills.catalogue()}
         index = json.loads((bridge.DEST / 'index.json').read_text())
-        self.assertEqual(len(index), 16)
-        self.assertEqual(len([p for p in index if p['kind'] == 'skill']), 11)
+        self.assertEqual(len(index), 22)
+        self.assertEqual(len([p for p in index if p['kind'] == 'skill']), 15)
         for record in index:
             path = bridge.DEST / record['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record['sha256'])

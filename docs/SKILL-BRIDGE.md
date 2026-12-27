@@ -74,7 +74,7 @@ Claude Code / Cursor use `/combination-clear-website-interactions`. Unlike the o
 
 ## What is available
 
-The bridge publishes 11 standalone skills and five combinations. Nine skills come from the five reviewed MIT packs. The two additional standalone packages contain the complete catalogue-pinned files and license notices for copy-editing (MIT, six files) and audit-xls (Apache 2.0, two files).
+The bridge publishes 15 standalone skills and seven combinations. Thirteen skills come from the seven reviewed MIT packs. The two additional standalone packages contain the complete catalogue-pinned files and license notices for copy-editing (MIT, six files) and audit-xls (Apache 2.0, two files).
 
 | Skill | Codex project chat | Claude Code project chat |
 |---|---|---|
