@@ -6617,7 +6617,7 @@
     "invocation": "socratic-tutor",
     "category": "education-tutoring",
     "summary": "Strict Socratic tutoring loop",
-    "reason": "Official Jane Street teaching loop: diagnostic, a 0–5 skill map, one question at a time, spaced review, and a final assessment. The catalogue had no education-tutoring skill.",
+    "reason": "Official Jane Street teaching loop: diagnostic, a 0\u20135 skill map, one question at a time, spaced review, and a final assessment. The catalogue had no education-tutoring skill.",
     "requirements": "Copy the socratic-tutor directory, or paste SKILL.md into a chat or system prompt. No installer is documented. Markdown only: no scripts, hooks, credentials, or declared network destinations. Session save-state is text the user pastes. MIT, Copyright (c) 2026 Jane Street Group, LLC. The README asks contributors not to send replacement skill text; that is a contribution policy, not a license exception. Codex support is unknown. Not executed.",
     "repo": "janestreet/agent_skills",
     "path": "socratic-tutor",
@@ -8114,12 +8114,12 @@
     "category": "website-ui",
     "summary": "Detail-level UI polish review with a verdict",
     "reason": "A checklist of concrete interface-polish rules with quick and full review modes, a findings table, and a Block / Needs changes / Approve verdict. It is a polish pass on finished UI, narrower than impeccable and taste-skill, and it does not compete with review-animations as a motion-code owner.",
-    "requirements": "Instruction-only folder: SKILL.md, animations.md, icons.md, performance.md, surfaces.md, typography.md, and agents/openai.yaml (7 files). No scripts, hooks, credentials, or network destinations in the pinned folder. The reference files contain no external URLs. Documented install is npx skills add jakubkrehel/make-interfaces-feel-better; that installer was not run. Use it for a final polish pass on finished UI. It is not an art-direction or redesign skill. quick mode caps findings at 5; full mode caps them at 15. Output is a Severity / Location / Before / After / Why table, rejected candidates, verification, and a Block / Needs changes / Approve verdict. It edits UI code only when asked to fix, and only in the project's existing styling system. A browser Animations panel is needed for the 10% speed motion check; without it, mark motion Not verified. MIT, Copyright (c) 2026 Jakub Krehel. Stars 4476 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot, so no star-change figure. Codex support is unknown. Not executed.",
+    "requirements": "Instruction-only folder: SKILL.md, animations.md, icons.md, performance.md, surfaces.md, typography.md, and agents/openai.yaml (7 files). No scripts, hooks, credentials, or network destinations in the pinned folder. The reference files contain no external URLs. Documented install is npx skills add jakubkrehel/make-interfaces-feel-better; that installer was not run. Use it for a final polish pass on finished UI. It is not an art-direction or redesign skill. quick mode caps findings at 5; full mode caps them at 15. Output is a Severity / Location / Before / After / Why table, rejected candidates, verification, and a Block / Needs changes / Approve verdict. It edits UI code only when asked to fix, and only in the project's existing styling system. A browser Animations panel is needed for the 10% speed motion check; without it, mark motion Not verified. MIT, Copyright (c) 2026 Jakub Krehel. Stars 4476 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot, so no star-change figure. Codex support is unknown. Not executed.",
     "repo": "jakubkrehel/make-interfaces-feel-better",
     "path": "skills/make-interfaces-feel-better",
     "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
     "stars": 4476,
-    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "observed_at": "2026-12-06 09:29:45\u201309:30:23 HKT",
     "stars_evidence": "reports/evidence/2026-12-06/jakubkrehel--make-interfaces-feel-better.json",
     "source": "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
     "license": {
@@ -8136,7 +8136,7 @@
         "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/AGENTS.md"
       ],
       "runtime_tested": false,
-      "note": "The README does not name Codex. The folder ships agents/openai.yaml (UI metadata), and AGENTS.md gives Codex maintainer guidance for editing the repo. That is format evidence, not a support claim. Stars 4476 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot. Static reading only; the npx installer was not run."
+      "note": "The README does not name Codex. The folder ships agents/openai.yaml (UI metadata), and AGENTS.md gives Codex maintainer guidance for editing the repo. That is format evidence, not a support claim. Stars 4476 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot. Static reading only; the npx installer was not run."
     },
     "installable": true,
     "files": [
@@ -8182,12 +8182,12 @@
     "category": "coding",
     "summary": "File a short GitHub pull request on request",
     "reason": "A self-contained, instruction-only pull-request writing skill. The catalogue had CI-fix and review skills and no PR-authoring skill. Only this file is included.",
-    "requirements": "Single file: SKILL.md. Do not bundle the other tstack skills (full-send, babysit-pr, council, sol-loop). leaving-pr-comments was read and is not packaged; use it only if a follow-up PR comment is needed, and it is not part of this entry. Documented install is git clone https://github.com/t3dotgg/tstack, then copy skills into ~/.codex/skills/ or ~/.claude/skills/. Copying only skills/file-pr/ is enough for this entry. That copy was not run as an installer. It opens a real, non-draft GitHub pull request, and only when the user asks to file, open, or create a PR. It needs an authenticated GitHub CLI (gh). If gh pr create fails because the GraphQL rate limit is used up, it falls back to gh api repos/<owner>/<repo>/pulls. It sends no data to destinations other than GitHub. Check the title and body for secrets before submitting. MIT, Copyright (c) 2026 Theo Browne. Stars 4543 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot, so no star-change figure. The repository was created 2026-10-24. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "requirements": "Single file: SKILL.md. Do not bundle the other tstack skills (full-send, babysit-pr, council, sol-loop). leaving-pr-comments was read and is not packaged; use it only if a follow-up PR comment is needed, and it is not part of this entry. Documented install is git clone https://github.com/t3dotgg/tstack, then copy skills into ~/.codex/skills/ or ~/.claude/skills/. Copying only skills/file-pr/ is enough for this entry. That copy was not run as an installer. It opens a real, non-draft GitHub pull request, and only when the user asks to file, open, or create a PR. It needs an authenticated GitHub CLI (gh). If gh pr create fails because the GraphQL rate limit is used up, it falls back to gh api repos/<owner>/<repo>/pulls. It sends no data to destinations other than GitHub. Check the title and body for secrets before submitting. MIT, Copyright (c) 2026 Theo Browne. Stars 4543 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot, so no star-change figure. The repository was created 2026-10-24. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
     "repo": "t3dotgg/tstack",
     "path": "skills/file-pr",
     "commit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
     "stars": 4543,
-    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "observed_at": "2026-12-06 09:29:45\u201309:30:23 HKT",
     "stars_evidence": "reports/evidence/2026-12-06/t3dotgg--tstack.json",
     "source": "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md",
     "license": {
@@ -8203,7 +8203,7 @@
         "https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md"
       ],
       "runtime_tested": false,
-      "note": "README: they work in Claude Code and Codex, with a ~/.codex/skills/ copy command. That copy was not run. Stars 4543 observed 2026-12-06 09:29:45–09:30:23 HKT. No earlier snapshot. No library runtime trial."
+      "note": "README: they work in Claude Code and Codex, with a ~/.codex/skills/ copy command. That copy was not run. Stars 4543 observed 2026-12-06 09:29:45\u201309:30:23 HKT. No earlier snapshot. No library runtime trial."
     },
     "installable": true,
     "files": [
@@ -8225,12 +8225,12 @@
     "category": "planning-specs",
     "summary": "Stress-test a plan before any code",
     "reason": "Interviews the user to settle a plan, decision, or design before code is written. It complements socratic-tutor, which teaches the user; this skill interrogates the user's plan. Partly resolves the 2026-11-29 mattpocock expansion defer. Filed under planning-specs. The grill-me alias is noted and pinned beside this folder.",
-    "requirements": "Instruction-only grilling folder: SKILL.md and agents/openai.yaml. Alias grill-me lives in the sibling folder skills/productivity/grill-me (SKILL.md blob 3947ff9c4ad980d14fc07fccbf659d47c114e81d, 157 bytes, disable-model-invocation: true, body is Call the Skill tool with grilling; agents/openai.yaml blob 4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b, 137 bytes). grill-me depends on grilling. Ship both folders together. skills.py install roots at skills/productivity/grilling and copies only that folder: a sibling path would be ../grill-me, which safe_path rejects, and files[] must include a path named SKILL.md. Copy skills/productivity/grill-me from the same pin when the alias name is needed. The documented whole-plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock; or claude plugin install mattpocock-skills@claude-plugins-official) was not run. Markdown only. No scripts, hooks, or credentials. Fact lookup asks for a fresh-context sub-agent and degrades to the main agent otherwise; that path was not tested. Do not act until the user confirms shared understanding. MIT, Copyright (c) 2026 Matt Pocock. Whole-repo stars 340513 observed 2026-12-06 09:29:45–09:30:23 HKT. Star change +40447 versus the catalogue's prior snapshot of this same repository (300066, observed 2026-10-22); existing catalogue rows were not rewritten. Category is planning-specs: a pre-code decision interview, not a PM artefact and not implementation. The grill-me alias folder is shipped with this entry as described above. Codex support is upstream-claimed. Not executed.",
+    "requirements": "Instruction-only grilling folder: SKILL.md and agents/openai.yaml. Alias grill-me lives in the sibling folder skills/productivity/grill-me (SKILL.md blob 3947ff9c4ad980d14fc07fccbf659d47c114e81d, 157 bytes, disable-model-invocation: true, body is Call the Skill tool with grilling; agents/openai.yaml blob 4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b, 137 bytes). grill-me depends on grilling. Ship both folders together. skills.py install roots at skills/productivity/grilling and copies only that folder: a sibling path would be ../grill-me, which safe_path rejects, and files[] must include a path named SKILL.md. Copy skills/productivity/grill-me from the same pin when the alias name is needed. The documented whole-plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock; or claude plugin install mattpocock-skills@claude-plugins-official) was not run. Markdown only. No scripts, hooks, or credentials. Fact lookup asks for a fresh-context sub-agent and degrades to the main agent otherwise; that path was not tested. Do not act until the user confirms shared understanding. MIT, Copyright (c) 2026 Matt Pocock. Whole-repo stars 340513 observed 2026-12-06 09:29:45\u201309:30:23 HKT. Star change +40447 versus the catalogue's prior snapshot of this same repository (300066, observed 2026-10-22); existing catalogue rows were not rewritten. Category is planning-specs: a pre-code decision interview, not a PM artefact and not implementation. The grill-me alias folder is shipped with this entry as described above. Codex support is upstream-claimed. Not executed.",
     "repo": "mattpocock/skills",
     "path": "skills/productivity/grilling",
     "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
     "stars": 340513,
-    "observed_at": "2026-12-06 09:29:45–09:30:23 HKT",
+    "observed_at": "2026-12-06 09:29:45\u201309:30:23 HKT",
     "stars_evidence": "reports/evidence/2026-12-06/mattpocock--skills.json",
     "source": "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md",
     "license": {
@@ -8247,7 +8247,7 @@
         "https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md"
       ],
       "runtime_tested": false,
-      "note": "The README has a Codex plugin section. That is the same evidence basis as the catalogued handoff. The plugin install was not run. Whole-repo stars 340513 observed 2026-12-06 09:29:45–09:30:23 HKT. Existing mattpocock rows stay at their 2026-10-22 count. Static reading only."
+      "note": "The README has a Codex plugin section. That is the same evidence basis as the catalogued handoff. The plugin install was not run. Whole-repo stars 340513 observed 2026-12-06 09:29:45\u201309:30:23 HKT. Existing mattpocock rows stay at their 2026-10-22 count. Static reading only."
     },
     "installable": true,
     "files": [
@@ -8367,7 +8367,7 @@
     "id": "copy-editing",
     "invocation": "copy-editing",
     "category": "writing-editing",
-    "summary": "Edit existing marketing copy while preserving the author’s voice.",
+    "summary": "Edit existing marketing copy while preserving the author\u2019s voice.",
     "reason": "A narrow edit changes only the requested line. For a full page, separate passes check clarity, evidence, reader benefit and friction. Useful when the claims and offer are already set.",
     "requirements": "Provide the original copy, target reader and any brand vocabulary. The upstream Codex plugin is documented in the repository README. The copy-only CLI includes five passive files and the MIT notice. The evaluation fixtures were not run. Codex project discovery was checked with skills/list. Task execution remains untested.",
     "repo": "coreyhaines31/marketingskills",
@@ -8543,6 +8543,793 @@
       {
         "path": "LICENSE",
         "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      }
+    ]
+  },
+  {
+    "id": "security-audit",
+    "invocation": "security-audit",
+    "category": "security",
+    "summary": "Defensive source-first security review and audit",
+    "reason": "Official Cloudflare defensive audit skill. The catalogue had no dedicated security-audit skill. MIT. Filed under security. Scripts, delegation, and the container warning are recorded in requirements.",
+    "requirements": "Whole skill folder at the pin: 85 files, including Markdown playbooks, Node.js .cjs helpers, Python delegate/omp-source.py, JSON schemas, and *.test.cjs / *.test.py files. Tests and helpers were hashed as data and were not executed. Root LICENSE is MIT, Copyright (c) 2025-2026 Cloudflare, Inc. No hooks in the tree. Risks: the skill ships scripts. deps/scan-deps.cjs queries public vulnerability and package registries (https://api.osv.dev/v1, npm, PyPI, crates.io, Go proxy, RubyGems, NuGet, Maven, Packagist, Pub, Hex) after user approval; that step sends package names and versions. delegate/run-agents.cjs can spawn local CLI sub-agents (for example opencode or codex) that inherit environment variables. Cloudflare README: Run it in a container. The skill reads potentially untrusted target code. Codex delegation recommends --sandbox danger-full-access only inside a container or VM. Needs Node.js 18+ and git. Documented install copies skills/security-audit into the host skill directory; that copy was not run. Stars 90413 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "cloudflare/security-audit-skill",
+    "path": "skills/security-audit",
+    "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+    "stars": 90413,
+    "observed_at": "2026-12-27 09:24:17 HKT",
+    "stars_evidence": "reports/evidence/2026-12-27/cloudflare--security-audit-skill.json",
+    "source": "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/README.md",
+        "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README Install table lists Codex at ~/.codex/skills/ and records an upstream run on Codex 0.166.0. That run is upstream evidence, not a library trial. README also says the Codex harness does not work in their container kit yet. runtime_tested is false. Stars 90413 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "AI-AND-LLM.md",
+        "blob": "a2071c3d5e528454ad62490367a880aa56777aa1"
+      },
+      {
+        "path": "ATTACK-CLASSES.md",
+        "blob": "470a07255ff18b4f102e2096c7b05f890fcfebc7"
+      },
+      {
+        "path": "CLIENT-SIDE.md",
+        "blob": "5c0a3db8e274bad9e4d05bee281969a4fd07c109"
+      },
+      {
+        "path": "CLOUD-AND-DEPLOYMENT.md",
+        "blob": "5e58e68079a952b7d7bdf880263715ebbc6ff5fc"
+      },
+      {
+        "path": "DATA-ISOLATION-AND-LIFECYCLE.md",
+        "blob": "acf89b2209c60f5151e51317752324dca4c35448"
+      },
+      {
+        "path": "DELEGATION.md",
+        "blob": "45d659fb7f525d5ea2f17e3b45adf367e62580a0"
+      },
+      {
+        "path": "DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+        "blob": "da75ef881826ba4eb773d1b1e0b7a9ae0cc53a51"
+      },
+      {
+        "path": "DIFF-REVIEW.md",
+        "blob": "06a0c2908e787b0457cc1276c20d656797e69b90"
+      },
+      {
+        "path": "FRAMEWORK-DEFAULTS.md",
+        "blob": "710804694181627f90fd89abe32693cdb8e18f71"
+      },
+      {
+        "path": "HUNTING.md",
+        "blob": "509c4e0e6b27d07fe3500d7dd0a8addba27ddfda"
+      },
+      {
+        "path": "MEMORY-SAFETY-AND-BINARY.md",
+        "blob": "ded747153a1dab0fadb269af4e1032dc584253c8"
+      },
+      {
+        "path": "ORG-CONTEXT-TEMPLATE.md",
+        "blob": "76cb9806155fff46a3ef621dac458e0ce36d251d"
+      },
+      {
+        "path": "PROTOCOLS-RPC-AND-MESSAGING.md",
+        "blob": "c635e466a5b942284638c1526feefdd640b70e37"
+      },
+      {
+        "path": "RECONNAISSANCE.md",
+        "blob": "00e1f74d3627075dcb3ced277c6873f8615de3c3"
+      },
+      {
+        "path": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+        "blob": "0e151553a7b014dde9e87a9daac17a2a60294a55"
+      },
+      {
+        "path": "SKILL.md",
+        "blob": "da5b0432f42bb1fdf5beb244ec334fe1837c2e2e"
+      },
+      {
+        "path": "SUPPLY-CHAIN-AND-RELEASE.md",
+        "blob": "b58abcb65668809637029ef1a8ba35d3028dd8c8"
+      },
+      {
+        "path": "THREAT-MODEL.md",
+        "blob": "7fe18099e4c3c1210958973c26b0605f0033df57"
+      },
+      {
+        "path": "UNIT-REVIEW.md",
+        "blob": "ab1b73d10f71efb2c02703d1f7a6f2844c5de448"
+      },
+      {
+        "path": "VALIDATION-AND-REPORTING.md",
+        "blob": "dc82559c3485563f61a11efb8b1556436a07b5cd"
+      },
+      {
+        "path": "WEB-PROTOCOL-AND-AUTH.md",
+        "blob": "2353a21f056890d307534475a2279657c09895db"
+      },
+      {
+        "path": "advise.cjs",
+        "blob": "37220c7ef6e3e968de60f3b9af217606b1fd3fed"
+      },
+      {
+        "path": "advise.test.cjs",
+        "blob": "a7d113cffbeefbfd8714f75bbcdda2abecf5beec"
+      },
+      {
+        "path": "attack-classes.cjs",
+        "blob": "fc3e6464633f11cd31661cdcf36b9ae8589cdfe3"
+      },
+      {
+        "path": "attack-classes.test.cjs",
+        "blob": "cb6f0e035861a7fc82e0697cba1f2e756d4ecfd0"
+      },
+      {
+        "path": "delegate/omp-audit-reader.md",
+        "blob": "f40e3f4a109ab887b33a6af233a7af3ecd0b5b13"
+      },
+      {
+        "path": "delegate/omp-source.py",
+        "blob": "5622cd21b8a549e26293d8057dde9d86da07cde0"
+      },
+      {
+        "path": "delegate/omp-source.test.py",
+        "blob": "3100455b9912968497b376cc8698225a30387710"
+      },
+      {
+        "path": "delegate/run-agents.cjs",
+        "blob": "245f1ac53f785a6da8eab8c7b0fc160d5dda3f59"
+      },
+      {
+        "path": "delegate/run-agents.test.cjs",
+        "blob": "f9c2d33572acaed01bd537a066b25c2f3835235d"
+      },
+      {
+        "path": "deps/parsers.cjs",
+        "blob": "5518234bed7fac4805942597d96c1071abadc7f2"
+      },
+      {
+        "path": "deps/scan-deps.cjs",
+        "blob": "cb047d48a085ac4c2756939c7e13704c12795273"
+      },
+      {
+        "path": "deps/scan-deps.test.cjs",
+        "blob": "d6cfd453512355583c2b4bcf119a128d7f571831"
+      },
+      {
+        "path": "diff-review/build-packet.cjs",
+        "blob": "4db3399dadaa745aabab3f059aa4a255c24c042b"
+      },
+      {
+        "path": "diff-review/build-packet.test.cjs",
+        "blob": "4332ead00e6e441a3513125bc41b712295f9a201"
+      },
+      {
+        "path": "diff-review/examples/github-actions.yml",
+        "blob": "61d2bf8add7d78a40e2b4a8c243dbbdcbdf06fee"
+      },
+      {
+        "path": "diff-review/examples/gitlab-ci.yml",
+        "blob": "7287e0db162e2de33238b24288862cd57e5dbf56"
+      },
+      {
+        "path": "diff-review/gate.cjs",
+        "blob": "00f3c4035569db41e6f10bd0b67058a16c0a367a"
+      },
+      {
+        "path": "diff-review/gate.test.cjs",
+        "blob": "ee6adfe9ea46cf278e8509285dfbd4880d9a3ca6"
+      },
+      {
+        "path": "diff-review/host-contract.test.cjs",
+        "blob": "5d880f4a355f89de867da53f6e60ee8fadf012fa"
+      },
+      {
+        "path": "diff-review/instructions.host.md",
+        "blob": "3dde0a24e2fb3545cabc84202898a928e24314d8"
+      },
+      {
+        "path": "diff-review/instructions.md",
+        "blob": "33b54cf1d7f0ee76c955a8c8e44adc08ebca3fdd"
+      },
+      {
+        "path": "diff-review/review-schema.json",
+        "blob": "dc87d01040046e85d4b0adfe54ed4106d3998ea2"
+      },
+      {
+        "path": "diff-review/verify.md",
+        "blob": "d9299c6b138bc891a11dcf845086997831c04e75"
+      },
+      {
+        "path": "examples/sparse-checkout/README.md",
+        "blob": "0ffad1eff884c4d401648ea2218fa600e56c6a6b"
+      },
+      {
+        "path": "examples/sparse-checkout/coverage-ledger.json",
+        "blob": "92c2959b346afb93cd86e1d1215c6590f4980683"
+      },
+      {
+        "path": "examples/sparse-checkout/create-fixture.sh",
+        "blob": "142893eaf42a47c89c3e507230fbaa646606d50f"
+      },
+      {
+        "path": "framework-defaults.cjs",
+        "blob": "71f8b6b67d718adc490f659f0323e1b4996c7f58"
+      },
+      {
+        "path": "framework-defaults.test.cjs",
+        "blob": "3b2772b06295af7808b8e3a29ac4c30b5234adbb"
+      },
+      {
+        "path": "org-context.cjs",
+        "blob": "2d722c3a18777c4803cf22b301a0a43cd6d9def5"
+      },
+      {
+        "path": "org-context.test.cjs",
+        "blob": "a25fc17bda74966d1b54552f38efd91d1568916a"
+      },
+      {
+        "path": "prompt-parts.md",
+        "blob": "2db6038da293cfb1ac2a745bc5e62dad5670b514"
+      },
+      {
+        "path": "report-schema.json",
+        "blob": "55815a3687a45fff63d8ebf20068611bd6ad6d9a"
+      },
+      {
+        "path": "safe-git.cjs",
+        "blob": "03637ab1e929aefb8fcf2fb539c23e3b2c2306ca"
+      },
+      {
+        "path": "safe-git.test.cjs",
+        "blob": "63cde9691f0c3c20636bcf82aeb323049b0558b6"
+      },
+      {
+        "path": "safe-open.cjs",
+        "blob": "a2ecbcd11c9a1f791e29e02b13a9675bbe2b09b7"
+      },
+      {
+        "path": "safe-open.test.cjs",
+        "blob": "d01aedce663a57c6f1c513b4e91b2a49afdd70ab"
+      },
+      {
+        "path": "scan-deps-zip.test.cjs",
+        "blob": "4100fb1f2d13464e7503f3a8ef47ac0871f5c415"
+      },
+      {
+        "path": "target-files.cjs",
+        "blob": "e27cfcfda200899370e799d89eac9835a0262770"
+      },
+      {
+        "path": "target-files.test.cjs",
+        "blob": "548206ad312a98123601703133e6c9938b3c2b34"
+      },
+      {
+        "path": "unit-review/candidate-rules.md",
+        "blob": "bafeaf6524f3d2ac9c2f31bcacfbdfedf359bff9"
+      },
+      {
+        "path": "unit-review/chain.md",
+        "blob": "689bf4310cdbda003ac4ec6429cecac5ee487566"
+      },
+      {
+        "path": "unit-review/cross-unit.cjs",
+        "blob": "ffdfb7d79413faa1311578561e7ba3bfb33b1b73"
+      },
+      {
+        "path": "unit-review/cross-unit.md",
+        "blob": "c56833a76c97d7cf275dcef0fe6567457ce82a61"
+      },
+      {
+        "path": "unit-review/cross-unit.test.cjs",
+        "blob": "a70470d2378d88ec2ba401bdc63801155c603a4e"
+      },
+      {
+        "path": "unit-review/dep-parser.md",
+        "blob": "e3277558afd6df1c7aafe4094d651911fede55e8"
+      },
+      {
+        "path": "unit-review/entry-group.md",
+        "blob": "c42683df239a17e26744601cb8f159160a7bcea8"
+      },
+      {
+        "path": "unit-review/entry-inventory.md",
+        "blob": "6d90e1536215be995f740d2f8b55e2fb6b95045d"
+      },
+      {
+        "path": "unit-review/examples/github-actions.yml",
+        "blob": "2ccb772f91d4ed7d7a75fb680bba5a55532a70e8"
+      },
+      {
+        "path": "unit-review/examples/gitlab-ci.yml",
+        "blob": "a19231f31d6b241772a19d2645555083111d8e23"
+      },
+      {
+        "path": "unit-review/final-report.cjs",
+        "blob": "1f501d0118e881d4c84f7ac7bf5797a222904a92"
+      },
+      {
+        "path": "unit-review/final-report.test.cjs",
+        "blob": "d62ffad1cb3a54c562d691f4ff2c58c409139438"
+      },
+      {
+        "path": "unit-review/instructions.md",
+        "blob": "eb7de6cfd3b1148800d7d430ff46eb786f20879a"
+      },
+      {
+        "path": "unit-review/lifecycle-flow.md",
+        "blob": "07a198d2b91a3ad28e77cc34906d72a7fe09f7f7"
+      },
+      {
+        "path": "unit-review/lifecycle-inventory.md",
+        "blob": "845588c157fc259b521bbef89e9213e133dd4a33"
+      },
+      {
+        "path": "unit-review/merge-units.cjs",
+        "blob": "444c76a55d45983fd3f2e7ac9d0c92455fd798e8"
+      },
+      {
+        "path": "unit-review/merge-units.test.cjs",
+        "blob": "e4f5fd8a1b21d853d463260386a373e4251d1e65"
+      },
+      {
+        "path": "unit-review/plan-units.cjs",
+        "blob": "960745bbc87ec031d5db9e8c2be338ef22b9643d"
+      },
+      {
+        "path": "unit-review/plan-units.test.cjs",
+        "blob": "dc3d0c377d901fb5692a64b416ba981f0a1c377f"
+      },
+      {
+        "path": "unit-review/variant.md",
+        "blob": "559f9743ac78296ef6fa52b4d39377b9423c32b4"
+      },
+      {
+        "path": "unit-review/verify.md",
+        "blob": "2cda9938dd79c69373874f1b7c5b33ebdb0d3620"
+      },
+      {
+        "path": "validate-coverage-ledger.cjs",
+        "blob": "8e60fd8c5377f6df75770e26e81bfdbabf8b9239"
+      },
+      {
+        "path": "validate-coverage-ledger.test.cjs",
+        "blob": "bdec33cecdedce1210781024e91fcf58f09a1962"
+      },
+      {
+        "path": "validate-findings.cjs",
+        "blob": "7c6677017bba82198a51bb12ad7c542526860d42"
+      },
+      {
+        "path": "validate-findings.test.cjs",
+        "blob": "1f4ec52d539f16e8edf0758129a4729687a26ac1"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "6dbc9ecb3a5b9080e95b962869e8c7ab16cfdc20"
+      }
+    ]
+  },
+  {
+    "id": "icon-design",
+    "invocation": "icon-design",
+    "category": "website-ui",
+    "summary": "Audit, match, or build product SVG icon families",
+    "reason": "Standalone SVG icon-family skill for matching, auditing, and extending an existing UI icon system. MIT. Filed under website-ui.",
+    "requirements": "Whole skill folder at the pin: SKILL.md, agents/openai.yaml, 10 reference guides, examples, assets/gallery.html, scripts/icon_tool.py, and scripts/test_icon_tool.py. icon_tool.py is Python 3.10+ standard library only. The auditor and tests were not executed. Repo .githooks/pre-commit is contributor hygiene and is not packaged. No agent runtime hooks inside the skill folder. Static reading found no network calls, subprocess, or credential reads in icon_tool.py; the auditor flags external http(s), data, and javascript URLs in SVGs. Documented install is npx skills add Jaksenc/icon-design -g, or Codex plugin commands. Those installers were not run. MIT, Copyright (c) 2026 Jaksen. Stars 1156 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "Jaksenc/icon-design",
+    "path": "skills/icon-design",
+    "commit": "da41f91f2d72e467571eb4332a8c0d113279b795",
+    "stars": 1156,
+    "observed_at": "2026-12-27 09:24:17 HKT",
+    "stars_evidence": "reports/evidence/2026-12-27/Jaksenc--icon-design.json",
+    "source": "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/README.md",
+        "https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README documents Codex plugin install (codex plugin marketplace add Jaksenc/icon-design, then codex plugin add icon-design@icon-design). agents/openai.yaml default_prompt uses $icon-design. The installer was not run. runtime_tested is false. Stars 1156 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "17a35416486b27447a162964c91332da4b0381cf"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "blob": "501c3418508125dc69cfa2eccbd446849cc6c8ee"
+      },
+      {
+        "path": "assets/gallery.html",
+        "blob": "db0949de6542e6a577ebe7445bd0f75da921e74b"
+      },
+      {
+        "path": "examples/basic/README.md",
+        "blob": "b4ae636d10535af49c4050a56427eae4923cf473"
+      },
+      {
+        "path": "examples/basic/file-16.svg",
+        "blob": "23aaff9ca9bc2912ac949b4578cc8d4cd27717c2"
+      },
+      {
+        "path": "examples/basic/file-24.svg",
+        "blob": "fd4ec0d2d4854860a1f5e4693b84e607710679b9"
+      },
+      {
+        "path": "examples/basic/file-check-16.svg",
+        "blob": "cba2769411f39f34c799a522a8dff95f6f8725ff"
+      },
+      {
+        "path": "examples/basic/file-check-24.svg",
+        "blob": "0b2f8ddf999e053aec466edd0f9af60df5282981"
+      },
+      {
+        "path": "examples/basic/file-filled-24.svg",
+        "blob": "cbf4f0375a5be3e5f93c6434fd56d220ab7c137d"
+      },
+      {
+        "path": "examples/basic/icons.json",
+        "blob": "654b91729aae253e9f53f8c224a4fd50119b583b"
+      },
+      {
+        "path": "examples/basic/plus-16.svg",
+        "blob": "f0cb6a5508a1c7595c421e458e8434ea89ccd04d"
+      },
+      {
+        "path": "examples/basic/plus-24.svg",
+        "blob": "ebdb503d1c397f81263b2632f98942e563cd66c9"
+      },
+      {
+        "path": "examples/basic/search-16.svg",
+        "blob": "aa5a3d82e1ba74d0b69e6cf1d26f8f24084c106d"
+      },
+      {
+        "path": "examples/basic/search-24.svg",
+        "blob": "bf0296512b07d388798149ac02589c6a50b277d0"
+      },
+      {
+        "path": "examples/joins-and-curves.html",
+        "blob": "cb8f350a021f42956807179409bd2a06920e4a85"
+      },
+      {
+        "path": "examples/refinement-study.html",
+        "blob": "3a9c9cc7f42c0b8129971b9872c6cfb02f799a1d"
+      },
+      {
+        "path": "references/choose-a-symbol.md",
+        "blob": "fddfa3a6cc346bf449bcf3d4cf630e9993214ee6"
+      },
+      {
+        "path": "references/delivery.md",
+        "blob": "ac1a13abe4ffd0c3c0c4edbf108ec818311f595f"
+      },
+      {
+        "path": "references/design-principles.md",
+        "blob": "631178f52ce0feea141cb2866b086bbfa219e453"
+      },
+      {
+        "path": "references/interface-design.md",
+        "blob": "a35969e763c1154e1926c50579e8cb30d6ae63b8"
+      },
+      {
+        "path": "references/optical-review.md",
+        "blob": "a61640c3e399f9e5a1661aa05ff67505b56b3e2e"
+      },
+      {
+        "path": "references/reference-matching.md",
+        "blob": "793c9cfaaa786217d1538d0ed5eacf5c2e8e11af"
+      },
+      {
+        "path": "references/review-loop.md",
+        "blob": "f6c9f176de6eae4c5b056a0e2fa44bc7537e92a6"
+      },
+      {
+        "path": "references/system-decisions.md",
+        "blob": "f615529f93c37d50f6f8feadd940f8980106244b"
+      },
+      {
+        "path": "references/tooling.md",
+        "blob": "2774a31cec7343d9bbdbf84089e7364e58035981"
+      },
+      {
+        "path": "references/vector-construction.md",
+        "blob": "a036f4e44c14c8854dea08b674f3cb22704f5280"
+      },
+      {
+        "path": "scripts/icon_tool.py",
+        "blob": "c4dcb45d6e1d6eed7de9427076b94930915289cd"
+      },
+      {
+        "path": "scripts/test_icon_tool.py",
+        "blob": "17fc9e6a9e481379e46e268b2d6c5560341d5428"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "7a909eedf1fcc49ac564ac60dd0528d1ff6478af"
+      }
+    ]
+  },
+  {
+    "id": "threejs-cinematic-scenes",
+    "invocation": "threejs-cinematic-scenes",
+    "category": "3d-creative-coding",
+    "summary": "Cinematic Three.js scenes from a reference image",
+    "reason": "Production-tuned Three.js / WebGL scene skill with Markdown references only. MIT. Filed under 3d-creative-coding rather than website-ui or video.",
+    "requirements": "Whole skill folder: 12 Markdown files (SKILL.md plus 11 references). No scripts inside the skill folder. JavaScript lives under example/ demos and is not packaged. Optional workflows mention local Node/Three.js, headless Chrome, and ffmpeg. Optional audio or reference-repaint notes mention ElevenLabs, Pixabay, and image models; those services are not required for the core skill and were not used. Documented install copies skills/threejs-cinematic-scenes into ~/.claude/skills/ or the project folder and references it from AGENTS.md. That copy was not run. MIT, Copyright (c) 2026 Michael Heina. Stars 447 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Category is 3d-creative-coding. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+    "path": "skills/threejs-cinematic-scenes",
+    "commit": "97cabb3a2703d4793ac7ae94aba950fd8318267a",
+    "stars": 447,
+    "observed_at": "2026-12-27 09:24:17 HKT",
+    "stars_evidence": "reports/evidence/2026-12-27/michaelheina--threejs-cinematic-skill-for-agents.json",
+    "source": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/skills/threejs-cinematic-scenes/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/README.md",
+        "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/skills/threejs-cinematic-scenes/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README Install the skill section documents Codex setup: copy the folder into the project and reference it from AGENTS.md. SKILL.md also names Codex. The copy was not run. runtime_tested is false. Stars 447 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "c023fd860e721a22c74c45930ca1cfab666c1f8a"
+      },
+      {
+        "path": "references/ai-reference-loop.md",
+        "blob": "4065654129c98a6656b84fef0dfdec5113b5352a"
+      },
+      {
+        "path": "references/hero-materials.md",
+        "blob": "5d114e53b851cd7c9532e3b91070472e72cf0f02"
+      },
+      {
+        "path": "references/lessons.md",
+        "blob": "0d63b0929338b200889c52d6691957b661e930dc"
+      },
+      {
+        "path": "references/offline-render.md",
+        "blob": "8f3297a1afd713c9ad83ba6ac2424bc5d97af973"
+      },
+      {
+        "path": "references/page-ui-delivery.md",
+        "blob": "fbd69478ce3ebc33f6746d95caaf9fc43451e3db"
+      },
+      {
+        "path": "references/post-chain.md",
+        "blob": "34541bc500355c4433d7617cad2260061216347c"
+      },
+      {
+        "path": "references/sky-clouds-atmosphere.md",
+        "blob": "674c848ffabf48c8afdc628d061ade140035eb70"
+      },
+      {
+        "path": "references/terrain-vegetation.md",
+        "blob": "66d3308e7c59b28fe66c01844eb6ee7431e39480"
+      },
+      {
+        "path": "references/testing.md",
+        "blob": "af0b88ece540257bc6ef65da8565797659df5415"
+      },
+      {
+        "path": "references/trailer-music-sound.md",
+        "blob": "a29fd6a0786be4c7ff824966bf0748dadebaf757"
+      },
+      {
+        "path": "references/vehicles-life.md",
+        "blob": "2805d83352583742b7ec48fcac7cc2809547872c"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "b616cffd9bf08e5504df13ea3493e9ae48ca288f"
+      }
+    ]
+  },
+  {
+    "id": "terrashark",
+    "invocation": "terrashark",
+    "category": "infrastructure-devops",
+    "summary": "Terraform and OpenTofu failure-mode workflow",
+    "reason": "Instruction-only Terraform/OpenTofu failure-mode workflow. MIT. Filed under infrastructure-devops. Default-branch pin is 2026-09-13.",
+    "requirements": "Repository-root skill. Packaged files are SKILL.md and references/ (including references/conditional/). docs/, GitHub workflows, plugin metadata, and assets/logo.png are not packaged. Markdown only. No executable scripts or hooks in the repository. Any terraform or tofu apply remains under the user's host and CI controls. Default branch last changed on 2026-09-13 (commit 21f2c18b912818b6a8e2b7bdbf25a275ecb894b1, 2026-09-13T11:43:12Z). Repository pushed_at 2026-12-16 was a non-default branch or tag and was not inspected. Documented install clones into ~/.claude/skills/terrashark or a project directory referenced from AGENTS.md. That clone was not run. MIT, Copyright 2025 Lukas Niessen. Stars 533 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Category is infrastructure-devops. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "LukasNiessen/terrashark",
+    "path": ".",
+    "commit": "21f2c18b912818b6a8e2b7bdbf25a275ecb894b1",
+    "stars": 533,
+    "observed_at": "2026-12-27 09:24:17 HKT",
+    "stars_evidence": "reports/evidence/2026-12-27/LukasNiessen--terrashark.json",
+    "source": "https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/README.md",
+        "https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README has a Codex badge and Option 3: Codex setup (clone into the project and reference from AGENTS.md). The clone was not run. runtime_tested is false. Stars 533 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "108c4e8762f42514fd31e67540b587d90d61b7f2"
+      },
+      {
+        "path": "references/blast-radius.md",
+        "blob": "a77341bcccfec143662f01b7538c5c691c21577b"
+      },
+      {
+        "path": "references/ci-delivery-patterns.md",
+        "blob": "d35b7f290bec23164a824eff6bb8c4c7e1df1561"
+      },
+      {
+        "path": "references/ci-drift.md",
+        "blob": "9d6ad9f0c6565add6e4436791ea5de9ab94a358a"
+      },
+      {
+        "path": "references/coding-standards.md",
+        "blob": "98382463d4b7347efd779f03223e46eeca3211b3"
+      },
+      {
+        "path": "references/compliance-gates.md",
+        "blob": "9401b4a563248ca6678c4265d666fe49d392fd47"
+      },
+      {
+        "path": "references/conditional/backend-state-safety.md",
+        "blob": "70e5754a7bd9ac11bbd731ad6033f8b36fc8f9c0"
+      },
+      {
+        "path": "references/conditional/trusted-modules.md",
+        "blob": "04be1e05171092c07169afee0dca209a775a0e39"
+      },
+      {
+        "path": "references/do-dont-patterns.md",
+        "blob": "80c8e3115f3403d7d59b46fe6bcf31439b3c1b9e"
+      },
+      {
+        "path": "references/examples-bad.md",
+        "blob": "e54c4a3e19aa0005401e76afc210ec93ed30b9bf"
+      },
+      {
+        "path": "references/examples-good.md",
+        "blob": "faa529c8300ea26b75a89123d281359b24f8bef2"
+      },
+      {
+        "path": "references/examples-neutral.md",
+        "blob": "3c4038f9b4522864ccae859a9437e9ddf5ae9747"
+      },
+      {
+        "path": "references/identity-churn.md",
+        "blob": "42a47d822ddd8330b7b514f065f18dc2c4adecc5"
+      },
+      {
+        "path": "references/mcp-integration.md",
+        "blob": "27531b9d690fa4ed2a7a826cbba46ee7c66c6fd7"
+      },
+      {
+        "path": "references/migration-playbooks.md",
+        "blob": "fc14a5b3c3b22c47fcec7cd2ab13867fc28a0fb1"
+      },
+      {
+        "path": "references/module-architecture.md",
+        "blob": "d310974ae89d480504cf411894113b2a121355c3"
+      },
+      {
+        "path": "references/quick-ops.md",
+        "blob": "eda9cc26ef321cae1400f8cef23e20bb4ea96ed6"
+      },
+      {
+        "path": "references/secret-exposure.md",
+        "blob": "8c44d1d223fefe2081b671f042523b60cd38abab"
+      },
+      {
+        "path": "references/security-and-governance.md",
+        "blob": "9cd4f80e132fe47f6f43b198a938ea15f2aa384d"
+      },
+      {
+        "path": "references/structure-and-state.md",
+        "blob": "1bdca3fe8b59cd8ef48a77ed5ea8b1cdbc4e2a91"
+      },
+      {
+        "path": "references/testing-matrix.md",
+        "blob": "d4430ff28bbfc75db624c1f6873678f5ad2327a9"
+      },
+      {
+        "path": "references/token-balance-rationale.md",
+        "blob": "62795e600652a597e07719a548ebde6d6502aa7b"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "00ae3499955d2b64bb0af475b0a34910e4eb574a"
+      }
+    ]
+  },
+  {
+    "id": "gamedev-craft-audit",
+    "invocation": "gamedev-craft-audit",
+    "category": "game-development",
+    "summary": "Read-only whole-game audit and improvement roadmap",
+    "reason": "Engine-agnostic read-only whole-game audit. Complements the Godot-specific 2d-essentials entry. MIT for the skill folder; assets/ screenshots are excluded.",
+    "requirements": "Skill folder only: SKILL.md. The other 19 gamedev-craft skills are not packaged. Repo tools/install.py and tests/test_collection.py are not packaged and were not run. Exclude assets/ screenshots: assets/README.md says those images are excluded from the MIT license and rights holders retain rights. The skill does not depend on those files. Read-only by default. An audit request does not authorize edits, purchases, telemetry, publishing, or save-file mutations. Documented install copies the folder to .agents/skills/ or .claude/skills/. That copy was not run. MIT, Copyright (c) 2026 Nemanja Dragun, for skills, code, and written documentation. Stars 434 observed 2026-12-27 09:24:17 HKT. No earlier snapshot, so no star-change figure. Codex support is upstream-claimed. Not executed. runtime_tested is false.",
+    "repo": "ndragun92/gamedev-craft",
+    "path": "skills/gamedev-craft-audit",
+    "commit": "7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5",
+    "stars": 434,
+    "observed_at": "2026-12-27 09:24:17 HKT",
+    "stars_evidence": "reports/evidence/2026-12-27/ndragun92--gamedev-craft.json",
+    "source": "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "license_evidence": [
+      "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/LICENSE"
+    ],
+    "codex": {
+      "status": "upstream-claimed",
+      "evidence": [
+        "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/README.md",
+        "https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md"
+      ],
+      "runtime_tested": false,
+      "note": "README documents Codex install at .agents/skills/gamedev-craft-audit/SKILL.md and $gamedev-craft-audit invocation. The copy and tools/install.py were not run. runtime_tested is false. Stars 434 observed 2026-12-27 09:24:17 HKT. No earlier snapshot. No library runtime trial."
+    },
+    "installable": true,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "blob": "82f77b6ca8f7c894ecc93cb4680325bdf0ef2b70"
+      }
+    ],
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "blob": "6d72105d8997f793e92aa86d525fb0682f135f9d"
       }
     ]
   }

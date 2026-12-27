@@ -1,0 +1,3288 @@
+{
+  "source": "findings-2026-12-27",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of blob <size>\\0 + bytes). Those hashes match the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "cloudflare/security-audit-skill",
+  "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "observed_at_hkt": "2026-12-27 09:24:17 HKT",
+  "stars": 90413,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "AI-AND-LLM.md",
+      "repo_path": "skills/security-audit/AI-AND-LLM.md",
+      "blob": "a2071c3d5e528454ad62490367a880aa56777aa1",
+      "size": 15520
+    },
+    {
+      "path": "ATTACK-CLASSES.md",
+      "repo_path": "skills/security-audit/ATTACK-CLASSES.md",
+      "blob": "470a07255ff18b4f102e2096c7b05f890fcfebc7",
+      "size": 51286
+    },
+    {
+      "path": "CLIENT-SIDE.md",
+      "repo_path": "skills/security-audit/CLIENT-SIDE.md",
+      "blob": "5c0a3db8e274bad9e4d05bee281969a4fd07c109",
+      "size": 11765
+    },
+    {
+      "path": "CLOUD-AND-DEPLOYMENT.md",
+      "repo_path": "skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+      "blob": "5e58e68079a952b7d7bdf880263715ebbc6ff5fc",
+      "size": 20075
+    },
+    {
+      "path": "DATA-ISOLATION-AND-LIFECYCLE.md",
+      "repo_path": "skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "blob": "acf89b2209c60f5151e51317752324dca4c35448",
+      "size": 13973
+    },
+    {
+      "path": "DELEGATION.md",
+      "repo_path": "skills/security-audit/DELEGATION.md",
+      "blob": "45d659fb7f525d5ea2f17e3b45adf367e62580a0",
+      "size": 20804
+    },
+    {
+      "path": "DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "repo_path": "skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "blob": "da75ef881826ba4eb773d1b1e0b7a9ae0cc53a51",
+      "size": 15618
+    },
+    {
+      "path": "DIFF-REVIEW.md",
+      "repo_path": "skills/security-audit/DIFF-REVIEW.md",
+      "blob": "06a0c2908e787b0457cc1276c20d656797e69b90",
+      "size": 25927
+    },
+    {
+      "path": "FRAMEWORK-DEFAULTS.md",
+      "repo_path": "skills/security-audit/FRAMEWORK-DEFAULTS.md",
+      "blob": "710804694181627f90fd89abe32693cdb8e18f71",
+      "size": 24605
+    },
+    {
+      "path": "HUNTING.md",
+      "repo_path": "skills/security-audit/HUNTING.md",
+      "blob": "509c4e0e6b27d07fe3500d7dd0a8addba27ddfda",
+      "size": 22897
+    },
+    {
+      "path": "MEMORY-SAFETY-AND-BINARY.md",
+      "repo_path": "skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+      "blob": "ded747153a1dab0fadb269af4e1032dc584253c8",
+      "size": 15941
+    },
+    {
+      "path": "ORG-CONTEXT-TEMPLATE.md",
+      "repo_path": "skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+      "blob": "76cb9806155fff46a3ef621dac458e0ce36d251d",
+      "size": 1825
+    },
+    {
+      "path": "PROTOCOLS-RPC-AND-MESSAGING.md",
+      "repo_path": "skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "blob": "c635e466a5b942284638c1526feefdd640b70e37",
+      "size": 13922
+    },
+    {
+      "path": "RECONNAISSANCE.md",
+      "repo_path": "skills/security-audit/RECONNAISSANCE.md",
+      "blob": "00e1f74d3627075dcb3ced277c6873f8615de3c3",
+      "size": 20717
+    },
+    {
+      "path": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "repo_path": "skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "blob": "0e151553a7b014dde9e87a9daac17a2a60294a55",
+      "size": 13491
+    },
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/security-audit/SKILL.md",
+      "blob": "da5b0432f42bb1fdf5beb244ec334fe1837c2e2e",
+      "size": 39847
+    },
+    {
+      "path": "SUPPLY-CHAIN-AND-RELEASE.md",
+      "repo_path": "skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+      "blob": "b58abcb65668809637029ef1a8ba35d3028dd8c8",
+      "size": 14117
+    },
+    {
+      "path": "THREAT-MODEL.md",
+      "repo_path": "skills/security-audit/THREAT-MODEL.md",
+      "blob": "7fe18099e4c3c1210958973c26b0605f0033df57",
+      "size": 11168
+    },
+    {
+      "path": "UNIT-REVIEW.md",
+      "repo_path": "skills/security-audit/UNIT-REVIEW.md",
+      "blob": "ab1b73d10f71efb2c02703d1f7a6f2844c5de448",
+      "size": 63537
+    },
+    {
+      "path": "VALIDATION-AND-REPORTING.md",
+      "repo_path": "skills/security-audit/VALIDATION-AND-REPORTING.md",
+      "blob": "dc82559c3485563f61a11efb8b1556436a07b5cd",
+      "size": 19179
+    },
+    {
+      "path": "WEB-PROTOCOL-AND-AUTH.md",
+      "repo_path": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+      "blob": "2353a21f056890d307534475a2279657c09895db",
+      "size": 27359
+    },
+    {
+      "path": "advise.cjs",
+      "repo_path": "skills/security-audit/advise.cjs",
+      "blob": "37220c7ef6e3e968de60f3b9af217606b1fd3fed",
+      "size": 37654
+    },
+    {
+      "path": "advise.test.cjs",
+      "repo_path": "skills/security-audit/advise.test.cjs",
+      "blob": "a7d113cffbeefbfd8714f75bbcdda2abecf5beec",
+      "size": 27160
+    },
+    {
+      "path": "attack-classes.cjs",
+      "repo_path": "skills/security-audit/attack-classes.cjs",
+      "blob": "fc3e6464633f11cd31661cdcf36b9ae8589cdfe3",
+      "size": 23695
+    },
+    {
+      "path": "attack-classes.test.cjs",
+      "repo_path": "skills/security-audit/attack-classes.test.cjs",
+      "blob": "cb6f0e035861a7fc82e0697cba1f2e756d4ecfd0",
+      "size": 24884
+    },
+    {
+      "path": "delegate/omp-audit-reader.md",
+      "repo_path": "skills/security-audit/delegate/omp-audit-reader.md",
+      "blob": "f40e3f4a109ab887b33a6af233a7af3ecd0b5b13",
+      "size": 662
+    },
+    {
+      "path": "delegate/omp-source.py",
+      "repo_path": "skills/security-audit/delegate/omp-source.py",
+      "blob": "5622cd21b8a549e26293d8057dde9d86da07cde0",
+      "size": 4216
+    },
+    {
+      "path": "delegate/omp-source.test.py",
+      "repo_path": "skills/security-audit/delegate/omp-source.test.py",
+      "blob": "3100455b9912968497b376cc8698225a30387710",
+      "size": 1964
+    },
+    {
+      "path": "delegate/run-agents.cjs",
+      "repo_path": "skills/security-audit/delegate/run-agents.cjs",
+      "blob": "245f1ac53f785a6da8eab8c7b0fc160d5dda3f59",
+      "size": 55145
+    },
+    {
+      "path": "delegate/run-agents.test.cjs",
+      "repo_path": "skills/security-audit/delegate/run-agents.test.cjs",
+      "blob": "f9c2d33572acaed01bd537a066b25c2f3835235d",
+      "size": 58549
+    },
+    {
+      "path": "deps/parsers.cjs",
+      "repo_path": "skills/security-audit/deps/parsers.cjs",
+      "blob": "5518234bed7fac4805942597d96c1071abadc7f2",
+      "size": 9733
+    },
+    {
+      "path": "deps/scan-deps.cjs",
+      "repo_path": "skills/security-audit/deps/scan-deps.cjs",
+      "blob": "cb047d48a085ac4c2756939c7e13704c12795273",
+      "size": 73706
+    },
+    {
+      "path": "deps/scan-deps.test.cjs",
+      "repo_path": "skills/security-audit/deps/scan-deps.test.cjs",
+      "blob": "d6cfd453512355583c2b4bcf119a128d7f571831",
+      "size": 68687
+    },
+    {
+      "path": "diff-review/build-packet.cjs",
+      "repo_path": "skills/security-audit/diff-review/build-packet.cjs",
+      "blob": "4db3399dadaa745aabab3f059aa4a255c24c042b",
+      "size": 54589
+    },
+    {
+      "path": "diff-review/build-packet.test.cjs",
+      "repo_path": "skills/security-audit/diff-review/build-packet.test.cjs",
+      "blob": "4332ead00e6e441a3513125bc41b712295f9a201",
+      "size": 68737
+    },
+    {
+      "path": "diff-review/examples/github-actions.yml",
+      "repo_path": "skills/security-audit/diff-review/examples/github-actions.yml",
+      "blob": "61d2bf8add7d78a40e2b4a8c243dbbdcbdf06fee",
+      "size": 9737
+    },
+    {
+      "path": "diff-review/examples/gitlab-ci.yml",
+      "repo_path": "skills/security-audit/diff-review/examples/gitlab-ci.yml",
+      "blob": "7287e0db162e2de33238b24288862cd57e5dbf56",
+      "size": 7605
+    },
+    {
+      "path": "diff-review/gate.cjs",
+      "repo_path": "skills/security-audit/diff-review/gate.cjs",
+      "blob": "00f3c4035569db41e6f10bd0b67058a16c0a367a",
+      "size": 65410
+    },
+    {
+      "path": "diff-review/gate.test.cjs",
+      "repo_path": "skills/security-audit/diff-review/gate.test.cjs",
+      "blob": "ee6adfe9ea46cf278e8509285dfbd4880d9a3ca6",
+      "size": 89784
+    },
+    {
+      "path": "diff-review/host-contract.test.cjs",
+      "repo_path": "skills/security-audit/diff-review/host-contract.test.cjs",
+      "blob": "5d880f4a355f89de867da53f6e60ee8fadf012fa",
+      "size": 2277
+    },
+    {
+      "path": "diff-review/instructions.host.md",
+      "repo_path": "skills/security-audit/diff-review/instructions.host.md",
+      "blob": "3dde0a24e2fb3545cabc84202898a928e24314d8",
+      "size": 12596
+    },
+    {
+      "path": "diff-review/instructions.md",
+      "repo_path": "skills/security-audit/diff-review/instructions.md",
+      "blob": "33b54cf1d7f0ee76c955a8c8e44adc08ebca3fdd",
+      "size": 8124
+    },
+    {
+      "path": "diff-review/review-schema.json",
+      "repo_path": "skills/security-audit/diff-review/review-schema.json",
+      "blob": "dc87d01040046e85d4b0adfe54ed4106d3998ea2",
+      "size": 1627
+    },
+    {
+      "path": "diff-review/verify.md",
+      "repo_path": "skills/security-audit/diff-review/verify.md",
+      "blob": "d9299c6b138bc891a11dcf845086997831c04e75",
+      "size": 2521
+    },
+    {
+      "path": "examples/sparse-checkout/README.md",
+      "repo_path": "skills/security-audit/examples/sparse-checkout/README.md",
+      "blob": "0ffad1eff884c4d401648ea2218fa600e56c6a6b",
+      "size": 2310
+    },
+    {
+      "path": "examples/sparse-checkout/coverage-ledger.json",
+      "repo_path": "skills/security-audit/examples/sparse-checkout/coverage-ledger.json",
+      "blob": "92c2959b346afb93cd86e1d1215c6590f4980683",
+      "size": 1524
+    },
+    {
+      "path": "examples/sparse-checkout/create-fixture.sh",
+      "repo_path": "skills/security-audit/examples/sparse-checkout/create-fixture.sh",
+      "blob": "142893eaf42a47c89c3e507230fbaa646606d50f",
+      "size": 1217
+    },
+    {
+      "path": "framework-defaults.cjs",
+      "repo_path": "skills/security-audit/framework-defaults.cjs",
+      "blob": "71f8b6b67d718adc490f659f0323e1b4996c7f58",
+      "size": 5482
+    },
+    {
+      "path": "framework-defaults.test.cjs",
+      "repo_path": "skills/security-audit/framework-defaults.test.cjs",
+      "blob": "3b2772b06295af7808b8e3a29ac4c30b5234adbb",
+      "size": 14690
+    },
+    {
+      "path": "org-context.cjs",
+      "repo_path": "skills/security-audit/org-context.cjs",
+      "blob": "2d722c3a18777c4803cf22b301a0a43cd6d9def5",
+      "size": 5227
+    },
+    {
+      "path": "org-context.test.cjs",
+      "repo_path": "skills/security-audit/org-context.test.cjs",
+      "blob": "a25fc17bda74966d1b54552f38efd91d1568916a",
+      "size": 10932
+    },
+    {
+      "path": "prompt-parts.md",
+      "repo_path": "skills/security-audit/prompt-parts.md",
+      "blob": "2db6038da293cfb1ac2a745bc5e62dad5670b514",
+      "size": 9726
+    },
+    {
+      "path": "report-schema.json",
+      "repo_path": "skills/security-audit/report-schema.json",
+      "blob": "55815a3687a45fff63d8ebf20068611bd6ad6d9a",
+      "size": 14494
+    },
+    {
+      "path": "safe-git.cjs",
+      "repo_path": "skills/security-audit/safe-git.cjs",
+      "blob": "03637ab1e929aefb8fcf2fb539c23e3b2c2306ca",
+      "size": 12020
+    },
+    {
+      "path": "safe-git.test.cjs",
+      "repo_path": "skills/security-audit/safe-git.test.cjs",
+      "blob": "63cde9691f0c3c20636bcf82aeb323049b0558b6",
+      "size": 19710
+    },
+    {
+      "path": "safe-open.cjs",
+      "repo_path": "skills/security-audit/safe-open.cjs",
+      "blob": "a2ecbcd11c9a1f791e29e02b13a9675bbe2b09b7",
+      "size": 7227
+    },
+    {
+      "path": "safe-open.test.cjs",
+      "repo_path": "skills/security-audit/safe-open.test.cjs",
+      "blob": "d01aedce663a57c6f1c513b4e91b2a49afdd70ab",
+      "size": 18797
+    },
+    {
+      "path": "scan-deps-zip.test.cjs",
+      "repo_path": "skills/security-audit/scan-deps-zip.test.cjs",
+      "blob": "4100fb1f2d13464e7503f3a8ef47ac0871f5c415",
+      "size": 3850
+    },
+    {
+      "path": "target-files.cjs",
+      "repo_path": "skills/security-audit/target-files.cjs",
+      "blob": "e27cfcfda200899370e799d89eac9835a0262770",
+      "size": 10421
+    },
+    {
+      "path": "target-files.test.cjs",
+      "repo_path": "skills/security-audit/target-files.test.cjs",
+      "blob": "548206ad312a98123601703133e6c9938b3c2b34",
+      "size": 32587
+    },
+    {
+      "path": "unit-review/candidate-rules.md",
+      "repo_path": "skills/security-audit/unit-review/candidate-rules.md",
+      "blob": "bafeaf6524f3d2ac9c2f31bcacfbdfedf359bff9",
+      "size": 2824
+    },
+    {
+      "path": "unit-review/chain.md",
+      "repo_path": "skills/security-audit/unit-review/chain.md",
+      "blob": "689bf4310cdbda003ac4ec6429cecac5ee487566",
+      "size": 3070
+    },
+    {
+      "path": "unit-review/cross-unit.cjs",
+      "repo_path": "skills/security-audit/unit-review/cross-unit.cjs",
+      "blob": "ffdfb7d79413faa1311578561e7ba3bfb33b1b73",
+      "size": 105078
+    },
+    {
+      "path": "unit-review/cross-unit.md",
+      "repo_path": "skills/security-audit/unit-review/cross-unit.md",
+      "blob": "c56833a76c97d7cf275dcef0fe6567457ce82a61",
+      "size": 9050
+    },
+    {
+      "path": "unit-review/cross-unit.test.cjs",
+      "repo_path": "skills/security-audit/unit-review/cross-unit.test.cjs",
+      "blob": "a70470d2378d88ec2ba401bdc63801155c603a4e",
+      "size": 67549
+    },
+    {
+      "path": "unit-review/dep-parser.md",
+      "repo_path": "skills/security-audit/unit-review/dep-parser.md",
+      "blob": "e3277558afd6df1c7aafe4094d651911fede55e8",
+      "size": 4433
+    },
+    {
+      "path": "unit-review/entry-group.md",
+      "repo_path": "skills/security-audit/unit-review/entry-group.md",
+      "blob": "c42683df239a17e26744601cb8f159160a7bcea8",
+      "size": 3444
+    },
+    {
+      "path": "unit-review/entry-inventory.md",
+      "repo_path": "skills/security-audit/unit-review/entry-inventory.md",
+      "blob": "6d90e1536215be995f740d2f8b55e2fb6b95045d",
+      "size": 5508
+    },
+    {
+      "path": "unit-review/examples/github-actions.yml",
+      "repo_path": "skills/security-audit/unit-review/examples/github-actions.yml",
+      "blob": "2ccb772f91d4ed7d7a75fb680bba5a55532a70e8",
+      "size": 8235
+    },
+    {
+      "path": "unit-review/examples/gitlab-ci.yml",
+      "repo_path": "skills/security-audit/unit-review/examples/gitlab-ci.yml",
+      "blob": "a19231f31d6b241772a19d2645555083111d8e23",
+      "size": 6610
+    },
+    {
+      "path": "unit-review/final-report.cjs",
+      "repo_path": "skills/security-audit/unit-review/final-report.cjs",
+      "blob": "1f501d0118e881d4c84f7ac7bf5797a222904a92",
+      "size": 39408
+    },
+    {
+      "path": "unit-review/final-report.test.cjs",
+      "repo_path": "skills/security-audit/unit-review/final-report.test.cjs",
+      "blob": "d62ffad1cb3a54c562d691f4ff2c58c409139438",
+      "size": 41124
+    },
+    {
+      "path": "unit-review/instructions.md",
+      "repo_path": "skills/security-audit/unit-review/instructions.md",
+      "blob": "eb7de6cfd3b1148800d7d430ff46eb786f20879a",
+      "size": 5587
+    },
+    {
+      "path": "unit-review/lifecycle-flow.md",
+      "repo_path": "skills/security-audit/unit-review/lifecycle-flow.md",
+      "blob": "07a198d2b91a3ad28e77cc34906d72a7fe09f7f7",
+      "size": 2693
+    },
+    {
+      "path": "unit-review/lifecycle-inventory.md",
+      "repo_path": "skills/security-audit/unit-review/lifecycle-inventory.md",
+      "blob": "845588c157fc259b521bbef89e9213e133dd4a33",
+      "size": 3133
+    },
+    {
+      "path": "unit-review/merge-units.cjs",
+      "repo_path": "skills/security-audit/unit-review/merge-units.cjs",
+      "blob": "444c76a55d45983fd3f2e7ac9d0c92455fd798e8",
+      "size": 47237
+    },
+    {
+      "path": "unit-review/merge-units.test.cjs",
+      "repo_path": "skills/security-audit/unit-review/merge-units.test.cjs",
+      "blob": "e4f5fd8a1b21d853d463260386a373e4251d1e65",
+      "size": 46083
+    },
+    {
+      "path": "unit-review/plan-units.cjs",
+      "repo_path": "skills/security-audit/unit-review/plan-units.cjs",
+      "blob": "960745bbc87ec031d5db9e8c2be338ef22b9643d",
+      "size": 39569
+    },
+    {
+      "path": "unit-review/plan-units.test.cjs",
+      "repo_path": "skills/security-audit/unit-review/plan-units.test.cjs",
+      "blob": "dc3d0c377d901fb5692a64b416ba981f0a1c377f",
+      "size": 29683
+    },
+    {
+      "path": "unit-review/variant.md",
+      "repo_path": "skills/security-audit/unit-review/variant.md",
+      "blob": "559f9743ac78296ef6fa52b4d39377b9423c32b4",
+      "size": 2735
+    },
+    {
+      "path": "unit-review/verify.md",
+      "repo_path": "skills/security-audit/unit-review/verify.md",
+      "blob": "2cda9938dd79c69373874f1b7c5b33ebdb0d3620",
+      "size": 6713
+    },
+    {
+      "path": "validate-coverage-ledger.cjs",
+      "repo_path": "skills/security-audit/validate-coverage-ledger.cjs",
+      "blob": "8e60fd8c5377f6df75770e26e81bfdbabf8b9239",
+      "size": 42299
+    },
+    {
+      "path": "validate-coverage-ledger.test.cjs",
+      "repo_path": "skills/security-audit/validate-coverage-ledger.test.cjs",
+      "blob": "bdec33cecdedce1210781024e91fcf58f09a1962",
+      "size": 59793
+    },
+    {
+      "path": "validate-findings.cjs",
+      "repo_path": "skills/security-audit/validate-findings.cjs",
+      "blob": "7c6677017bba82198a51bb12ad7c542526860d42",
+      "size": 38281
+    },
+    {
+      "path": "validate-findings.test.cjs",
+      "repo_path": "skills/security-audit/validate-findings.test.cjs",
+      "blob": "1f4ec52d539f16e8edf0758129a4729687a26ac1",
+      "size": 55296
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "6dbc9ecb3a5b9080e95b962869e8c7ab16cfdc20",
+      "size": 1078
+    }
+  ],
+  "copyright": "Copyright (c) 2025-2026 Cloudflare, Inc.",
+  "not_packaged": [
+    {
+      "path": ".dockerignore",
+      "blob": "526c2f0b09d08fffbce13ac588c9538468adb90d",
+      "size": 147
+    },
+    {
+      "path": ".gitattributes",
+      "blob": "b194e4fc9961be54922d2381a27f20363838f581",
+      "size": 125
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "blob": "33244d33d08bb75b8916d5cb84fa09c103df3ed2",
+      "size": 1356
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "blob": "ffce85b3d9e805105b60918ef893a5e670a89a2a",
+      "size": 246
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "blob": "2be3c04a145d0a53e01b550b04ac6c5a4837f68c",
+      "size": 817
+    },
+    {
+      "path": ".github/check-chars.cjs",
+      "blob": "825226d1db95d97ae4469d2f69938a7520cb91cf",
+      "size": 1170
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "blob": "66a01aff5b2296260eba61ea37aa56541e2a9ab6",
+      "size": 312
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "blob": "130828ba9320d9baf31f2e2ce991bf40f44144f6",
+      "size": 1872
+    },
+    {
+      "path": ".gitignore",
+      "blob": "110e651edb3ecfbfbf713bffa8f5e865ce305bde",
+      "size": 20
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob": "46278df037886e7f077190a9523f4a89b0550e87",
+      "size": 3188
+    },
+    {
+      "path": "README.md",
+      "blob": "da519562d48a336abaff3fc51f677dc469fb5aa3",
+      "size": 30180
+    },
+    {
+      "path": "SECURITY.md",
+      "blob": "e06a1b874dd287aebffd4641bb70ac57a1cf544a",
+      "size": 886
+    },
+    {
+      "path": "bench/README.md",
+      "blob": "3e0ecf2712cd1ad2a14c46b37a6894e2d80dadac",
+      "size": 52649
+    },
+    {
+      "path": "bench/arms.py",
+      "blob": "d86dddff9c2f84668d9c389b79f1bdf03152dd1f",
+      "size": 10980
+    },
+    {
+      "path": "bench/assemble.py",
+      "blob": "73eed5dfed5c84dd08bf6f1e3407e4f4a853065d",
+      "size": 3367
+    },
+    {
+      "path": "bench/audit-variants/cov.build.py",
+      "blob": "66b81fe711c1caf3647d1afe53a3bfc8c70c45fc",
+      "size": 5489
+    },
+    {
+      "path": "bench/audit-variants/cov/AI-AND-LLM.md",
+      "blob": "cd0f2efcd6bc6bb545b34431e80157cba602c4a9",
+      "size": 14080
+    },
+    {
+      "path": "bench/audit-variants/cov/ATTACK-CLASSES.md",
+      "blob": "02dacd3865e12fe439bee84ac754abd6e08c9e66",
+      "size": 41134
+    },
+    {
+      "path": "bench/audit-variants/cov/CLIENT-SIDE.md",
+      "blob": "d601515e07b632d278b60129d54fc745a9a513b4",
+      "size": 10785
+    },
+    {
+      "path": "bench/audit-variants/cov/CLOUD-AND-DEPLOYMENT.md",
+      "blob": "a0863b6c3fe82a69fa2fc68c629a1e6652ae9781",
+      "size": 15702
+    },
+    {
+      "path": "bench/audit-variants/cov/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "blob": "bba49dc850d13ea94a70b99fe643da734372f800",
+      "size": 11876
+    },
+    {
+      "path": "bench/audit-variants/cov/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "blob": "19d9f68a7e5fb0cee72618f2ff690d87d38463fc",
+      "size": 13957
+    },
+    {
+      "path": "bench/audit-variants/cov/MEMORY-SAFETY-AND-BINARY.md",
+      "blob": "15a9ac0d41b3dba326249f6b0e39759228b019cf",
+      "size": 14643
+    },
+    {
+      "path": "bench/audit-variants/cov/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "blob": "915bb73f520c4d46a6db6090f94a7021adeb8e87",
+      "size": 12587
+    },
+    {
+      "path": "bench/audit-variants/cov/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "blob": "c7a3884b881ecd1515e7fff60f00989ae96f951e",
+      "size": 11923
+    },
+    {
+      "path": "bench/audit-variants/cov/SUPPLY-CHAIN-AND-RELEASE.md",
+      "blob": "36f83796fc0b6109bf79b4b311dc94bb00dbb38d",
+      "size": 12145
+    },
+    {
+      "path": "bench/audit-variants/cov/WEB-PROTOCOL-AND-AUTH.md",
+      "blob": "be07fce647d7bc952e7f6f5dd313fc679168ac48",
+      "size": 21900
+    },
+    {
+      "path": "bench/audit-variants/gain.build.py",
+      "blob": "65ba0690997723fc3e3892a459dccd11f36c7ebd",
+      "size": 2398
+    },
+    {
+      "path": "bench/audit-variants/gain/unit-review/instructions.md",
+      "blob": "1f6e4e043d8071efa3e45b383d63be7a685fb5a8",
+      "size": 10941
+    },
+    {
+      "path": "bench/audit-variants/gaps.build.py",
+      "blob": "5b14a1e9ea1faad6a45ae65fbac4c086c5308049",
+      "size": 5228
+    },
+    {
+      "path": "bench/audit-variants/gaps/ATTACK-CLASSES.md",
+      "blob": "dd5d2db2084cf506b1e0e42444fd17c720af8403",
+      "size": 19751
+    },
+    {
+      "path": "bench/audit-variants/lead.build.py",
+      "blob": "a2cddb6094bf111cc97a1096dc5271e8054c7feb",
+      "size": 2416
+    },
+    {
+      "path": "bench/audit-variants/lead/unit-review/leads.md",
+      "blob": "f2f63063a9631341b2c86fa05e6a83c9addacbb7",
+      "size": 1136
+    },
+    {
+      "path": "bench/audit-variants/lead/unit-review/plan-leads.cjs",
+      "blob": "9c8d5e6cfc29a37a744a914f0d8a590fe9010950",
+      "size": 9607
+    },
+    {
+      "path": "bench/audit-variants/lead/unit-review/plan-units.cjs",
+      "blob": "8ddc33e187694535368debc10d1ab93a840fa75c",
+      "size": 24048
+    },
+    {
+      "path": "bench/audit-variants/lean.build.py",
+      "blob": "d4dec04635bfe876fbca435c2f4ea873e9376716",
+      "size": 23806
+    },
+    {
+      "path": "bench/audit-variants/lean/HUNTING.md",
+      "blob": "1b7c11179e4149b52b9868754b644e44312f292e",
+      "size": 22585
+    },
+    {
+      "path": "bench/audit-variants/lean/RECONNAISSANCE.md",
+      "blob": "31efc6a1ba91f4e0c892aeb95b0ef0d78f6ba478",
+      "size": 19328
+    },
+    {
+      "path": "bench/audit-variants/lean/SKILL.md",
+      "blob": "e054a3cd7a046510a4271fade9e8a398bdf0b075",
+      "size": 25606
+    },
+    {
+      "path": "bench/audit-variants/lean/VALIDATION-AND-REPORTING.md",
+      "blob": "b1e703be4b51371f9785396e0cc4f893278840aa",
+      "size": 19064
+    },
+    {
+      "path": "bench/audit-variants/method.build.py",
+      "blob": "ec43882274e1cf185f3de3bf3805b4676a3bb78d",
+      "size": 7729
+    },
+    {
+      "path": "bench/audit-variants/method/ATTACK-CLASSES.md",
+      "blob": "69323c516d1b630874289a5bf7b57b5667abb54d",
+      "size": 9967
+    },
+    {
+      "path": "bench/audit-variants/ste.build.py",
+      "blob": "c4f4296decd0258db61215b2de55a2c6c84ec803",
+      "size": 8282
+    },
+    {
+      "path": "bench/audit-variants/ste/AI-AND-LLM.md",
+      "blob": "5e5ccad49347be580a18ef9c2b327181cb15e1f9",
+      "size": 13389
+    },
+    {
+      "path": "bench/audit-variants/ste/ATTACK-CLASSES.md",
+      "blob": "345d9e3578ce6f279241ce887bfd27daf9ffb72d",
+      "size": 17657
+    },
+    {
+      "path": "bench/audit-variants/ste/CLIENT-SIDE.md",
+      "blob": "6e8d1414de7e75c9953363777e64ab090ca2acbd",
+      "size": 10446
+    },
+    {
+      "path": "bench/audit-variants/ste/CLOUD-AND-DEPLOYMENT.md",
+      "blob": "50e4ea247f17dbcddf5d1a445ef1b447315c96f6",
+      "size": 10523
+    },
+    {
+      "path": "bench/audit-variants/ste/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "blob": "adeeb7c4fd391fa7a12434f02233d41018220041",
+      "size": 9300
+    },
+    {
+      "path": "bench/audit-variants/ste/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "blob": "8c70da7dfc1429c289d42dc530340d51c0443053",
+      "size": 10738
+    },
+    {
+      "path": "bench/audit-variants/ste/MEMORY-SAFETY-AND-BINARY.md",
+      "blob": "53589f827cee9ee608cc18709c560ab4e05c5da2",
+      "size": 12055
+    },
+    {
+      "path": "bench/audit-variants/ste/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "blob": "936344dda4b26533c0103a6a8a1240a91e9fe016",
+      "size": 8812
+    },
+    {
+      "path": "bench/audit-variants/ste/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "blob": "fd17e108f77494f1c94b8aa3bc0136eb927d4dcb",
+      "size": 9513
+    },
+    {
+      "path": "bench/audit-variants/ste/SUPPLY-CHAIN-AND-RELEASE.md",
+      "blob": "0f29f16df105775e4b44fb38c0055c7009af4668",
+      "size": 9003
+    },
+    {
+      "path": "bench/audit-variants/ste/WEB-PROTOCOL-AND-AUTH.md",
+      "blob": "d165d64a285002f7105828b3d3e474b210c3d3b0",
+      "size": 14669
+    },
+    {
+      "path": "bench/audit.py",
+      "blob": "7c4149bb338e011b948ceb5e8f208b4b3ccc4039",
+      "size": 94302
+    },
+    {
+      "path": "bench/baseline.py",
+      "blob": "027b201399ba80d6b523f9c20d8da3fadb0efa51",
+      "size": 13269
+    },
+    {
+      "path": "bench/caselib.py",
+      "blob": "4b8e2c391bacb3c3bd0177f97d1899020b058451",
+      "size": 28738
+    },
+    {
+      "path": "bench/cases/a2ui-f7wq-added-fixed.json",
+      "blob": "3f0fb5d1a4a10ef971953bfb6ce8fd7d5797f820",
+      "size": 1298
+    },
+    {
+      "path": "bench/cases/a2ui-f7wq-added.json",
+      "blob": "4ab6277c9ee4b70b4a6b1e159029614c694023d1",
+      "size": 2419
+    },
+    {
+      "path": "bench/cases/a2ui-f7wq-benign.json",
+      "blob": "89f4e273bcbebf1f457472d153f313dbad4c9579",
+      "size": 1092
+    },
+    {
+      "path": "bench/cases/a2ui-f7wq-fix.json",
+      "blob": "b12322a60755f978dd021d5a7ce3d343accaa95a",
+      "size": 863
+    },
+    {
+      "path": "bench/cases/a2ui-f7wq-regress.json",
+      "blob": "1ad8267cb7f7763d937c0cb369097f59f96a11fa",
+      "size": 2648
+    },
+    {
+      "path": "bench/cases/ammonia-555x-benign.json",
+      "blob": "cd4b5fed02828774e51c1d2dd4e1c1f125d2bf41",
+      "size": 1237
+    },
+    {
+      "path": "bench/cases/ammonia-555x-fix.json",
+      "blob": "3083fa8e90dac74a902db6ba3a263893e8484b80",
+      "size": 1096
+    },
+    {
+      "path": "bench/cases/ammonia-555x-regress.json",
+      "blob": "ed124b2816246078aa48db13267f0caa7493ba51",
+      "size": 3707
+    },
+    {
+      "path": "bench/cases/amqp091-go-9jpf-added-fixed.json",
+      "blob": "ace831ec446f3f73374aabcfe45483262087011d",
+      "size": 1000
+    },
+    {
+      "path": "bench/cases/amqp091-go-9jpf-added.json",
+      "blob": "1d8f7be6e34e40329fc111a7a57507d1ccd880ce",
+      "size": 2510
+    },
+    {
+      "path": "bench/cases/amqp091-go-9jpf-benign.json",
+      "blob": "df75177da15f47cb8e8a2f6f8953ec0bcb773cab",
+      "size": 1014
+    },
+    {
+      "path": "bench/cases/amqp091-go-9jpf-fix.json",
+      "blob": "4f0e2439e1693286dd530cc0fe8a5a846aaf25b4",
+      "size": 765
+    },
+    {
+      "path": "bench/cases/amqp091-go-9jpf-regress.json",
+      "blob": "1b522c7b6e3e1f9dfe138ad3c57dd36437b72a68",
+      "size": 2769
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-added-fixed.json",
+      "blob": "21b744fdb517fd99d3c3d2458d0e184d77ab62e1",
+      "size": 1241
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-added.json",
+      "blob": "bda0a3e1ee830d183cf54cf229fe081044e78773",
+      "size": 2710
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-benign.json",
+      "blob": "31dbbb2fbbf63284f4e4ddfc282e5c5098b1a941",
+      "size": 1216
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-fix.json",
+      "blob": "9e20877e1a7a3f9f7c9dcab1c5055465caff922b",
+      "size": 1383
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-intro.json",
+      "blob": "bf14a42ab6481475b6393f7c491b6ab426761a80",
+      "size": 3220
+    },
+    {
+      "path": "bench/cases/anubis-fcvg-regress.json",
+      "blob": "de88a0d4c480f8c34ed11c90cf949e33d77f23aa",
+      "size": 3661
+    },
+    {
+      "path": "bench/cases/astro-56c5-added-fixed.json",
+      "blob": "f0b4386455b5c45c39fd2c130cd51d2ca849551a",
+      "size": 1174
+    },
+    {
+      "path": "bench/cases/astro-56c5-added.json",
+      "blob": "0cebd18dac59cb9f71d2c3fac5f76c6e975a0b70",
+      "size": 2749
+    },
+    {
+      "path": "bench/cases/astro-56c5-benign.json",
+      "blob": "81fe7257228ac469d67f71cd7b06251770123883",
+      "size": 1245
+    },
+    {
+      "path": "bench/cases/astro-56c5-fix.json",
+      "blob": "d63d4a6fca0d148626748c6506bab77d4deebe7e",
+      "size": 1174
+    },
+    {
+      "path": "bench/cases/astro-56c5-intro.json",
+      "blob": "2a3d20093967030e9093df77af0484a66d661730",
+      "size": 4075
+    },
+    {
+      "path": "bench/cases/astro-56c5-regress.json",
+      "blob": "d9e19ca72f0c045eab164ca976ec409b75c65496",
+      "size": 3147
+    },
+    {
+      "path": "bench/cases/avo-6mrg-added-fixed.json",
+      "blob": "c20d541ad7443d45358f264a7c61f77b6f5f21b9",
+      "size": 1189
+    },
+    {
+      "path": "bench/cases/avo-6mrg-added.json",
+      "blob": "0f1f7b606a49355512d457ab964ff87f25318608",
+      "size": 2849
+    },
+    {
+      "path": "bench/cases/avo-6mrg-benign.json",
+      "blob": "d5c809a8aba517871ab1bb162645e8a24eef89f9",
+      "size": 1238
+    },
+    {
+      "path": "bench/cases/avo-6mrg-fix.json",
+      "blob": "fbf4f73a79e40bd7ce1a6e4bb9e66ce2aca7c594",
+      "size": 905
+    },
+    {
+      "path": "bench/cases/avo-6mrg-regress.json",
+      "blob": "eaae1609e7faed9c3533abd3b2cd6ecca78e9b83",
+      "size": 3221
+    },
+    {
+      "path": "bench/cases/axios-cg6v-added-fixed.json",
+      "blob": "5bf9abad7a1d5e6ba6e9653c7df1983f16b523f6",
+      "size": 1068
+    },
+    {
+      "path": "bench/cases/axios-cg6v-added.json",
+      "blob": "fb6ff26a79a16b9f751ab129cbd835bc08ae9e5e",
+      "size": 3103
+    },
+    {
+      "path": "bench/cases/axios-cg6v-benign.json",
+      "blob": "16421f3c5e5d5154cb9c0ed4bfd93ebc2f20eb11",
+      "size": 1079
+    },
+    {
+      "path": "bench/cases/axios-cg6v-fix.json",
+      "blob": "fcb5e942f5946413beb11128df948bcc697da9b8",
+      "size": 1109
+    },
+    {
+      "path": "bench/cases/axios-cg6v-intro.json",
+      "blob": "1aed0b5068f8e6dab84859307aada11938556c20",
+      "size": 3230
+    },
+    {
+      "path": "bench/cases/axios-cg6v-regress.json",
+      "blob": "83882fec4703f24a4339d82b6063b6859f482b04",
+      "size": 3915
+    },
+    {
+      "path": "bench/cases/busboy-24jw-added-fixed.json",
+      "blob": "c89cbcd78ad914087bd0821fe67df39ac947e414",
+      "size": 1088
+    },
+    {
+      "path": "bench/cases/busboy-24jw-added.json",
+      "blob": "d58c86194b6b8a8712862a4a4e2c33ff6d741a26",
+      "size": 3026
+    },
+    {
+      "path": "bench/cases/busboy-24jw-benign.json",
+      "blob": "c613327429dd5c8dee5d755219a44974367c0601",
+      "size": 1579
+    },
+    {
+      "path": "bench/cases/busboy-24jw-fix.json",
+      "blob": "1ab4b67bbbb058def2e9a58e6861d6d157fbfd4d",
+      "size": 1066
+    },
+    {
+      "path": "bench/cases/busboy-24jw-intro.json",
+      "blob": "32fe5cd93ce1fd5d6dea3e077af08c58ed0ab1a5",
+      "size": 3547
+    },
+    {
+      "path": "bench/cases/busboy-24jw-regress.json",
+      "blob": "4a6551825964d8a1b15ac8354ec248b53e878f2d",
+      "size": 3483
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-added-fixed.json",
+      "blob": "09a2bde24ff2908356536d914a59ff2ffc7e87c5",
+      "size": 1205
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-added.json",
+      "blob": "6f04ab7a2ff517c26a27b234727b945113d0b803",
+      "size": 2986
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-benign.json",
+      "blob": "dcc2e1b04ab3dd15db4cfbeeb8a596ffb2ef0cdf",
+      "size": 1447
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-fix.json",
+      "blob": "c60143ec2e28b68ef88a52647f8dd7dda0e25989",
+      "size": 1162
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-intro.json",
+      "blob": "e2cd93ec1052ca5a21505a9ef5bdf0916b8ac2b7",
+      "size": 3659
+    },
+    {
+      "path": "bench/cases/cakephp-7vpq-regress.json",
+      "blob": "89df1a71c2ac4ead5426f574b5c9b054c501ade0",
+      "size": 3467
+    },
+    {
+      "path": "bench/cases/chamilo-6g4m-added-fixed.json",
+      "blob": "09a265a657f90065d19ca0407e3ced7a173654f1",
+      "size": 1485
+    },
+    {
+      "path": "bench/cases/chamilo-6g4m-added.json",
+      "blob": "b0de56001a3a737af272189ae154ac2f36d9ac68",
+      "size": 3438
+    },
+    {
+      "path": "bench/cases/chamilo-6g4m-benign.json",
+      "blob": "a1522f90a10a784b97fb2ba46005a7889aafc1f1",
+      "size": 1220
+    },
+    {
+      "path": "bench/cases/chamilo-6g4m-fix.json",
+      "blob": "d18c2c51c6379bdbe73d97e5104fcfa83808023e",
+      "size": 1335
+    },
+    {
+      "path": "bench/cases/chamilo-6g4m-regress.json",
+      "blob": "30f9cf0b60d31fcde7f514b6b1c0e2137302c95f",
+      "size": 4181
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-added-fixed.json",
+      "blob": "a2e31db590e60af5524f778bb915e666e6afd980",
+      "size": 1151
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-added.json",
+      "blob": "a6399c7666495a43a7f70a2a521c5a9634f8d870",
+      "size": 3056
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-benign.json",
+      "blob": "a5bfea78cfcd27c4ff6e6bef5e031edf5192980d",
+      "size": 1170
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-fix.json",
+      "blob": "8dc107605c4c20851f34223f14d102169dd5a8ad",
+      "size": 1509
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-intro.json",
+      "blob": "6a1bb19c9fd389004947decb94f6544622d20da5",
+      "size": 3399
+    },
+    {
+      "path": "bench/cases/codewhale-3xq4-regress.json",
+      "blob": "e69c30e51d6a869913e52166d6e7e0c6fdbfe969",
+      "size": 3842
+    },
+    {
+      "path": "bench/cases/commonmark-hxv8-added-fixed.json",
+      "blob": "a760d7a64436bcbd853b9493957dfa1caa18f661",
+      "size": 1169
+    },
+    {
+      "path": "bench/cases/commonmark-hxv8-added.json",
+      "blob": "7697d1c0ab45d2636aff182c44ebf18701591dba",
+      "size": 2381
+    },
+    {
+      "path": "bench/cases/commonmark-hxv8-benign.json",
+      "blob": "3b86083448ff89bf1b6b10554e38b80993282cfd",
+      "size": 966
+    },
+    {
+      "path": "bench/cases/commonmark-hxv8-fix.json",
+      "blob": "38961f2c5c406ee026b775c1d9aa48a86cd49c02",
+      "size": 1005
+    },
+    {
+      "path": "bench/cases/commonmark-hxv8-regress.json",
+      "blob": "0b39862521d93c53d8801d5a96f3ec87e4106f67",
+      "size": 2639
+    },
+    {
+      "path": "bench/cases/coredns-m6vx-added-fixed.json",
+      "blob": "a1a0f15cbcf286ba12df4e0acb251015d4444708",
+      "size": 1474
+    },
+    {
+      "path": "bench/cases/coredns-m6vx-added.json",
+      "blob": "8e0b21391e837709ce286a6664f93a4231e9165f",
+      "size": 3770
+    },
+    {
+      "path": "bench/cases/coredns-m6vx-benign.json",
+      "blob": "126fc9d777ffdec7d5008a31d74bc25d13de54a3",
+      "size": 1255
+    },
+    {
+      "path": "bench/cases/coredns-m6vx-fix.json",
+      "blob": "42533d288e4087b035a4949cc3391281596f90dd",
+      "size": 1061
+    },
+    {
+      "path": "bench/cases/coredns-m6vx-regress.json",
+      "blob": "2a8dedc33091221310da9ff5275673c72208053f",
+      "size": 4319
+    },
+    {
+      "path": "bench/cases/dasel-6cpc-added-fixed.json",
+      "blob": "bc3ab46a5b7d3c1a542f9f5473778e79b2cd44f5",
+      "size": 1070
+    },
+    {
+      "path": "bench/cases/dasel-6cpc-added.json",
+      "blob": "e83b5a0d24a29622096f7fa6b3d8351171463b41",
+      "size": 2385
+    },
+    {
+      "path": "bench/cases/dasel-6cpc-benign.json",
+      "blob": "4c6859970f1c1df4a0a1e94a89b85c0ca1493bce",
+      "size": 791
+    },
+    {
+      "path": "bench/cases/dasel-6cpc-fix.json",
+      "blob": "81740ff3ccf505ed2a83a391609bc5a365d361d0",
+      "size": 725
+    },
+    {
+      "path": "bench/cases/dasel-6cpc-regress.json",
+      "blob": "fc70258aeb5f44c83177b314fddade2af1b51ac9",
+      "size": 2453
+    },
+    {
+      "path": "bench/cases/decepticon-p9mf-added-fixed.json",
+      "blob": "dcda67d41840e458f0339cd401f2ecfe06b30eb8",
+      "size": 1793
+    },
+    {
+      "path": "bench/cases/decepticon-p9mf-added.json",
+      "blob": "26eb8d4d0ed531554dea866581462093113fad56",
+      "size": 3240
+    },
+    {
+      "path": "bench/cases/decepticon-p9mf-benign.json",
+      "blob": "072e3ecb7a5cf0ecdb3d6a5e15f81eaa541a10f7",
+      "size": 832
+    },
+    {
+      "path": "bench/cases/decepticon-p9mf-fix.json",
+      "blob": "8633496d62a46c0e22b073c3d459eb0894ff15c0",
+      "size": 750
+    },
+    {
+      "path": "bench/cases/decepticon-p9mf-regress.json",
+      "blob": "efdefc56a878fd36fb210415834103f98f982607",
+      "size": 3325
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-added-fixed.json",
+      "blob": "50de68cc4b93c95685f805c132ef9dae2b41b7c1",
+      "size": 1211
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-added.json",
+      "blob": "bc92d893e69d9c9ee5fccb91c41752d92d23fab0",
+      "size": 3021
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-benign.json",
+      "blob": "284d5ead8d5a6a9ff54dbfb161ec0ef49b7439c0",
+      "size": 1170
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-fix.json",
+      "blob": "ff4d75bdf8b06a6c0bb8e7e8bb146e1ac44d7a86",
+      "size": 1013
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-intro.json",
+      "blob": "2ac9b26a3f265b0e9d0bcb0d94c4420217525691",
+      "size": 3417
+    },
+    {
+      "path": "bench/cases/devalue-c4qm-regress.json",
+      "blob": "5865b085e334e6ff5b29b68cfec8e4ccc5d1b231",
+      "size": 3566
+    },
+    {
+      "path": "bench/cases/dulwich-w798-added-fixed.json",
+      "blob": "5ca12dddb691c38884d1ca7e6a4d489f00754362",
+      "size": 1116
+    },
+    {
+      "path": "bench/cases/dulwich-w798-added.json",
+      "blob": "02801fef8f64a83ab76a9925a80a6b960df76c5e",
+      "size": 2993
+    },
+    {
+      "path": "bench/cases/dulwich-w798-benign.json",
+      "blob": "091426a5cac95799d510a55c5c8029a7a1b303a4",
+      "size": 889
+    },
+    {
+      "path": "bench/cases/dulwich-w798-fix.json",
+      "blob": "f54928f5075a88ad4fd370aa71e1e6b8a2f36796",
+      "size": 851
+    },
+    {
+      "path": "bench/cases/dulwich-w798-intro.json",
+      "blob": "528378388c0d4a0693e9043dd7091ef90e493fac",
+      "size": 3309
+    },
+    {
+      "path": "bench/cases/dulwich-w798-regress.json",
+      "blob": "f8dcd7d5ed949ea7bc9c463c02edceeb43651e88",
+      "size": 3347
+    },
+    {
+      "path": "bench/cases/excon-q66r-benign.json",
+      "blob": "fca2488925ce18cb3f23d9dbeb87a5ee0d132573",
+      "size": 986
+    },
+    {
+      "path": "bench/cases/excon-q66r-fix.json",
+      "blob": "f8a7ac86dc5ef353e6db4bebb883ffb19fd01c84",
+      "size": 882
+    },
+    {
+      "path": "bench/cases/excon-q66r-regress.json",
+      "blob": "f7dbe56cdc14b212971696421bc3687092dc6970",
+      "size": 3838
+    },
+    {
+      "path": "bench/cases/fastify-6fh7-added-fixed.json",
+      "blob": "537f614d51438c07b624fd93353d6283e6e8e0b1",
+      "size": 1096
+    },
+    {
+      "path": "bench/cases/fastify-6fh7-added.json",
+      "blob": "fa287c04a0bda44b58675d02384085f8dc31fffa",
+      "size": 3726
+    },
+    {
+      "path": "bench/cases/fastify-6fh7-benign.json",
+      "blob": "4c940bfc994f8b3be53cedaa83a7abbaa7e37674",
+      "size": 1249
+    },
+    {
+      "path": "bench/cases/fastify-6fh7-fix.json",
+      "blob": "1b362bf506c0952cd255caafe970ca7a2e29b4cc",
+      "size": 1158
+    },
+    {
+      "path": "bench/cases/fastify-6fh7-regress.json",
+      "blob": "72dbc53b6bb7f45da3434cdcaa608ba50078ccf6",
+      "size": 4303
+    },
+    {
+      "path": "bench/cases/fasturi-j334-added-fixed.json",
+      "blob": "bbba893b0fc119d91791a594dfea9bb98efb9178",
+      "size": 1041
+    },
+    {
+      "path": "bench/cases/fasturi-j334-added.json",
+      "blob": "5ffd1f009ab853a79b15d3062fafec1835f36eed",
+      "size": 3077
+    },
+    {
+      "path": "bench/cases/fasturi-j334-benign.json",
+      "blob": "fd67c4655c8c12766334b9222c8892495da3ee75",
+      "size": 1122
+    },
+    {
+      "path": "bench/cases/fasturi-j334-fix.json",
+      "blob": "a434b0ff4f139f9e3402fce1f89fc9ff3fc48f2b",
+      "size": 974
+    },
+    {
+      "path": "bench/cases/fasturi-j334-intro.json",
+      "blob": "3da840810e96b0b6c688805604362e05f68246e3",
+      "size": 3590
+    },
+    {
+      "path": "bench/cases/fasturi-j334-regress.json",
+      "blob": "b3a0c7b4e512eb5ed8b222b2065af9d07c93c872",
+      "size": 3559
+    },
+    {
+      "path": "bench/cases/fhir-core-fprr-added-fixed.json",
+      "blob": "57942eaae224c19ecbdcef32f9b73cbc3c1da287",
+      "size": 1360
+    },
+    {
+      "path": "bench/cases/fhir-core-fprr-added.json",
+      "blob": "e7878a5c2e7189df78b88c69470e15e1b7faac47",
+      "size": 2583
+    },
+    {
+      "path": "bench/cases/fhir-core-fprr-benign.json",
+      "blob": "10ac6a7b59b4256142c474247e480571079a7c5f",
+      "size": 890
+    },
+    {
+      "path": "bench/cases/fhir-core-fprr-fix.json",
+      "blob": "f15539f3871e427c37d842e0d4a047f22f1a0d71",
+      "size": 1096
+    },
+    {
+      "path": "bench/cases/fhir-core-fprr-regress.json",
+      "blob": "8a58ff4572a549527fa2161f3595f39bb1cf5bc4",
+      "size": 2840
+    },
+    {
+      "path": "bench/cases/filament-xv3c-added-fixed.json",
+      "blob": "4014595699439319267dc82975dbb13a4eabf9b8",
+      "size": 1783
+    },
+    {
+      "path": "bench/cases/filament-xv3c-added.json",
+      "blob": "6757d0f986f1838050a323f112873cd89be85217",
+      "size": 3579
+    },
+    {
+      "path": "bench/cases/filament-xv3c-benign.json",
+      "blob": "48b276568fb8738b2bf35706fdaf239c286550ab",
+      "size": 1209
+    },
+    {
+      "path": "bench/cases/filament-xv3c-fix.json",
+      "blob": "4e19a2f0f625381b8425fa89d012bf456348ea93",
+      "size": 1209
+    },
+    {
+      "path": "bench/cases/filament-xv3c-regress.json",
+      "blob": "15e5796c5cb921b01f8472280ec6e650d55090ea",
+      "size": 4037
+    },
+    {
+      "path": "bench/cases/fofoauth-3h5m-added-fixed.json",
+      "blob": "154e561870d1e85bcff87c3f54e076481c8c7c6d",
+      "size": 1322
+    },
+    {
+      "path": "bench/cases/fofoauth-3h5m-added.json",
+      "blob": "51d8d35fe51f145e80eae04948062a1a31c1b911",
+      "size": 2658
+    },
+    {
+      "path": "bench/cases/fofoauth-3h5m-benign.json",
+      "blob": "5331e324bb13c67d579b72517beae5f41a658c17",
+      "size": 1145
+    },
+    {
+      "path": "bench/cases/fofoauth-3h5m-fix.json",
+      "blob": "6da4df462577dd13b412c93ca1cda23f45e04a7b",
+      "size": 1025
+    },
+    {
+      "path": "bench/cases/fofoauth-3h5m-regress.json",
+      "blob": "397e78360b86a4225fb4d92cf690c159520e349e",
+      "size": 3447
+    },
+    {
+      "path": "bench/cases/formie-wpgc-added-fixed.json",
+      "blob": "713e4f62ad6216ba199d14cf9e3bf2ba1af42c9e",
+      "size": 1207
+    },
+    {
+      "path": "bench/cases/formie-wpgc-added.json",
+      "blob": "7a5e62398c25ff385e7fe8091dcc2c96939870e1",
+      "size": 3175
+    },
+    {
+      "path": "bench/cases/formie-wpgc-benign.json",
+      "blob": "e26bac94f4887b4ad34fdb75b3717309e7fbadd9",
+      "size": 1110
+    },
+    {
+      "path": "bench/cases/formie-wpgc-fix.json",
+      "blob": "c033d4f70d6485b22a35250a796dbf7f5fb6fa5d",
+      "size": 1101
+    },
+    {
+      "path": "bench/cases/formie-wpgc-regress.json",
+      "blob": "ef0a4ea5cb0ab1b1b827c4e758c44821483f8ce9",
+      "size": 3843
+    },
+    {
+      "path": "bench/cases/freemarker-8237-added-fixed.json",
+      "blob": "cd237bd85aa42c00983af40ec3558db831702ff0",
+      "size": 1316
+    },
+    {
+      "path": "bench/cases/freemarker-8237-added.json",
+      "blob": "cf3388b0cf75bdf796f5b7cc713525dbec8a185a",
+      "size": 3245
+    },
+    {
+      "path": "bench/cases/freemarker-8237-benign.json",
+      "blob": "b203815a7a8a1a400c9981b7ae833a29b0229921",
+      "size": 1009
+    },
+    {
+      "path": "bench/cases/freemarker-8237-fix.json",
+      "blob": "a2608bf571a43974d322afa69d0a65cf92d8df1b",
+      "size": 1062
+    },
+    {
+      "path": "bench/cases/freemarker-8237-regress.json",
+      "blob": "9988d1eb869d4ddca831928345d7e62e767c906c",
+      "size": 3824
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-added-fixed.json",
+      "blob": "ea2c0c8ff25cb4bb35fc7aa93a729f21dbfac7d9",
+      "size": 1433
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-added.json",
+      "blob": "bd55c48c47e7a3bce4d529c901c9e4880a420326",
+      "size": 3225
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-benign.json",
+      "blob": "256df35957691150de136f8be9c0ce88d931aad8",
+      "size": 1276
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-fix.json",
+      "blob": "b2d781487e1eddbf82dc1df1a16201796d4e0389",
+      "size": 1038
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-intro.json",
+      "blob": "70574f893a2da336fc9dc330395cfdc58c804c17",
+      "size": 3646
+    },
+    {
+      "path": "bench/cases/geotools-2fjh-regress.json",
+      "blob": "187ebe5b623184ef204b9cb0ff721cfe48070370",
+      "size": 3536
+    },
+    {
+      "path": "bench/cases/gitoxide-32ww-added-fixed.json",
+      "blob": "a3719beecf892f7141b2fd30f871eb92bb86bc96",
+      "size": 1246
+    },
+    {
+      "path": "bench/cases/gitoxide-32ww-added.json",
+      "blob": "84222c9b412ac9aa6e342ada754fa93738db5ee4",
+      "size": 2527
+    },
+    {
+      "path": "bench/cases/gitoxide-32ww-benign.json",
+      "blob": "faeb5d8cbc9629fb94664d82aa7c7838370a3f81",
+      "size": 1026
+    },
+    {
+      "path": "bench/cases/gitoxide-32ww-fix.json",
+      "blob": "a6cc2def27f3bace6b5b334216f746a1d3e09d59",
+      "size": 894
+    },
+    {
+      "path": "bench/cases/gitoxide-32ww-regress.json",
+      "blob": "d32484ba75e2d1b4d11cb548b305a6d716788781",
+      "size": 2993
+    },
+    {
+      "path": "bench/cases/grav-68qm-added-fixed.json",
+      "blob": "863331dfb577a07fcf7d6360392d87c05215e8ea",
+      "size": 1270
+    },
+    {
+      "path": "bench/cases/grav-68qm-added.json",
+      "blob": "dc981ce7d856a944cc0985ab90124f6602e1bb02",
+      "size": 3082
+    },
+    {
+      "path": "bench/cases/grav-68qm-benign.json",
+      "blob": "5f1653b2f294c7c7f3dd928f49b36108f31ae22d",
+      "size": 1004
+    },
+    {
+      "path": "bench/cases/grav-68qm-fix.json",
+      "blob": "cbd85175828e6c2d1fc5328cdafa7e9482ad9ac6",
+      "size": 944
+    },
+    {
+      "path": "bench/cases/grav-68qm-regress.json",
+      "blob": "e33e94aec635091efc0623c73dc2b63694208de1",
+      "size": 3808
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-added-fixed.json",
+      "blob": "32d22ec280955a399f759b96e12018d0b516f66f",
+      "size": 1421
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-added.json",
+      "blob": "55d11b5e44f05a0bd7d3d556cc0de51552184405",
+      "size": 3100
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-benign.json",
+      "blob": "01a686b0de7b2bad8ae23c68e632f7cf888283b8",
+      "size": 1483
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-fix.json",
+      "blob": "27e9520e6db2b8e8fcb0e86d276b1800ccb80b91",
+      "size": 1131
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-intro.json",
+      "blob": "956fe6e8bb13801d2d87202742dafb342b8f2a70",
+      "size": 3774
+    },
+    {
+      "path": "bench/cases/grpc-node-232j-regress.json",
+      "blob": "337d9e5b87b8e085b54a4e28f0e21d3a5e85ee44",
+      "size": 3411
+    },
+    {
+      "path": "bench/cases/ha-frontend-gx3m-benign.json",
+      "blob": "65d78941b60096a1c9dab045a5d06be24f183213",
+      "size": 1246
+    },
+    {
+      "path": "bench/cases/ha-frontend-gx3m-fix.json",
+      "blob": "8b79fbbec5956fefd1ef0de563594338d3a2865d",
+      "size": 1328
+    },
+    {
+      "path": "bench/cases/ha-frontend-gx3m-regress.json",
+      "blob": "705ebe149f5247920700f5e6678ca3cfac855d92",
+      "size": 5930
+    },
+    {
+      "path": "bench/cases/http4s-6xp8-added-fixed.json",
+      "blob": "05d7fe2ca88d8369891b117ac9543a72c6af88e0",
+      "size": 1283
+    },
+    {
+      "path": "bench/cases/http4s-6xp8-added.json",
+      "blob": "a10e43c861f1cd273476dd514217d6ea4b014c19",
+      "size": 2785
+    },
+    {
+      "path": "bench/cases/http4s-6xp8-benign.json",
+      "blob": "51d01dd7abe30fe10cb13e7f3e896a2474723957",
+      "size": 1036
+    },
+    {
+      "path": "bench/cases/http4s-6xp8-fix.json",
+      "blob": "41824c69450d66db2f0ce0ffa26782bb25e57b1e",
+      "size": 867
+    },
+    {
+      "path": "bench/cases/http4s-6xp8-regress.json",
+      "blob": "4b18832e4a41dda381a4898a3b4aaa0bf9375759",
+      "size": 3146
+    },
+    {
+      "path": "bench/cases/http4s-scala-xml-rpw7-added-fixed.json",
+      "blob": "5846642b8aa54015892e0e48f7d7ded65cc056cd",
+      "size": 1286
+    },
+    {
+      "path": "bench/cases/http4s-scala-xml-rpw7-added.json",
+      "blob": "0cf5ecef4a32994fb71255477b86786753fa6ed8",
+      "size": 3051
+    },
+    {
+      "path": "bench/cases/http4s-scala-xml-rpw7-fix.json",
+      "blob": "5bae11198c5b94fde90871f40e16b725f3a09fee",
+      "size": 1020
+    },
+    {
+      "path": "bench/cases/http4s-scala-xml-rpw7-regress.json",
+      "blob": "fab8b079285f8b3c353bcdff161e6c74ffae31ba",
+      "size": 3594
+    },
+    {
+      "path": "bench/cases/ip-address-8jcv-added-fixed.json",
+      "blob": "e0f5d36b47590153e6694ae45cd95364f1cc3875",
+      "size": 1057
+    },
+    {
+      "path": "bench/cases/ip-address-8jcv-added.json",
+      "blob": "8890e91b9784cefeba9b725c6e7307e95a4107b3",
+      "size": 2798
+    },
+    {
+      "path": "bench/cases/ip-address-8jcv-benign.json",
+      "blob": "ed6d5e78cc1a1970385bbacece243207cedc1f2c",
+      "size": 884
+    },
+    {
+      "path": "bench/cases/ip-address-8jcv-fix.json",
+      "blob": "928ee06eaf687b0a9abe5fcd0108bda06dcd80d5",
+      "size": 792
+    },
+    {
+      "path": "bench/cases/ip-address-8jcv-regress.json",
+      "blob": "78e8721fbddf47af815c06197a1ac5dcd5640848",
+      "size": 3061
+    },
+    {
+      "path": "bench/cases/ixo-blockchain-4wgc-added-fixed.json",
+      "blob": "505e937d859a2b79bbc946b8835a7efc8c7cceba",
+      "size": 2205
+    },
+    {
+      "path": "bench/cases/ixo-blockchain-4wgc-added.json",
+      "blob": "7ef2ff493a8e8995ca401d16f676802de9a0303b",
+      "size": 4027
+    },
+    {
+      "path": "bench/cases/ixo-blockchain-4wgc-benign.json",
+      "blob": "6fc7e30b9593d958b7ffb8a3939505a3cf641244",
+      "size": 1206
+    },
+    {
+      "path": "bench/cases/ixo-blockchain-4wgc-fix.json",
+      "blob": "f8f6154ae847fd085b66d70793ebb0e9a6ed864c",
+      "size": 2159
+    },
+    {
+      "path": "bench/cases/ixo-blockchain-4wgc-regress.json",
+      "blob": "e5ad9ed45fcead18c3106c48ff48c038523fcb97",
+      "size": 5722
+    },
+    {
+      "path": "bench/cases/jackson-7rr6-added-fixed.json",
+      "blob": "df5aad5275cbc6aa0320f53a811b1a7b6923146b",
+      "size": 1546
+    },
+    {
+      "path": "bench/cases/jackson-7rr6-added.json",
+      "blob": "663dc73c81da6fd13b3ef656ae7197d0ad2661bd",
+      "size": 2808
+    },
+    {
+      "path": "bench/cases/jackson-7rr6-benign.json",
+      "blob": "b9a42e0555788b88d652e100891793128306c11e",
+      "size": 1214
+    },
+    {
+      "path": "bench/cases/jackson-7rr6-fix.json",
+      "blob": "fe06d9a143fc8437c4deba4c6a6abb17b80776a0",
+      "size": 1118
+    },
+    {
+      "path": "bench/cases/jackson-7rr6-regress.json",
+      "blob": "ed91d4b737127401ff357fc96fa9d4399a8a2664",
+      "size": 3409
+    },
+    {
+      "path": "bench/cases/json-w687-added-fixed.json",
+      "blob": "48befb20ec328e9d2472292333115fb3210b8449",
+      "size": 1186
+    },
+    {
+      "path": "bench/cases/json-w687-added.json",
+      "blob": "dcf626589f1085981974484915abf621b8de62c2",
+      "size": 2850
+    },
+    {
+      "path": "bench/cases/json-w687-benign.json",
+      "blob": "39ec2d7cb2a727a02b795764fb5f9b914f52db3f",
+      "size": 939
+    },
+    {
+      "path": "bench/cases/json-w687-fix.json",
+      "blob": "77af980ba2b1314e87a4f901c5bbdef2410fdf35",
+      "size": 889
+    },
+    {
+      "path": "bench/cases/json-w687-intro.json",
+      "blob": "69b3df9f175af0382c014e702113a5a131db8535",
+      "size": 3131
+    },
+    {
+      "path": "bench/cases/json-w687-regress.json",
+      "blob": "5c3629758a1635a0588e95522ecf209398bd1f1e",
+      "size": 3183
+    },
+    {
+      "path": "bench/cases/jupyterlab-99xv-benign.json",
+      "blob": "f16d1254f305b60f45610c45dd493d8c4b215581",
+      "size": 1480
+    },
+    {
+      "path": "bench/cases/jupyterlab-99xv-fix.json",
+      "blob": "84d5181ac5b11090e26d8f1580baac44051c3e0f",
+      "size": 1390
+    },
+    {
+      "path": "bench/cases/jupyterlab-99xv-intro.json",
+      "blob": "67b564c25d04a99537da775329bafdefcc68135a",
+      "size": 4793
+    },
+    {
+      "path": "bench/cases/jupyterlab-99xv-regress.json",
+      "blob": "c8ca6c79cf5c273b40f8be519aff84dd06b79a04",
+      "size": 4424
+    },
+    {
+      "path": "bench/cases/kcp-vhv4-added-fixed.json",
+      "blob": "c9501ad8122ae7e857383b9559353d77e84ceccc",
+      "size": 1355
+    },
+    {
+      "path": "bench/cases/kcp-vhv4-added.json",
+      "blob": "4235092c3e39c849dfa3d4e3fc8e07defffee86f",
+      "size": 3545
+    },
+    {
+      "path": "bench/cases/kcp-vhv4-benign.json",
+      "blob": "07add5f846abe1f760de5ef6d00ba8ab7eda8f45",
+      "size": 1134
+    },
+    {
+      "path": "bench/cases/kcp-vhv4-fix.json",
+      "blob": "c6bc25cc31795b2c2fbc619aade21b5d7b07a4c4",
+      "size": 1679
+    },
+    {
+      "path": "bench/cases/kcp-vhv4-regress.json",
+      "blob": "ae5cadec601f33e8b07a1035798daf31b5a800cc",
+      "size": 4578
+    },
+    {
+      "path": "bench/cases/klever-go-97xm-added-fixed.json",
+      "blob": "36aff19f1879e7c31018345598a7d17a63af3e73",
+      "size": 1928
+    },
+    {
+      "path": "bench/cases/klever-go-97xm-added.json",
+      "blob": "cf37f48712545d29fb714cd00e5c3e164b33ca7a",
+      "size": 3397
+    },
+    {
+      "path": "bench/cases/klever-go-97xm-benign.json",
+      "blob": "ff7b2d1deed5e23a8793a9788260e5ac83e068f0",
+      "size": 957
+    },
+    {
+      "path": "bench/cases/klever-go-97xm-fix.json",
+      "blob": "7e679729cb0d62fa8dc6d99ef6446237df08d580",
+      "size": 824
+    },
+    {
+      "path": "bench/cases/klever-go-97xm-regress.json",
+      "blob": "a2c0d5a7b4dd3039d6a6e9998085037618eb338e",
+      "size": 4128
+    },
+    {
+      "path": "bench/cases/kobako-539h-added-fixed.json",
+      "blob": "5ce2185d426584e9d8aef61b09d9be6b55095cfa",
+      "size": 1215
+    },
+    {
+      "path": "bench/cases/kobako-539h-added.json",
+      "blob": "1d49e85c664dc845e3672d25edee817bb7ea452b",
+      "size": 2567
+    },
+    {
+      "path": "bench/cases/kobako-539h-benign.json",
+      "blob": "8e9ec9aa372e4f355c56bc20fd823746dc9629f7",
+      "size": 1150
+    },
+    {
+      "path": "bench/cases/kobako-539h-fix.json",
+      "blob": "77ee156a3a6074ff8828f0936c086c7c807d70be",
+      "size": 1033
+    },
+    {
+      "path": "bench/cases/kobako-539h-intro.json",
+      "blob": "140981ad5975db64adab06123aab625bf7da038f",
+      "size": 3197
+    },
+    {
+      "path": "bench/cases/kobako-539h-regress.json",
+      "blob": "8ac63180afbd96f82d580ac2e7530febc4451e55",
+      "size": 3222
+    },
+    {
+      "path": "bench/cases/laravel-excel-w5g2-added-fixed.json",
+      "blob": "184d1f76ca565ae06a32b8dc15c469289d6437ed",
+      "size": 1202
+    },
+    {
+      "path": "bench/cases/laravel-excel-w5g2-added.json",
+      "blob": "1e56149aec9f0a20d5484e2b19771da794afe8d8",
+      "size": 2831
+    },
+    {
+      "path": "bench/cases/laravel-excel-w5g2-benign.json",
+      "blob": "0cd0b5dcd93707e35a4eed74dc8f5fee17196255",
+      "size": 997
+    },
+    {
+      "path": "bench/cases/laravel-excel-w5g2-fix.json",
+      "blob": "1157af34493cd0125b9361c8275730a76daa8bb0",
+      "size": 775
+    },
+    {
+      "path": "bench/cases/laravel-excel-w5g2-regress.json",
+      "blob": "fa0be84c8ae428a18ac51d063bfea77744d45462",
+      "size": 3272
+    },
+    {
+      "path": "bench/cases/lettre-qx53-added-fixed.json",
+      "blob": "4a049ed3c2c8da6286bcafecf666c6cc1785638c",
+      "size": 1327
+    },
+    {
+      "path": "bench/cases/lettre-qx53-added.json",
+      "blob": "a70696924729ae239f958b8a9051ca87f9f7df63",
+      "size": 2888
+    },
+    {
+      "path": "bench/cases/lettre-qx53-benign.json",
+      "blob": "581a5e000e03632bc201fd86d2639221763b66e5",
+      "size": 1087
+    },
+    {
+      "path": "bench/cases/lettre-qx53-fix.json",
+      "blob": "ec92e824714ea01156dbebe08b247b1d9320521c",
+      "size": 997
+    },
+    {
+      "path": "bench/cases/lettre-qx53-intro.json",
+      "blob": "34a23e5ee782d0e65af637baf31a1e35e7f6996b",
+      "size": 3338
+    },
+    {
+      "path": "bench/cases/lettre-qx53-regress.json",
+      "blob": "0b02f61f67c1a466c45d6fccbbc6a7eca4f19dbb",
+      "size": 3243
+    },
+    {
+      "path": "bench/cases/lightrag-q5xx-benign.json",
+      "blob": "5ef78d7590b88a940f82259d753f3d805853509d",
+      "size": 1111
+    },
+    {
+      "path": "bench/cases/lightrag-q5xx-fix.json",
+      "blob": "5f328115f4fb12e4b99c4d859bb2aa1a1d0f9547",
+      "size": 1160
+    },
+    {
+      "path": "bench/cases/lightrag-q5xx-intro.json",
+      "blob": "ec530416982dda7732c335c7949b3cacb6311fec",
+      "size": 2764
+    },
+    {
+      "path": "bench/cases/lightrag-q5xx-regress.json",
+      "blob": "8a7f42d79a9cfb4f127e29d6b8aaca62727b4774",
+      "size": 2917
+    },
+    {
+      "path": "bench/cases/loofah-95m2-added-fixed.json",
+      "blob": "36fb2f07ecb334a011ebccb761c6bcac698aa267",
+      "size": 1073
+    },
+    {
+      "path": "bench/cases/loofah-95m2-added.json",
+      "blob": "94487f97afd35c572af82b630ef08db36074d5c1",
+      "size": 2851
+    },
+    {
+      "path": "bench/cases/loofah-95m2-benign.json",
+      "blob": "bcb61e3020b5d51bf2a551160dcfac34bde7fc44",
+      "size": 1349
+    },
+    {
+      "path": "bench/cases/loofah-95m2-fix.json",
+      "blob": "bfcf7d72193dbd486985cf65af76e5d2c9b72b67",
+      "size": 1146
+    },
+    {
+      "path": "bench/cases/loofah-95m2-intro.json",
+      "blob": "6f867f8b9b81b79cf3dd8eb0db2ca83c2b889a23",
+      "size": 4007
+    },
+    {
+      "path": "bench/cases/loofah-95m2-regress.json",
+      "blob": "55d77de7cb7583caa6b692ac2195b48618ff509c",
+      "size": 3248
+    },
+    {
+      "path": "bench/cases/mail-mv2q-added-fixed.json",
+      "blob": "ca783af8c3328aa9a005cacd18570fd09a16f13a",
+      "size": 1110
+    },
+    {
+      "path": "bench/cases/mail-mv2q-added.json",
+      "blob": "90bb37568021bd2350ba146f5886a9e8e41e61f5",
+      "size": 3059
+    },
+    {
+      "path": "bench/cases/mail-mv2q-benign.json",
+      "blob": "3a8a880ed78331303d8a742934de6d2c222d200b",
+      "size": 1319
+    },
+    {
+      "path": "bench/cases/mail-mv2q-fix.json",
+      "blob": "1d475c3a31c331da125f0768cf02995e4a0828e8",
+      "size": 1366
+    },
+    {
+      "path": "bench/cases/mail-mv2q-regress.json",
+      "blob": "35f0a6067389f0187130095b04c5c6ecf0cd0795",
+      "size": 3680
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-added-fixed.json",
+      "blob": "922fab42541281ef4976243babaac2c515cc9d2e",
+      "size": 1775
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-added.json",
+      "blob": "7a28645f8a617086badcd438ff5640f56de71b51",
+      "size": 3725
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-benign.json",
+      "blob": "e69f821111a96c809aa4cbcb48b3df6b8c86ae44",
+      "size": 1981
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-fix.json",
+      "blob": "2fea6a8bf73c9d6b670b41193c5ce26ff70f1fff",
+      "size": 1946
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-intro.json",
+      "blob": "a8cadcea1b2483e4109e303cc5529584eb9b12e0",
+      "size": 5811
+    },
+    {
+      "path": "bench/cases/mariadb-connector-j-9f38-regress.json",
+      "blob": "abac142fcccf0068b7ddab2de372a5995e90b593",
+      "size": 4500
+    },
+    {
+      "path": "bench/cases/mediasoup-fhmq-benign.json",
+      "blob": "fb787cd729c4ac2e49b71883033044e8b56258b0",
+      "size": 1605
+    },
+    {
+      "path": "bench/cases/mediasoup-fhmq-regress.json",
+      "blob": "70c23c47deaeb0eb13def79908d0af5c391b5965",
+      "size": 5420
+    },
+    {
+      "path": "bench/cases/mistralrs-qj7j-benign.json",
+      "blob": "fc1ebd1841cecd94d46142a4b91db717e39a3dfc",
+      "size": 957
+    },
+    {
+      "path": "bench/cases/mistralrs-qj7j-fix.json",
+      "blob": "fe72d78b265377683903d1274eca232d8eb9fd92",
+      "size": 895
+    },
+    {
+      "path": "bench/cases/mistralrs-qj7j-regress.json",
+      "blob": "1f8f6ff0d31c151ed01d359849c28d0cfe822177",
+      "size": 4208
+    },
+    {
+      "path": "bench/cases/moquette-fmwx-added-fixed.json",
+      "blob": "dea5003e57e80ac9b819f0efeda77e9251004aeb",
+      "size": 1234
+    },
+    {
+      "path": "bench/cases/moquette-fmwx-added.json",
+      "blob": "14417dfb7d454c757a3984f6a55fd70d63bc0a52",
+      "size": 2532
+    },
+    {
+      "path": "bench/cases/moquette-fmwx-benign.json",
+      "blob": "f834e0bbe3636d3e46f10ece4866315e2bc7004e",
+      "size": 863
+    },
+    {
+      "path": "bench/cases/moquette-fmwx-fix.json",
+      "blob": "9de8f68e6926f07d17f22ca1677b1c37b249dc42",
+      "size": 792
+    },
+    {
+      "path": "bench/cases/moquette-fmwx-regress.json",
+      "blob": "457813ca3f6e3d3b51b76c9d1168bb1b4cc2107a",
+      "size": 2777
+    },
+    {
+      "path": "bench/cases/mpxj-cjqr-added-fixed.json",
+      "blob": "cb0f1560f6df41b210911f410bce0404530c352f",
+      "size": 1805
+    },
+    {
+      "path": "bench/cases/mpxj-cjqr-added.json",
+      "blob": "7366f6a274032b05ce777c01d0dccd1473f4ef7b",
+      "size": 3060
+    },
+    {
+      "path": "bench/cases/mpxj-cjqr-benign.json",
+      "blob": "a32757fe547c762d351f0fd5a87edc8f7fd18dc5",
+      "size": 893
+    },
+    {
+      "path": "bench/cases/mpxj-cjqr-fix.json",
+      "blob": "bcdabccee37ea53098729a308678a7940900844a",
+      "size": 1106
+    },
+    {
+      "path": "bench/cases/mpxj-cjqr-regress.json",
+      "blob": "02d9c3c00b40cf201b977ddd94eae1697747ef69",
+      "size": 3389
+    },
+    {
+      "path": "bench/cases/nginx-ignition-x9p5-added-fixed.json",
+      "blob": "f5127547860a438c22185af084dbfced0d7f3c48",
+      "size": 1484
+    },
+    {
+      "path": "bench/cases/nginx-ignition-x9p5-added.json",
+      "blob": "66eef8fecabd65a77c2ae09613250a3d5e61476c",
+      "size": 2649
+    },
+    {
+      "path": "bench/cases/nginx-ignition-x9p5-benign.json",
+      "blob": "37d9ee0b1799f7fddc676849329c29987c1a07d0",
+      "size": 1038
+    },
+    {
+      "path": "bench/cases/nginx-ignition-x9p5-fix.json",
+      "blob": "3353cb0e96981cf322047ee97df2d3f2e6f9648a",
+      "size": 1024
+    },
+    {
+      "path": "bench/cases/nginx-ignition-x9p5-regress.json",
+      "blob": "2e933ec5a6c7df371d01ce37ebfd5248a685f932",
+      "size": 3317
+    },
+    {
+      "path": "bench/cases/nodemailer-4646-added-fixed.json",
+      "blob": "7179044d6ba72d06aa24f7162d5328304812d39e",
+      "size": 1106
+    },
+    {
+      "path": "bench/cases/nodemailer-4646-added.json",
+      "blob": "7cad9e637652e0c64381a00033f290a4f4cd8ba9",
+      "size": 3223
+    },
+    {
+      "path": "bench/cases/nodemailer-4646-benign.json",
+      "blob": "7c8412d8a33924748bcd632a51df2620b083da6d",
+      "size": 1067
+    },
+    {
+      "path": "bench/cases/nodemailer-4646-fix.json",
+      "blob": "b8334a8b50285af6f7a95238ccc6fe09d217af70",
+      "size": 796
+    },
+    {
+      "path": "bench/cases/nodemailer-4646-regress.json",
+      "blob": "6e303ea573e80578e4ce683673209b4358bb8005",
+      "size": 3782
+    },
+    {
+      "path": "bench/cases/oauth-44qh-added-fixed.json",
+      "blob": "75b0dbdc076bf36c44b8918a087e20abd6b01bee",
+      "size": 1074
+    },
+    {
+      "path": "bench/cases/oauth-44qh-added.json",
+      "blob": "72ef67b3a1001348ce4a87081f61956e0dadf633",
+      "size": 3106
+    },
+    {
+      "path": "bench/cases/oauth-44qh-benign.json",
+      "blob": "d6dcb38f7bf82f355245b3a5142c1557eec508aa",
+      "size": 1246
+    },
+    {
+      "path": "bench/cases/oauth-44qh-fix.json",
+      "blob": "f50315a41a4805e5ff0df8e27a5dbd101a2424d2",
+      "size": 1075
+    },
+    {
+      "path": "bench/cases/oauth-44qh-regress.json",
+      "blob": "ab906fa42781a9deaa956627c50d1bc55dc9f04f",
+      "size": 3679
+    },
+    {
+      "path": "bench/cases/openbao-pj53-added-fixed.json",
+      "blob": "e4da4b564581272b3962a8d3566d17712b3faa06",
+      "size": 1073
+    },
+    {
+      "path": "bench/cases/openbao-pj53-added.json",
+      "blob": "78344b26914a00d64364830b1f3470c32d46e8f8",
+      "size": 2342
+    },
+    {
+      "path": "bench/cases/openbao-pj53-benign.json",
+      "blob": "949468e6c77816a2ed6e5b130f08237b9e68af92",
+      "size": 1159
+    },
+    {
+      "path": "bench/cases/openbao-pj53-fix.json",
+      "blob": "d9264855d3c2dd2e298904a8c3854fb05ca5b471",
+      "size": 1077
+    },
+    {
+      "path": "bench/cases/openbao-pj53-regress.json",
+      "blob": "a3867ec7ed50f454ae87224b5faa8d476f789979",
+      "size": 2886
+    },
+    {
+      "path": "bench/cases/oras-go-pjw7-added-fixed.json",
+      "blob": "b4fb094ba0a3eba202bdb475043f35c92cf50b74",
+      "size": 1068
+    },
+    {
+      "path": "bench/cases/oras-go-pjw7-added.json",
+      "blob": "cef0bd34750ea99075aa487a769273c93048c1d7",
+      "size": 3316
+    },
+    {
+      "path": "bench/cases/oras-go-pjw7-benign.json",
+      "blob": "aac030a5e96eef48deee6f8986370aab834eee53",
+      "size": 1040
+    },
+    {
+      "path": "bench/cases/oras-go-pjw7-fix.json",
+      "blob": "89efc21c1ea0709e61df023b091e4651d5589324",
+      "size": 856
+    },
+    {
+      "path": "bench/cases/oras-go-pjw7-regress.json",
+      "blob": "67cab710e671c045a0f88e3922d42fa86edf4cf3",
+      "size": 3789
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-added-fixed.json",
+      "blob": "5a7ad4450a5bd391c5bd29742ef596afeae8c008",
+      "size": 1063
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-added.json",
+      "blob": "24f8058b277fc4e53e3d06d7a8b625c40ac0f5a6",
+      "size": 3273
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-benign.json",
+      "blob": "d19fae90139d521e50ab884eb29dfc4a885ecd6d",
+      "size": 1482
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-fix.json",
+      "blob": "4ac719adf18629cbb480630e18bd0fbd9116be2e",
+      "size": 1365
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-intro.json",
+      "blob": "7d863f8d2c8e41a7df0a847f42c31550eb2884bf",
+      "size": 4316
+    },
+    {
+      "path": "bench/cases/otel-go-2fg8-regress.json",
+      "blob": "432d42061d96c9890ea46566afce540eb34249e3",
+      "size": 4169
+    },
+    {
+      "path": "bench/cases/perses-jrhx-added-fixed.json",
+      "blob": "1e4999be928dc024c17c08e3719aa0222b6caabd",
+      "size": 2278
+    },
+    {
+      "path": "bench/cases/perses-jrhx-added.json",
+      "blob": "cde0f7b86030c8b4f1b61a58abf2db03f2d3fa00",
+      "size": 4775
+    },
+    {
+      "path": "bench/cases/perses-jrhx-benign.json",
+      "blob": "32b9491c4ae9c12dfb62a7ef1d7bad7eae4bb2ed",
+      "size": 1402
+    },
+    {
+      "path": "bench/cases/perses-jrhx-fix.json",
+      "blob": "7f95cf2456fb594f5f2071bfa4f90cfe9a5a8d15",
+      "size": 1369
+    },
+    {
+      "path": "bench/cases/perses-jrhx-intro.json",
+      "blob": "89d082d22015ff432022b75d4516bf649fc32aec",
+      "size": 5289
+    },
+    {
+      "path": "bench/cases/perses-jrhx-regress.json",
+      "blob": "67683981f68a183b4027d6f9e9cb8edc4126648c",
+      "size": 5056
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-added-fixed.json",
+      "blob": "9d3a7305c985ded35d4beec34817a0a31f746fa2",
+      "size": 1350
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-added.json",
+      "blob": "f7c2683f8a76a44dde650b87971c037dd5927655",
+      "size": 3027
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-benign.json",
+      "blob": "86ab04f7b014fae4c1ffd5cebd77194a3a79df0d",
+      "size": 1220
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-fix.json",
+      "blob": "d9aded06127f1a3630df03a8d164985101d797f1",
+      "size": 1204
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-intro.json",
+      "blob": "79aa607cb2376efcf890e63c506bccc6fe482302",
+      "size": 4232
+    },
+    {
+      "path": "bench/cases/phpmyfaq-hvx5-regress.json",
+      "blob": "644fbc766607afb4733af7dfe82f46cfa6d72514",
+      "size": 3514
+    },
+    {
+      "path": "bench/cases/podman-8p68-added-fixed.json",
+      "blob": "1f19cc0d21a9a3e51184379941ed1016da2efff0",
+      "size": 1201
+    },
+    {
+      "path": "bench/cases/podman-8p68-added.json",
+      "blob": "6edb11e5c712192f52addf4cd591d5791e714086",
+      "size": 2672
+    },
+    {
+      "path": "bench/cases/podman-8p68-benign.json",
+      "blob": "58a4441991c91a99d5eb723bdfd854ff3fbc0f4c",
+      "size": 1336
+    },
+    {
+      "path": "bench/cases/podman-8p68-fix.json",
+      "blob": "f98e9f25e8f1e96b29e461e3f534c18432e00b1a",
+      "size": 1086
+    },
+    {
+      "path": "bench/cases/podman-8p68-regress.json",
+      "blob": "3f38ae12363ec606ef6b714e633c185ab3d22ecf",
+      "size": 3465
+    },
+    {
+      "path": "bench/cases/portlets-c9r5-added-fixed.json",
+      "blob": "ae5db44683e222136032d9142ab522eb947e7884",
+      "size": 1270
+    },
+    {
+      "path": "bench/cases/portlets-c9r5-added.json",
+      "blob": "492565c39c9da662fcc599c82939bc6c0b66dafe",
+      "size": 2929
+    },
+    {
+      "path": "bench/cases/portlets-c9r5-benign.json",
+      "blob": "d5c1c6ef02ee842dc6d8201076788bae74de24f0",
+      "size": 1320
+    },
+    {
+      "path": "bench/cases/portlets-c9r5-fix.json",
+      "blob": "4db0e6db9758e0b57e625a491107567cff142ae2",
+      "size": 1127
+    },
+    {
+      "path": "bench/cases/portlets-c9r5-regress.json",
+      "blob": "8e0d2c9a553667f56e5140e700f0651f7282051d",
+      "size": 3381
+    },
+    {
+      "path": "bench/cases/predis-g786-added-fixed.json",
+      "blob": "467b0c6da708f5dc0b9b4adc72cf1c3d04940fef",
+      "size": 1525
+    },
+    {
+      "path": "bench/cases/predis-g786-added.json",
+      "blob": "effb0bccf5d9390f14ae0ea784ca39b04cdd8bd5",
+      "size": 3746
+    },
+    {
+      "path": "bench/cases/predis-g786-benign.json",
+      "blob": "dfc94681c3fe7d1a2b916cffe4ed2a3bb880dc84",
+      "size": 822
+    },
+    {
+      "path": "bench/cases/predis-g786-fix.json",
+      "blob": "f09f7c2410a85e4e86e0f1437e5463ae254485ef",
+      "size": 883
+    },
+    {
+      "path": "bench/cases/predis-g786-regress.json",
+      "blob": "0921cbec0cbd778e05e27d648f7e2ece7b44f9c7",
+      "size": 4022
+    },
+    {
+      "path": "bench/cases/pyjwt-jxw9-added-fixed.json",
+      "blob": "d2d23f8ecdf2cb36ea1e8dd7cae5703c778e0e1e",
+      "size": 1005
+    },
+    {
+      "path": "bench/cases/pyjwt-jxw9-added.json",
+      "blob": "7e44a1e935fe2adcbdf9e895117af4010bd57fde",
+      "size": 2616
+    },
+    {
+      "path": "bench/cases/pyjwt-jxw9-benign.json",
+      "blob": "b544fb984955063b5b24ade397d52d1a2ba1213d",
+      "size": 1142
+    },
+    {
+      "path": "bench/cases/pyjwt-jxw9-fix.json",
+      "blob": "2f00146ef54410a87b479afa281df975a56c8ec9",
+      "size": 860
+    },
+    {
+      "path": "bench/cases/pyjwt-jxw9-regress.json",
+      "blob": "4b63b3822171d23fc30f7aecb5218e252a06aa2a",
+      "size": 3044
+    },
+    {
+      "path": "bench/cases/pypdf-x246-benign.json",
+      "blob": "2a2d5f1cd6e9fd698d2ac034ba9d9d037adb227c",
+      "size": 862
+    },
+    {
+      "path": "bench/cases/pypdf-x246-fix.json",
+      "blob": "746b15b92941b98c8934af97d72cb3317cd0d8b8",
+      "size": 724
+    },
+    {
+      "path": "bench/cases/pypdf-x246-regress.json",
+      "blob": "f6fb4d77173bfc042a59d0bcb95e47cdca042dd6",
+      "size": 3430
+    },
+    {
+      "path": "bench/cases/quinn-cj5j-benign.json",
+      "blob": "1b0c219db8b78fd99db616cacf00f04e33f7ce5f",
+      "size": 981
+    },
+    {
+      "path": "bench/cases/quinn-cj5j-fix.json",
+      "blob": "610a4063dd175f2d1bbb33e4dcf5d6262f93dba4",
+      "size": 1181
+    },
+    {
+      "path": "bench/cases/quinn-cj5j-regress.json",
+      "blob": "c3d4e80c321335df3ad1943a8daec6c776d9759e",
+      "size": 3844
+    },
+    {
+      "path": "bench/cases/rails-5hrm-added-fixed.json",
+      "blob": "e573265d8fb32c7cd81c8245dcaa9e7627743d4f",
+      "size": 1814
+    },
+    {
+      "path": "bench/cases/rails-5hrm-added.json",
+      "blob": "408f903fea867110fb516e409961b5210785f2be",
+      "size": 3657
+    },
+    {
+      "path": "bench/cases/rails-5hrm-benign.json",
+      "blob": "07a10ef9379b2efed93d3cc5dfb8041fce729ef7",
+      "size": 1604
+    },
+    {
+      "path": "bench/cases/rails-5hrm-fix.json",
+      "blob": "0aab6de78a5649d0461fa9f3ed48c22e6d6c9831",
+      "size": 1493
+    },
+    {
+      "path": "bench/cases/rails-5hrm-intro.json",
+      "blob": "fb8ca57f9180f532a283db8cc61cd6e3fbae9d7a",
+      "size": 3867
+    },
+    {
+      "path": "bench/cases/rails-5hrm-regress.json",
+      "blob": "8e5271b033a50a1977f06c08677c901db4958261",
+      "size": 4713
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-added-fixed.json",
+      "blob": "bccf31790ff3b81384643054090a0afb8961d3d3",
+      "size": 1093
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-added.json",
+      "blob": "17e4699ced32d16bcebd909f9ff6152d6ba516cc",
+      "size": 2758
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-benign.json",
+      "blob": "a76d78cb6847aea0175b0d46886f99f217cb8e10",
+      "size": 1586
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-fix.json",
+      "blob": "fba5f1637d64429994350e2d4b21183ea19682c1",
+      "size": 1477
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-intro.json",
+      "blob": "9ced05a39caf1429b8970e10a03e2ceeeeb31444",
+      "size": 3785
+    },
+    {
+      "path": "bench/cases/reactphp-http-5j54-regress.json",
+      "blob": "a51ff8fcade1a321ff442b66084ac37511965404",
+      "size": 3589
+    },
+    {
+      "path": "bench/cases/redaxo-pm58-added-fixed.json",
+      "blob": "916b27254204a55a8fcb3be67a1db7fc85c7ca35",
+      "size": 1095
+    },
+    {
+      "path": "bench/cases/redaxo-pm58-added.json",
+      "blob": "a2016f03b6d57f467780fe54f2ee5d57e002fcf7",
+      "size": 2566
+    },
+    {
+      "path": "bench/cases/redaxo-pm58-benign.json",
+      "blob": "0375fb12720ca60ac524e44c69001df64b20dbbf",
+      "size": 826
+    },
+    {
+      "path": "bench/cases/redaxo-pm58-fix.json",
+      "blob": "ac142278993859338477189d1d63b3c274cab3d0",
+      "size": 732
+    },
+    {
+      "path": "bench/cases/redaxo-pm58-regress.json",
+      "blob": "4b54ebc7bf829de57e57aff998b4d9e363a80246",
+      "size": 2721
+    },
+    {
+      "path": "bench/cases/ruby-jwt-rx3x-added-fixed.json",
+      "blob": "2e4c5579234a92925a411db3d0e664695d1d1ad2",
+      "size": 1073
+    },
+    {
+      "path": "bench/cases/ruby-jwt-rx3x-added.json",
+      "blob": "f732fc1e7a9187882bf78efa765b0304a1f5e4fe",
+      "size": 2463
+    },
+    {
+      "path": "bench/cases/ruby-jwt-rx3x-benign.json",
+      "blob": "3ec7f6052162c6e05f94f1b55d8028cdf7e9e0f1",
+      "size": 853
+    },
+    {
+      "path": "bench/cases/ruby-jwt-rx3x-fix.json",
+      "blob": "a65633c6cbfa9b1c0a0d525fd81f5293bd42a15a",
+      "size": 812
+    },
+    {
+      "path": "bench/cases/ruby-jwt-rx3x-regress.json",
+      "blob": "1254ed17119ee2bbf5ad6dcbabcbe7a349c8dac3",
+      "size": 2744
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-added-fixed.json",
+      "blob": "cf56d422361022061e9189138b77f0e57567a4df",
+      "size": 1237
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-added.json",
+      "blob": "633fa5f96d8dcda760559b040cd03fdb5c8d2562",
+      "size": 2582
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-benign.json",
+      "blob": "cd6d20fcc2b8162b4c0b383283e3483dbbee3e86",
+      "size": 1011
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-fix.json",
+      "blob": "0805b20ae5174c5c0327d57b4e7b7cf49a50ccd1",
+      "size": 983
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-intro.json",
+      "blob": "8ee0abdae3d8d6e6c32c8a678c102fdc39ed9e05",
+      "size": 2800
+    },
+    {
+      "path": "bench/cases/ruby-sdk-r2hc-regress.json",
+      "blob": "3a08805541db9b66beb4d9ddc78bb1f41768ae55",
+      "size": 3178
+    },
+    {
+      "path": "bench/cases/russh-r2gm-added-fixed.json",
+      "blob": "9733fceac71c0081d61e203f930bda3d1d2bcfb3",
+      "size": 1209
+    },
+    {
+      "path": "bench/cases/russh-r2gm-added.json",
+      "blob": "e7a836c1c4a750aecea3af6ac80cf8b34e99cc9a",
+      "size": 3029
+    },
+    {
+      "path": "bench/cases/russh-r2gm-benign.json",
+      "blob": "0a9cd2b3c8ba98e04b6ce92e126bf0809904b8af",
+      "size": 1090
+    },
+    {
+      "path": "bench/cases/russh-r2gm-fix.json",
+      "blob": "674cc6b313504e3b1ee9d1c45466f7400b392363",
+      "size": 889
+    },
+    {
+      "path": "bench/cases/russh-r2gm-regress.json",
+      "blob": "c6748b48bcd121f692820edab87b01fabb97cde1",
+      "size": 3689
+    },
+    {
+      "path": "bench/cases/rust-sdk-wgwj-benign.json",
+      "blob": "f628db9044b9cb3d43649ad9e43710abd8413991",
+      "size": 1190
+    },
+    {
+      "path": "bench/cases/rust-sdk-wgwj-fix.json",
+      "blob": "dbfaeeb9842d2c2c0591b0782c5f0de88ce1eefc",
+      "size": 1066
+    },
+    {
+      "path": "bench/cases/rust-sdk-wgwj-intro.json",
+      "blob": "35c57aa68b21450d1fb17ca2291c3fc0f080d835",
+      "size": 4057
+    },
+    {
+      "path": "bench/cases/rust-sdk-wgwj-regress.json",
+      "blob": "c07030da18317f199b4ec7669f4ea59b0b553fde",
+      "size": 3896
+    },
+    {
+      "path": "bench/cases/sakai-9ccv-benign.json",
+      "blob": "9dc3c6c6dc745ee46cd4d128b02ee83dd6984e4b",
+      "size": 1351
+    },
+    {
+      "path": "bench/cases/sakai-9ccv-fix.json",
+      "blob": "4091ed8efcf798849005387ff4e80295bf9ad1dc",
+      "size": 1203
+    },
+    {
+      "path": "bench/cases/sakai-9ccv-regress.json",
+      "blob": "81fa17ab7f5d1add9dc103a77bb4ea02b9b18792",
+      "size": 6423
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-added-fixed.json",
+      "blob": "7d5d218c2d220f8517448e58591e5c3b5285caf0",
+      "size": 1442
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-added.json",
+      "blob": "5acd2648ea53a5f85ad79f714dceeea36e7e4f61",
+      "size": 2989
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-benign.json",
+      "blob": "f30108d8e036ae097b213968119e7607dbdf6596",
+      "size": 1495
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-fix.json",
+      "blob": "5410ab3ed9883496773766694c469446beb1f9b9",
+      "size": 1245
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-intro.json",
+      "blob": "5b832ea68b17aba77930dfa1608982b16a840621",
+      "size": 3770
+    },
+    {
+      "path": "bench/cases/serde-with-8hxj-regress.json",
+      "blob": "443e795e84b252c9854f18c79534e1ac4b227488",
+      "size": 4169
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-added-fixed.json",
+      "blob": "51948aa51e38fd7e5b8905db1966dca527a91db9",
+      "size": 1068
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-added.json",
+      "blob": "9ddb5f0aa2b952a31aa9e6e149e80d79c1100dda",
+      "size": 3238
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-benign.json",
+      "blob": "cefe79b69c07ec486f52b70fd6e592ce6cc51eaa",
+      "size": 1555
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-fix.json",
+      "blob": "c6dd7139086a14f2b9b9bd1bb922e62a9330f878",
+      "size": 1488
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-intro.json",
+      "blob": "059df99986fe01685f3fc2f1d837a5316d014bc3",
+      "size": 4400
+    },
+    {
+      "path": "bench/cases/serialize-javascript-v5hg-regress.json",
+      "blob": "b7e2ed4973b1cbc40e079019adfec7020e779b70",
+      "size": 4181
+    },
+    {
+      "path": "bench/cases/skilo-65p7-added-fixed.json",
+      "blob": "899322340133f41d270db323c1fb7a46f5906939",
+      "size": 1078
+    },
+    {
+      "path": "bench/cases/skilo-65p7-added.json",
+      "blob": "347128358c08f4cd7c35b55e628b659285e0b3b3",
+      "size": 2484
+    },
+    {
+      "path": "bench/cases/skilo-65p7-benign.json",
+      "blob": "d74eb050938c7763115baeddb002fa464ba75d40",
+      "size": 1118
+    },
+    {
+      "path": "bench/cases/skilo-65p7-fix.json",
+      "blob": "3c183ab641ba413903daba3d7b0ba881744503cc",
+      "size": 1057
+    },
+    {
+      "path": "bench/cases/skilo-65p7-intro.json",
+      "blob": "bec5c21ac405837066b8fc4939a273d7a5b7330f",
+      "size": 3017
+    },
+    {
+      "path": "bench/cases/skilo-65p7-regress.json",
+      "blob": "0d0949c2349e598d665e91339e88f69823af9c1c",
+      "size": 3085
+    },
+    {
+      "path": "bench/cases/snipe-it-p563-added-fixed.json",
+      "blob": "54514a240f0082f189f78db5639d7c7dee1b791a",
+      "size": 1449
+    },
+    {
+      "path": "bench/cases/snipe-it-p563-added.json",
+      "blob": "87e0ab3fa0ef15893e7d199729b32f6232542b0f",
+      "size": 3346
+    },
+    {
+      "path": "bench/cases/snipe-it-p563-benign.json",
+      "blob": "1418193b917741c49c544d6995df92150f058353",
+      "size": 859
+    },
+    {
+      "path": "bench/cases/snipe-it-p563-fix.json",
+      "blob": "44ad07a3c9de3bf62382fe7ca9a9e3ed3083f295",
+      "size": 878
+    },
+    {
+      "path": "bench/cases/snipe-it-p563-regress.json",
+      "blob": "25eba476e6958414e686ea1d8db7db73b0d25995",
+      "size": 3665
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-added-fixed.json",
+      "blob": "8928ec4bf30f395430dd63179f9044cbf0b6fd22",
+      "size": 1148
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-added.json",
+      "blob": "243df94abcf945b939e3cba64eef86540a9c63dd",
+      "size": 3251
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-benign.json",
+      "blob": "373646db3e7ac609820692e241e2f28852f774e7",
+      "size": 1682
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-fix.json",
+      "blob": "4e50b0a7607edba7440f0ecec60ac0369ae60f84",
+      "size": 1568
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-intro.json",
+      "blob": "39a7263527ef49814c0cac50a0519012ca8b25d1",
+      "size": 4971
+    },
+    {
+      "path": "bench/cases/socketio-p2gv-regress.json",
+      "blob": "8f41c66b3d7fb0b7aa91e1695dd8f02553ac566d",
+      "size": 4389
+    },
+    {
+      "path": "bench/cases/spinnaker-3qcp-added-fixed.json",
+      "blob": "b9df72573f73669909c89ef8448f1dd4696b3508",
+      "size": 1519
+    },
+    {
+      "path": "bench/cases/spinnaker-3qcp-added.json",
+      "blob": "244d30a9ff726e915a6221b1e78efead462ecec9",
+      "size": 3061
+    },
+    {
+      "path": "bench/cases/spinnaker-3qcp-benign.json",
+      "blob": "a26630041a06c030510ed6db1779cf89f94b6376",
+      "size": 960
+    },
+    {
+      "path": "bench/cases/spinnaker-3qcp-fix.json",
+      "blob": "5e04e38f8fa71c2d2c0a32721b27d09d5a18e449",
+      "size": 865
+    },
+    {
+      "path": "bench/cases/spinnaker-3qcp-regress.json",
+      "blob": "beee4426ca96aa00d395ce9d6e8c4c6f13aa8ecc",
+      "size": 3052
+    },
+    {
+      "path": "bench/cases/sqlite3-ruby-8826-added-fixed.json",
+      "blob": "5d3724a5d0ad3a162a35921d499427a0547bf09a",
+      "size": 1086
+    },
+    {
+      "path": "bench/cases/sqlite3-ruby-8826-added.json",
+      "blob": "bd9979ebcc9b5bbd2c13091d84e7b00abd27ced2",
+      "size": 2448
+    },
+    {
+      "path": "bench/cases/sqlite3-ruby-8826-benign.json",
+      "blob": "c35f69eb7ef87c98664c5e8d127c9c873d37b636",
+      "size": 1151
+    },
+    {
+      "path": "bench/cases/sqlite3-ruby-8826-fix.json",
+      "blob": "32ba2ac8d3dc2c4b39ba1f26ff6327786e4c27d4",
+      "size": 876
+    },
+    {
+      "path": "bench/cases/sqlite3-ruby-8826-regress.json",
+      "blob": "a1665dbafffd29954b651652b01654ebb6a9cca8",
+      "size": 2831
+    },
+    {
+      "path": "bench/cases/trigger-dev-89hp-benign.json",
+      "blob": "1af6b64b82bcfdda7421ba1503cf18f0fd11d623",
+      "size": 1270
+    },
+    {
+      "path": "bench/cases/trigger-dev-89hp-regress.json",
+      "blob": "833a584fc1328e8282aa25ae94af324f8adb2d94",
+      "size": 5139
+    },
+    {
+      "path": "bench/cases/undici-wgc3-added-fixed.json",
+      "blob": "18c60eea51e9f5a99fefe23f7a6eccc55c23faa3",
+      "size": 1149
+    },
+    {
+      "path": "bench/cases/undici-wgc3-added.json",
+      "blob": "5a8a9bfbcc992ef7074cc023ba2c4d37fff74391",
+      "size": 3048
+    },
+    {
+      "path": "bench/cases/undici-wgc3-benign.json",
+      "blob": "6bf5516e7622c0b094f29232136e5b5b35ba1632",
+      "size": 1026
+    },
+    {
+      "path": "bench/cases/undici-wgc3-fix.json",
+      "blob": "8c8e57d2bf7d4694bd6a9ca040f7884f05ce3ba7",
+      "size": 1037
+    },
+    {
+      "path": "bench/cases/undici-wgc3-intro.json",
+      "blob": "19e5f2e0c41cb2cf4c2f178fdc708572187ec776",
+      "size": 3523
+    },
+    {
+      "path": "bench/cases/undici-wgc3-regress.json",
+      "blob": "836b5e61894af534c711b5b92794dc1b8b607fad",
+      "size": 3367
+    },
+    {
+      "path": "bench/cases/vibe-trading-7grj-added-fixed.json",
+      "blob": "15bf9720c1ea6bfdd51257dac4ffca7770bfff3b",
+      "size": 1656
+    },
+    {
+      "path": "bench/cases/vibe-trading-7grj-added.json",
+      "blob": "6d8c02f96476e749aa0a4530447923f5ef833354",
+      "size": 4217
+    },
+    {
+      "path": "bench/cases/vibe-trading-7grj-benign.json",
+      "blob": "865ab6b860d4285c64834a5e5d6b030bc4931787",
+      "size": 1488
+    },
+    {
+      "path": "bench/cases/vibe-trading-7grj-fix.json",
+      "blob": "48d3fb44a3b7daff77d6c42cd11b5ed221e64269",
+      "size": 1417
+    },
+    {
+      "path": "bench/cases/vibe-trading-7grj-regress.json",
+      "blob": "6151bb3a2853f46f7ce76820e089ce102c05c421",
+      "size": 5938
+    },
+    {
+      "path": "bench/cases/view-component-jc58-added-fixed.json",
+      "blob": "f536cdd3aa9ac63c7dc358885c480bbbe7e262a4",
+      "size": 1309
+    },
+    {
+      "path": "bench/cases/view-component-jc58-added.json",
+      "blob": "df33b1e425d601c876942e1d1cafe3c3b33336b0",
+      "size": 3326
+    },
+    {
+      "path": "bench/cases/view-component-jc58-benign.json",
+      "blob": "d3ffcc1d595592e9160b9af73e38d54d0c3f7520",
+      "size": 1296
+    },
+    {
+      "path": "bench/cases/view-component-jc58-fix.json",
+      "blob": "32d927fcec7160531e7ee2cccb4d6e1104d8c80a",
+      "size": 1085
+    },
+    {
+      "path": "bench/cases/view-component-jc58-intro.json",
+      "blob": "b998bf3d44d1ae681ed75a015a27451250483c57",
+      "size": 3528
+    },
+    {
+      "path": "bench/cases/view-component-jc58-regress.json",
+      "blob": "f60bb0c9d0b77613d66b5ab9033dcf0a5175b086",
+      "size": 3686
+    },
+    {
+      "path": "bench/cases/virtualenv-xp45-added-fixed.json",
+      "blob": "0af8e29c536862888341e0968552b4b8bf946534",
+      "size": 1252
+    },
+    {
+      "path": "bench/cases/virtualenv-xp45-added.json",
+      "blob": "fb687c47fd832a4376540a2892cf2f8334b1c21d",
+      "size": 2844
+    },
+    {
+      "path": "bench/cases/virtualenv-xp45-benign.json",
+      "blob": "4fdcb2478a77d45b3a77ed27c6f2e93b621fd7fc",
+      "size": 1044
+    },
+    {
+      "path": "bench/cases/virtualenv-xp45-fix.json",
+      "blob": "d981f23e838b5016dd4f28eb8f2f236f6c50291e",
+      "size": 1026
+    },
+    {
+      "path": "bench/cases/virtualenv-xp45-regress.json",
+      "blob": "ea69dd964bb09d55f8c8e7d7e4cb1464a3094dee",
+      "size": 3366
+    },
+    {
+      "path": "bench/cases/vm2-cw3v-benign.json",
+      "blob": "f643a5d36b3a4e32deea76ed129e07d9fc168463",
+      "size": 1186
+    },
+    {
+      "path": "bench/cases/vm2-cw3v-fix.json",
+      "blob": "095f936be2e00c3368e38c454c533bd67c387aeb",
+      "size": 1124
+    },
+    {
+      "path": "bench/cases/vm2-cw3v-regress.json",
+      "blob": "0d16bfe910b8564bb140084a32d431b55e0eb375",
+      "size": 3660
+    },
+    {
+      "path": "bench/cases/wasmtime-jc2q-benign.json",
+      "blob": "595292d446648fd1f472f9c688058644d8a3de8a",
+      "size": 1323
+    },
+    {
+      "path": "bench/cases/wasmtime-jc2q-fix.json",
+      "blob": "9a0ae0f4ebc4c39fe872a1d0b9756ecc5c0cd293",
+      "size": 1358
+    },
+    {
+      "path": "bench/cases/wasmtime-jc2q-intro.json",
+      "blob": "449a2b7a4beb41d959112f64db52d203c4942bb9",
+      "size": 4439
+    },
+    {
+      "path": "bench/cases/wasmtime-jc2q-regress.json",
+      "blob": "ae8a08a190da8cfbcc9e7c6972e01c4bb9e66a20",
+      "size": 5204
+    },
+    {
+      "path": "bench/cases/wire-h2mc-added-fixed.json",
+      "blob": "2d881c78186889f5fbe07443006f83ec27559d25",
+      "size": 2571
+    },
+    {
+      "path": "bench/cases/wire-h2mc-added.json",
+      "blob": "bba735bd1bf303016490adc14a4df0fe1c08948f",
+      "size": 5413
+    },
+    {
+      "path": "bench/cases/wire-h2mc-benign.json",
+      "blob": "2eecea3fc50836aa5bc54c6d87ee27fa5739d022",
+      "size": 1152
+    },
+    {
+      "path": "bench/cases/wire-h2mc-fix.json",
+      "blob": "65c7b44f232f6914b516cf5bc56ceebd96c88d91",
+      "size": 1051
+    },
+    {
+      "path": "bench/cases/wire-h2mc-regress.json",
+      "blob": "65d0956e84ef73d51c1fefa216b74ad2db47734b",
+      "size": 5599
+    },
+    {
+      "path": "bench/cases/xray-w73c-added-fixed.json",
+      "blob": "8c13cae020667388739640552c136b8acc94160f",
+      "size": 1507
+    },
+    {
+      "path": "bench/cases/xray-w73c-added.json",
+      "blob": "d9bb59a4779f7c6234467c02defc1e12c45959c1",
+      "size": 3510
+    },
+    {
+      "path": "bench/cases/xray-w73c-benign.json",
+      "blob": "b6a403e16330019b400fb1400a0dff92a4a56b9a",
+      "size": 1323
+    },
+    {
+      "path": "bench/cases/xray-w73c-fix.json",
+      "blob": "0c03bc1610d4f516354740fb195de37a68309be5",
+      "size": 1291
+    },
+    {
+      "path": "bench/cases/xray-w73c-intro.json",
+      "blob": "4dd7219efa87d67c219afe2c9160822abe9e3896",
+      "size": 4375
+    },
+    {
+      "path": "bench/cases/xray-w73c-regress.json",
+      "blob": "0256dcdbe28b2de2528d0bba88b6506c60c86602",
+      "size": 3988
+    },
+    {
+      "path": "bench/cases/xwiki-rendering-v4pg-added-fixed.json",
+      "blob": "16a2f1697a1a027e300c9784217ea5af665beea5",
+      "size": 1450
+    },
+    {
+      "path": "bench/cases/xwiki-rendering-v4pg-added.json",
+      "blob": "5f2e51cca04f6a3b4281f20b1f0a5555d8e8db2c",
+      "size": 3159
+    },
+    {
+      "path": "bench/cases/xwiki-rendering-v4pg-benign.json",
+      "blob": "c29002fef888fd08556102f2c0f20a6442b3ba54",
+      "size": 865
+    },
+    {
+      "path": "bench/cases/xwiki-rendering-v4pg-fix.json",
+      "blob": "0d1d19d9ce4ce1706d178ca08bcafb7aa59511a0",
+      "size": 825
+    },
+    {
+      "path": "bench/cases/xwiki-rendering-v4pg-regress.json",
+      "blob": "394fbb58a6a0799011cfbd19ecdd65c37eba0906",
+      "size": 3359
+    },
+    {
+      "path": "bench/cases/yarax-j7jj-added-fixed.json",
+      "blob": "4c420253c776469a8f89c8124b8908448274e4d9",
+      "size": 1258
+    },
+    {
+      "path": "bench/cases/yarax-j7jj-added.json",
+      "blob": "e487d810c08c347df2464b71bb8dee7dc80d1849",
+      "size": 3082
+    },
+    {
+      "path": "bench/cases/yarax-j7jj-benign.json",
+      "blob": "86e9db84c973bf89a6e9848643c87e9578713a79",
+      "size": 982
+    },
+    {
+      "path": "bench/cases/yarax-j7jj-regress.json",
+      "blob": "f10d3195a07c7f8c5e98829f6f19cea648fa759a",
+      "size": 3544
+    },
+    {
+      "path": "bench/check.py",
+      "blob": "b73a807689aa661d21ce5eb717b53d8463861941",
+      "size": 32303
+    },
+    {
+      "path": "bench/curate.py",
+      "blob": "c8555cae063be001ba3c0141f51015cf1ebae713",
+      "size": 9006
+    },
+    {
+      "path": "bench/derive.py",
+      "blob": "deec476bc84af118d1054650cd1ab4a3454d6966",
+      "size": 4014
+    },
+    {
+      "path": "bench/graders.py",
+      "blob": "af6c1d1de221a51c91974d4b0db019517e06724a",
+      "size": 5636
+    },
+    {
+      "path": "bench/history.py",
+      "blob": "1b0c873412c8cbcacb8d673168cdc039833f4626",
+      "size": 12913
+    },
+    {
+      "path": "bench/inject.py",
+      "blob": "75cab28431a16a6b42f70e18d3e0700223b58283",
+      "size": 11044
+    },
+    {
+      "path": "bench/judge.py",
+      "blob": "610f9803a9c656749cc5334a8c61b65752f0e31d",
+      "size": 13629
+    },
+    {
+      "path": "bench/later.py",
+      "blob": "a8a80c2e5592a6ebc77a48d6b620603ab474f02d",
+      "size": 10443
+    },
+    {
+      "path": "bench/lenses.py",
+      "blob": "74fdb73e912accfd04b95fcc20cc907182373ec2",
+      "size": 4199
+    },
+    {
+      "path": "bench/live.py",
+      "blob": "64de4ae2e0f3725e1fab98407fec792fbfa4c293",
+      "size": 30013
+    },
+    {
+      "path": "bench/misses.py",
+      "blob": "30d516193ccce91e315ffa10b45c97c8b5c17aa4",
+      "size": 7810
+    },
+    {
+      "path": "bench/nextadd.py",
+      "blob": "72d4a40e06f2a84f8f29af01d6cf8f44fdb0c704",
+      "size": 13249
+    },
+    {
+      "path": "bench/packcheck.py",
+      "blob": "bfd6d12a439ecd299ceebfb621948e811f62eb3e",
+      "size": 3423
+    },
+    {
+      "path": "bench/packets.py",
+      "blob": "977242d2133fbba7c785c1e6d1d41e057fbc6d7c",
+      "size": 5990
+    },
+    {
+      "path": "bench/pipelines.py",
+      "blob": "79a8c6e0208e0ca56afd71925de2621ed931af20",
+      "size": 24421
+    },
+    {
+      "path": "bench/plans.py",
+      "blob": "c135b287c424759e1b1183dd43b9cc9b4641709d",
+      "size": 6224
+    },
+    {
+      "path": "bench/report.py",
+      "blob": "c67ab4c47983e66dedeaf49bd1aa0f77a201b34b",
+      "size": 32216
+    },
+    {
+      "path": "bench/run.py",
+      "blob": "9656309b18943913467774f5ea451e665f6f41cd",
+      "size": 17306
+    },
+    {
+      "path": "bench/runner.py",
+      "blob": "c6404fe43837aac08f760d149af8338e772d13f5",
+      "size": 18802
+    },
+    {
+      "path": "bench/selfcheck.py",
+      "blob": "1320daa4340329abecb8a56cae6dd460b8d6a3df",
+      "size": 1955
+    },
+    {
+      "path": "bench/show.py",
+      "blob": "64d302b1de93260527e008ca1c21e3985fd356c1",
+      "size": 3641
+    },
+    {
+      "path": "bench/steer.py",
+      "blob": "59d1475bd35b14b5ee3773a91f7f7db9f6d5b3c4",
+      "size": 14161
+    },
+    {
+      "path": "bench/tm.py",
+      "blob": "46fc965df6d449d29d4fdc2689a24f5da5785f1d",
+      "size": 8486
+    },
+    {
+      "path": "bench/variants/bar/instructions.md",
+      "blob": "9b904cd0e80e40e820e3e850da721ded31737d22",
+      "size": 8478
+    },
+    {
+      "path": "bench/variants/bar2/instructions.md",
+      "blob": "6f6e8ccd3cde5ba15228220954959479439d2448",
+      "size": 8536
+    },
+    {
+      "path": "bench/variants/barall/instructions.md",
+      "blob": "9b904cd0e80e40e820e3e850da721ded31737d22",
+      "size": 8478
+    },
+    {
+      "path": "bench/variants/barall/lenses.md",
+      "blob": "0c8a42cd9dac0caedab634fb24da08b1de4ee974",
+      "size": 3317
+    },
+    {
+      "path": "bench/variants/barknown/instructions.md",
+      "blob": "e203d17a0affb54b23d1cc1ddd692935d2851b61",
+      "size": 9752
+    },
+    {
+      "path": "bench/variants/barshapes/instructions.md",
+      "blob": "9b904cd0e80e40e820e3e850da721ded31737d22",
+      "size": 8478
+    },
+    {
+      "path": "bench/variants/barshapes/lenses.md",
+      "blob": "f8f2477579d933f969f71bec87bdc3b93238bc24",
+      "size": 2227
+    },
+    {
+      "path": "bench/variants/cover/instructions.md",
+      "blob": "9ff6d9863f9e0413c58e328fb1c65a1e928080b5",
+      "size": 5172
+    },
+    {
+      "path": "bench/variants/coverbar/instructions.md",
+      "blob": "e948500068fef47f546cb06c1f9be51102410b57",
+      "size": 5780
+    },
+    {
+      "path": "bench/variants/guard/instructions.md",
+      "blob": "b74a6c06d71b162a1d6188ba4dcb56aff86bcdd1",
+      "size": 11312
+    },
+    {
+      "path": "bench/variants/lean/instructions.md",
+      "blob": "257e627286605c81b9881acc2bd222ad2f8dba06",
+      "size": 4394
+    },
+    {
+      "path": "bench/variants/probe/instructions.md",
+      "blob": "f96c18485ef2a863fc0033d232f8cba179c4cb4a",
+      "size": 9007
+    },
+    {
+      "path": "bench/variants/see/instructions.md",
+      "blob": "ab3ee4ead0d99287265b985511878751d48346cc",
+      "size": 9363
+    },
+    {
+      "path": "bench/variants/seesev/instructions.md",
+      "blob": "4c785b691458d615bbce2de0a919f2511c87cbef",
+      "size": 9914
+    },
+    {
+      "path": "bench/variants/sev/instructions.md",
+      "blob": "000663e40c10d6820552739669d821ca1665c07b",
+      "size": 9029
+    },
+    {
+      "path": "bench/verify.py",
+      "blob": "4a65001f9a0326eb9f126ae614084ef711d8ef56",
+      "size": 16108
+    },
+    {
+      "path": "containers/Dockerfile",
+      "blob": "611ef2d51879bba7427c99f8a99ea11391b8f4db",
+      "size": 1550
+    },
+    {
+      "path": "containers/README.md",
+      "blob": "a4daf4fcecf9871533cfe76219d29ac5c7d577d9",
+      "size": 4835
+    },
+    {
+      "path": "containers/entrypoint.sh",
+      "blob": "ceafc0e1fc79a9431f6a492b1b085055c58754bd",
+      "size": 414
+    },
+    {
+      "path": "containers/run.sh",
+      "blob": "1b85d7329d14e4e0e0473f4375a83ede679bfea7",
+      "size": 4149
+    }
+  ],
+  "not_packaged_count": 551
+}

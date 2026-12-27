@@ -1,0 +1,405 @@
+{
+  "source": "findings-2026-12-27",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of blob <size>\\0 + bytes). Those hashes match the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "LukasNiessen/terrashark",
+  "commit": "21f2c18b912818b6a8e2b7bdbf25a275ecb894b1",
+  "observed_at_hkt": "2026-12-27 09:24:17 HKT",
+  "stars": 533,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "SKILL.md",
+      "blob": "108c4e8762f42514fd31e67540b587d90d61b7f2",
+      "size": 3371
+    },
+    {
+      "path": "references/blast-radius.md",
+      "repo_path": "references/blast-radius.md",
+      "blob": "a77341bcccfec143662f01b7538c5c691c21577b",
+      "size": 1834
+    },
+    {
+      "path": "references/ci-delivery-patterns.md",
+      "repo_path": "references/ci-delivery-patterns.md",
+      "blob": "d35b7f290bec23164a824eff6bb8c4c7e1df1561",
+      "size": 5084
+    },
+    {
+      "path": "references/ci-drift.md",
+      "repo_path": "references/ci-drift.md",
+      "blob": "9d6ad9f0c6565add6e4436791ea5de9ab94a358a",
+      "size": 3649
+    },
+    {
+      "path": "references/coding-standards.md",
+      "repo_path": "references/coding-standards.md",
+      "blob": "98382463d4b7347efd779f03223e46eeca3211b3",
+      "size": 3600
+    },
+    {
+      "path": "references/compliance-gates.md",
+      "repo_path": "references/compliance-gates.md",
+      "blob": "9401b4a563248ca6678c4265d666fe49d392fd47",
+      "size": 3057
+    },
+    {
+      "path": "references/conditional/backend-state-safety.md",
+      "repo_path": "references/conditional/backend-state-safety.md",
+      "blob": "70e5754a7bd9ac11bbd731ad6033f8b36fc8f9c0",
+      "size": 4821
+    },
+    {
+      "path": "references/conditional/trusted-modules.md",
+      "repo_path": "references/conditional/trusted-modules.md",
+      "blob": "04be1e05171092c07169afee0dca209a775a0e39",
+      "size": 4878
+    },
+    {
+      "path": "references/do-dont-patterns.md",
+      "repo_path": "references/do-dont-patterns.md",
+      "blob": "80c8e3115f3403d7d59b46fe6bcf31439b3c1b9e",
+      "size": 3152
+    },
+    {
+      "path": "references/examples-bad.md",
+      "repo_path": "references/examples-bad.md",
+      "blob": "e54c4a3e19aa0005401e76afc210ec93ed30b9bf",
+      "size": 2231
+    },
+    {
+      "path": "references/examples-good.md",
+      "repo_path": "references/examples-good.md",
+      "blob": "faa529c8300ea26b75a89123d281359b24f8bef2",
+      "size": 3230
+    },
+    {
+      "path": "references/examples-neutral.md",
+      "repo_path": "references/examples-neutral.md",
+      "blob": "3c4038f9b4522864ccae859a9437e9ddf5ae9747",
+      "size": 1671
+    },
+    {
+      "path": "references/identity-churn.md",
+      "repo_path": "references/identity-churn.md",
+      "blob": "42a47d822ddd8330b7b514f065f18dc2c4adecc5",
+      "size": 3873
+    },
+    {
+      "path": "references/mcp-integration.md",
+      "repo_path": "references/mcp-integration.md",
+      "blob": "27531b9d690fa4ed2a7a826cbba46ee7c66c6fd7",
+      "size": 1401
+    },
+    {
+      "path": "references/migration-playbooks.md",
+      "repo_path": "references/migration-playbooks.md",
+      "blob": "fc14a5b3c3b22c47fcec7cd2ab13867fc28a0fb1",
+      "size": 2609
+    },
+    {
+      "path": "references/module-architecture.md",
+      "repo_path": "references/module-architecture.md",
+      "blob": "d310974ae89d480504cf411894113b2a121355c3",
+      "size": 2572
+    },
+    {
+      "path": "references/quick-ops.md",
+      "repo_path": "references/quick-ops.md",
+      "blob": "eda9cc26ef321cae1400f8cef23e20bb4ea96ed6",
+      "size": 3948
+    },
+    {
+      "path": "references/secret-exposure.md",
+      "repo_path": "references/secret-exposure.md",
+      "blob": "8c44d1d223fefe2081b671f042523b60cd38abab",
+      "size": 2559
+    },
+    {
+      "path": "references/security-and-governance.md",
+      "repo_path": "references/security-and-governance.md",
+      "blob": "9cd4f80e132fe47f6f43b198a938ea15f2aa384d",
+      "size": 1710
+    },
+    {
+      "path": "references/structure-and-state.md",
+      "repo_path": "references/structure-and-state.md",
+      "blob": "1bdca3fe8b59cd8ef48a77ed5ea8b1cdbc4e2a91",
+      "size": 1941
+    },
+    {
+      "path": "references/testing-matrix.md",
+      "repo_path": "references/testing-matrix.md",
+      "blob": "d4430ff28bbfc75db624c1f6873678f5ad2327a9",
+      "size": 3523
+    },
+    {
+      "path": "references/token-balance-rationale.md",
+      "repo_path": "references/token-balance-rationale.md",
+      "blob": "62795e600652a597e07719a548ebde6d6502aa7b",
+      "size": 713
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "00ae3499955d2b64bb0af475b0a34910e4eb574a",
+      "size": 1102
+    }
+  ],
+  "copyright": "Copyright 2025 Lukas Niessen",
+  "not_packaged": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "blob": "a2f977324d17e5d5cff5c3d63921860bfdf82bd4",
+      "size": 371
+    },
+    {
+      "path": ".claude/settings.local.json",
+      "blob": "0a37a01849a62f85959e68b2ed1a0a125328f15c",
+      "size": 66
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "blob": "793139ee69af9fd3ff09a62da7de0d7acd36445a",
+      "size": 16
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "blob": "be7a031958d37fb90c18ec1f5cb8a8338339d400",
+      "size": 23
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "blob": "be5e2cffa60c4a01fe5cace7f3adf98fa31f5b47",
+      "size": 1007
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "blob": "df646e61189ee5765b216e920dfc2c077afec45d",
+      "size": 346
+    },
+    {
+      "path": ".github/workflows/deploy-docs.yml",
+      "blob": "076bcfcc5769917296c3be50715f4a3bfe258a34",
+      "size": 1167
+    },
+    {
+      "path": ".github/workflows/stale.yml",
+      "blob": "791c24c590421b5858517c6c7ebbd854108d8e53",
+      "size": 1445
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "blob": "590717a5b75fedc8171e6036339c6455fe33ff56",
+      "size": 2950
+    },
+    {
+      "path": ".gitignore",
+      "blob": "cb81e8d2b4b7fcaa28d15a18af367aea615c3ac1",
+      "size": 27
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob": "bab79b69e42897d19629e431ad90eec62ac5ec79",
+      "size": 18
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "blob": "6653d9af2bd017609535ae20f27bdabb5f6ba82e",
+      "size": 943
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob": "8f1831b477addaa5926d0d3c4d37b185bc2916f7",
+      "size": 1724
+    },
+    {
+      "path": "PHILOSOPHY.md",
+      "blob": "2596eb0fc4ea4b9d30f7134d2de53fa5c3a66717",
+      "size": 9811
+    },
+    {
+      "path": "README.md",
+      "blob": "4a1cbe813b192c361a954e5d4abfc62350a6d394",
+      "size": 23180
+    },
+    {
+      "path": "assets/logo.png",
+      "blob": "735a32a82ca80a477a2b64af8ec3f98a37ac7607",
+      "size": 197908
+    },
+    {
+      "path": "docs/.gitignore",
+      "blob": "df6ce0e64a51e535cba022700cda40a374b96077",
+      "size": 21
+    },
+    {
+      "path": "docs/README.md",
+      "blob": "22a5b84923d64d65e6f4c31b798025e2f69431d3",
+      "size": 3356
+    },
+    {
+      "path": "docs/SUMMARY.md",
+      "blob": "8f506fbed54eab142c16fbc9e254711a66e1749e",
+      "size": 1763
+    },
+    {
+      "path": "docs/advanced/comparison.md",
+      "blob": "c6f2f5bc44bd7efc0ced598205be2609feb12e2f",
+      "size": 3668
+    },
+    {
+      "path": "docs/advanced/token-efficiency.md",
+      "blob": "50b0d79db51f5ebfeceb0f38bf7e89a8a7094685",
+      "size": 3186
+    },
+    {
+      "path": "docs/architecture/backend-state-safety.md",
+      "blob": "0091ac0831061a7f16befa66b8f853c8f5633a68",
+      "size": 4641
+    },
+    {
+      "path": "docs/architecture/coding-standards.md",
+      "blob": "72334ece79cb64c051606042ce7b836e104f3b12",
+      "size": 3637
+    },
+    {
+      "path": "docs/architecture/module-architecture.md",
+      "blob": "f1e1d5f245184a685d06f76e4ab36c0a7418f70a",
+      "size": 3058
+    },
+    {
+      "path": "docs/architecture/structure-and-state.md",
+      "blob": "30e15d62eace4cec28c5cc10f9488b9ee39904c7",
+      "size": 2197
+    },
+    {
+      "path": "docs/book.json",
+      "blob": "d025cc4cba2440f194314a20cd71d4625a3e47ce",
+      "size": 660
+    },
+    {
+      "path": "docs/changelog.md",
+      "blob": "4f4760d7e818f4ad98140d34a0fc7217a79a0f1a",
+      "size": 837
+    },
+    {
+      "path": "docs/contributing.md",
+      "blob": "5787f45cb102be9ae8bda82f66f9c010e925f4ca",
+      "size": 2172
+    },
+    {
+      "path": "docs/core-concepts/failure-modes.md",
+      "blob": "619b4fb28ccb7cf3f5ec60b38f371928f925584c",
+      "size": 4970
+    },
+    {
+      "path": "docs/core-concepts/philosophy.md",
+      "blob": "f0230c27cc86d143dcc5a61b62fad3d5f9eaaa35",
+      "size": 6517
+    },
+    {
+      "path": "docs/core-concepts/workflow.md",
+      "blob": "a967015a07b4f82872509f82f5a71888f650f5b2",
+      "size": 5005
+    },
+    {
+      "path": "docs/examples/bad-patterns.md",
+      "blob": "9b2efcd9693081219ba0eaef3a99567fdb42b096",
+      "size": 2748
+    },
+    {
+      "path": "docs/examples/do-dont-checklist.md",
+      "blob": "30f14ee38da83e91a58796c4bf86dd74648eff80",
+      "size": 3355
+    },
+    {
+      "path": "docs/examples/good-patterns.md",
+      "blob": "d738aa84192241314c97270a34307b50fa666e8a",
+      "size": 3611
+    },
+    {
+      "path": "docs/examples/neutral-patterns.md",
+      "blob": "f34a2f9f8214d599afdb4f449194d09a73201600",
+      "size": 1994
+    },
+    {
+      "path": "docs/failure-modes/blast-radius.md",
+      "blob": "0d60fe3e458399e35012d7bc99df36dc1536a5ae",
+      "size": 2321
+    },
+    {
+      "path": "docs/failure-modes/ci-drift.md",
+      "blob": "071f3ffa8eb1ee51c8119fa7554dfa0f4340d3a8",
+      "size": 4016
+    },
+    {
+      "path": "docs/failure-modes/compliance-gates.md",
+      "blob": "e3a621a76920d2a91ca1b7b7c7064c4490bc6bc1",
+      "size": 3511
+    },
+    {
+      "path": "docs/failure-modes/identity-churn.md",
+      "blob": "ca22e63489dca760921dc66aadfc87bbd22940b1",
+      "size": 4134
+    },
+    {
+      "path": "docs/failure-modes/secret-exposure.md",
+      "blob": "1c32a447b698a59dd6c8aa23619c827d7daf4ef9",
+      "size": 2960
+    },
+    {
+      "path": "docs/getting-started/installation.md",
+      "blob": "4e507ff4294a42f5630c8d3c0dd5b2b9d21391e8",
+      "size": 4046
+    },
+    {
+      "path": "docs/getting-started/quick-start.md",
+      "blob": "130d7acbf22bdd10e98d8754711e7e982aac8b07",
+      "size": 2466
+    },
+    {
+      "path": "docs/guides/ci-delivery.md",
+      "blob": "97ed670581837934c0bf08924e44dd563b34ac5a",
+      "size": 4945
+    },
+    {
+      "path": "docs/guides/migration-playbooks.md",
+      "blob": "bc8d2ae7fca226914fa0fa721c25ae168f00d57c",
+      "size": 2787
+    },
+    {
+      "path": "docs/guides/quick-ops.md",
+      "blob": "9f7dcf5434e87150c47291d7ca9f368948cbab4d",
+      "size": 3584
+    },
+    {
+      "path": "docs/guides/security-governance.md",
+      "blob": "6b1e60bfe6481312ca2cd8b51edd2f1cc3c108e4",
+      "size": 2011
+    },
+    {
+      "path": "docs/guides/testing.md",
+      "blob": "c4c616b778c279e9c956bfcfc64c3268b7e3a4e2",
+      "size": 3609
+    },
+    {
+      "path": "docs/integrations/mcp-integration.md",
+      "blob": "2cfccf93d7f5fd073907c4274527a330b72446eb",
+      "size": 1466
+    },
+    {
+      "path": "docs/package-lock.json",
+      "blob": "f847e2e21d019b5d1ca9e8d1a096ebceb6553f13",
+      "size": 103708
+    },
+    {
+      "path": "docs/package.json",
+      "blob": "ea970d64c1b1eab9cc8954a275182968030186d6",
+      "size": 323
+    }
+  ],
+  "not_packaged_count": 50
+}

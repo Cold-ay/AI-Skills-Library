@@ -6,7 +6,7 @@ AI Skill Library is a static, English-language journal generated from the review
 
 - Journal: featured video review, searchable report archive and topic filters.
 - Articles: full reports, readable comparison tables, original Markdown links and downloads.
-- Skill library: keyword search, category filters for every catalogue category (including Education & tutoring and Diagrams & visualization), compatibility filters, evidence details and copyable invocation prompts.
+- Skill library: keyword search, category filters for every catalogue category (including Education & tutoring, Diagrams & visualization, Security, Infrastructure & DevOps, and 3D & creative coding), compatibility filters, evidence details and copyable invocation prompts.
 - **Ask the Library** matches task descriptions against the local catalogue. The example shows a fixed email revision. Queries stay on the device.
 - Curation: evidence labels and the manual editorial standard.
 
@@ -79,6 +79,10 @@ The 2026-11-29 weekly land adds `education-tutoring` (`#library/education-tutori
 ## Planning & specs
 
 The 2026-12-06 weekly land adds `planning-specs` (`#library/planning-specs`), labeled Planning & specs. It is for skills that turn a fuzzy idea into settled decisions and specs before code. `grilling` is the entry, and the `grill-me` alias is recorded with it. `grill-to-prd` appears in the combinations purpose filter for that category because `grilling` is a member. Combination records have no category field of their own. `make-interfaces-feel-better` stays under Website & UI. `file-pr` stays under Coding. `simple-english` stays under Writing & communication. `site/build.py` does not keep a category list; the filter labels live in `site/dist/app.js`.
+
+## Security, infrastructure, and 3D categories
+
+The 2026-12-27 weekly land adds three categories. `security` (`#library/security`), labeled Security, is for defensive vulnerability review. `security-audit` is the entry; its card requirements record scripts, inherited environment variables during delegation, and Cloudflare's container warning. `infrastructure-devops` (`#library/infrastructure-devops`), labeled Infrastructure & DevOps, is for cloud and IaC operations. `terrashark` is the entry; its default-branch pin is 2026-09-13. `3d-creative-coding` (`#library/3d-creative-coding`), labeled 3D & creative coding, is for real-time Three.js and WebGL scenes. `threejs-cinematic-scenes` is the entry. `icon-design` stays under Website & UI. `gamedev-craft-audit` stays under Game development and does not package `assets/` screenshots. `site/build.py` does not keep a category list; the filter labels live in `site/dist/app.js`.
 
 ## Presentations & PPT category
 

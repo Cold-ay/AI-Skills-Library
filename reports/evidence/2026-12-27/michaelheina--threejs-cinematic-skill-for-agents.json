@@ -1,0 +1,540 @@
+{
+  "source": "findings-2026-12-27",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of blob <size>\\0 + bytes). Those hashes match the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+  "commit": "97cabb3a2703d4793ac7ae94aba950fd8318267a",
+  "observed_at_hkt": "2026-12-27 09:24:17 HKT",
+  "stars": 447,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/threejs-cinematic-scenes/SKILL.md",
+      "blob": "c023fd860e721a22c74c45930ca1cfab666c1f8a",
+      "size": 14032
+    },
+    {
+      "path": "references/ai-reference-loop.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/ai-reference-loop.md",
+      "blob": "4065654129c98a6656b84fef0dfdec5113b5352a",
+      "size": 1941
+    },
+    {
+      "path": "references/hero-materials.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/hero-materials.md",
+      "blob": "5d114e53b851cd7c9532e3b91070472e72cf0f02",
+      "size": 4577
+    },
+    {
+      "path": "references/lessons.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/lessons.md",
+      "blob": "0d63b0929338b200889c52d6691957b661e930dc",
+      "size": 7060
+    },
+    {
+      "path": "references/offline-render.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/offline-render.md",
+      "blob": "8f3297a1afd713c9ad83ba6ac2424bc5d97af973",
+      "size": 3794
+    },
+    {
+      "path": "references/page-ui-delivery.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/page-ui-delivery.md",
+      "blob": "fbd69478ce3ebc33f6746d95caaf9fc43451e3db",
+      "size": 1837
+    },
+    {
+      "path": "references/post-chain.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/post-chain.md",
+      "blob": "34541bc500355c4433d7617cad2260061216347c",
+      "size": 9109
+    },
+    {
+      "path": "references/sky-clouds-atmosphere.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/sky-clouds-atmosphere.md",
+      "blob": "674c848ffabf48c8afdc628d061ade140035eb70",
+      "size": 8058
+    },
+    {
+      "path": "references/terrain-vegetation.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/terrain-vegetation.md",
+      "blob": "66d3308e7c59b28fe66c01844eb6ee7431e39480",
+      "size": 4872
+    },
+    {
+      "path": "references/testing.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/testing.md",
+      "blob": "af0b88ece540257bc6ef65da8565797659df5415",
+      "size": 3370
+    },
+    {
+      "path": "references/trailer-music-sound.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/trailer-music-sound.md",
+      "blob": "a29fd6a0786be4c7ff824966bf0748dadebaf757",
+      "size": 3284
+    },
+    {
+      "path": "references/vehicles-life.md",
+      "repo_path": "skills/threejs-cinematic-scenes/references/vehicles-life.md",
+      "blob": "2805d83352583742b7ec48fcac7cc2809547872c",
+      "size": 4860
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "b616cffd9bf08e5504df13ea3493e9ae48ca288f",
+      "size": 1070
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Michael Heina",
+  "not_packaged": [
+    {
+      "path": ".gitignore",
+      "blob": "30b600d9f96b0badf0eb3eca49dfcc08de438e7d",
+      "size": 35
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "0a7c82762c3041838e9857ee29cc1fc1323c8648",
+      "size": 772
+    },
+    {
+      "path": "CLAUDE.md",
+      "blob": "0a7c82762c3041838e9857ee29cc1fc1323c8648",
+      "size": 772
+    },
+    {
+      "path": "README.md",
+      "blob": "46ca9b917f7273543c3334c1c5d7f13367dd0cc7",
+      "size": 10245
+    },
+    {
+      "path": "docs/images/ai-loop-chase.jpg",
+      "blob": "269bf7d5c0c0df981f29fb996ad0e72b650906b1",
+      "size": 414448
+    },
+    {
+      "path": "docs/images/ai-loop-final.jpg",
+      "blob": "97fd1c3d9cb592eb21a701754e3c51262aa748ec",
+      "size": 636494
+    },
+    {
+      "path": "docs/images/clouds-before-after.jpg",
+      "blob": "2702a7b7d3ea7bc31d76cdcfe230e5cd8fdd4db7",
+      "size": 287534
+    },
+    {
+      "path": "docs/images/flock-before-after.jpg",
+      "blob": "d0a0c1be3ab12e4261cc025566b17f89ac3e2f64",
+      "size": 229932
+    },
+    {
+      "path": "docs/images/godrays-before-after.jpg",
+      "blob": "fb187486259e6597bfd80dd27f814f0bbdccedc0",
+      "size": 253780
+    },
+    {
+      "path": "docs/images/grade-before-after-wide.jpg",
+      "blob": "f0341f5362694c484de15675929064d345a37769",
+      "size": 271659
+    },
+    {
+      "path": "docs/images/hero.jpg",
+      "blob": "7fa983dfbebc16c23d175a90363b7027b6548459",
+      "size": 136695
+    },
+    {
+      "path": "docs/images/last-harbor-grade-before-after.jpg",
+      "blob": "462f5a1202eded3644fe9e653390d061a1d26e28",
+      "size": 222274
+    },
+    {
+      "path": "docs/images/last-harbor-hero.jpg",
+      "blob": "61db7f02ab00746f01af442f64a5f79aa86f9a52",
+      "size": 159418
+    },
+    {
+      "path": "docs/images/last-harbor-reference-match.jpg",
+      "blob": "a5de1bff474308127951fb58f10a2eb3085b83e8",
+      "size": 314605
+    },
+    {
+      "path": "docs/images/last-harbor-reference-vs-frame.jpg",
+      "blob": "2a63dc1e052751e35ef0360a5fc63c78b723997c",
+      "size": 262763
+    },
+    {
+      "path": "docs/images/last-harbor-shots.jpg",
+      "blob": "10c13a03647804ff5bbf38ee5b806290711ad023",
+      "size": 364455
+    },
+    {
+      "path": "docs/images/metal-glare-fix.jpg",
+      "blob": "0bf55257aa2c8b7df235ead871cb3486d8da00bd",
+      "size": 291310
+    },
+    {
+      "path": "docs/images/motion-blur-fix.jpg",
+      "blob": "0344afccbf0f5d0dbcf4488f9c2282a0e578ee08",
+      "size": 133833
+    },
+    {
+      "path": "docs/images/shots.jpg",
+      "blob": "414976e4d4023a9bc20d1da924c49ca63c51a69b",
+      "size": 225532
+    },
+    {
+      "path": "example/last-autumn-on-earth/CHANGELOG.md",
+      "blob": "54ac15845cfa2a86b1bdc6f36116e07bbbbfe6d8",
+      "size": 2325
+    },
+    {
+      "path": "example/last-autumn-on-earth/README.md",
+      "blob": "3c3f47bde780913d40263dbcd164c631524f7d6d",
+      "size": 4378
+    },
+    {
+      "path": "example/last-autumn-on-earth/dist/index.html",
+      "blob": "46bb7e36cecd3054b31b77e714e18a654e6a1298",
+      "size": 1095541
+    },
+    {
+      "path": "example/last-autumn-on-earth/dist/music-a.mp3",
+      "blob": "3780e22747f23cf10c457f885b4f348ccfd765d3",
+      "size": 1023626
+    },
+    {
+      "path": "example/last-autumn-on-earth/dist/sfx/.gitkeep",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "example/last-autumn-on-earth/package.json",
+      "blob": "6327fb0de2fe788465debfe9493ce61d2eea1df8",
+      "size": 559
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/ambience.js",
+      "blob": "e1b2592044d03764dd2738acd3687fb1b4a1a9a6",
+      "size": 8202
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/assets.js",
+      "blob": "79b157890b308da157ff49f8596101e3f2773eca",
+      "size": 647063
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/boids.js",
+      "blob": "ed0431861034d838ff22e3bfd11e41bdb610e2a6",
+      "size": 8066
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/core.js",
+      "blob": "0f7b80959b389c9223ca6afc687fdbee26f8f099",
+      "size": 5957
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/devil.js",
+      "blob": "066fa5e9d5e8c115206bee19fca3e6db10883218",
+      "size": 9460
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/eztree-textures-stub.js",
+      "blob": "1789ef76585b21ad644e138efefbb30095cff0d2",
+      "size": 98
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/fauna.js",
+      "blob": "b1f2d4ce0eb929f212ce35f4cdb4bd67ddc279ca",
+      "size": 15499
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/flora.js",
+      "blob": "b06edbc70f47be9c79864773cc52c1b49a945958",
+      "size": 31078
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/glsl.js",
+      "blob": "3cfa14e14d566e6bdfd411d69eadddbe8be9ae04",
+      "size": 4577
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/ground.js",
+      "blob": "7e772dbbc9bfabb1546493fb76a60d41e96bfa62",
+      "size": 3877
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/hoverbike.js",
+      "blob": "8265a80bde37ff68f9194a3b2d46c9abd0a20e5e",
+      "size": 44817
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/index.html",
+      "blob": "89fbc3bf50c033f00765f2a4f89ab568a17506ef",
+      "size": 10140
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/main.js",
+      "blob": "918d65d117375e488c8c238559e9466c53dae2df",
+      "size": 32900
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/motes.js",
+      "blob": "39f11b5491436fce5ac7046c10b0b7116a65c3cf",
+      "size": 4399
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/music.js",
+      "blob": "915583a6853ab522a967b9e4e456c8b466c93d84",
+      "size": 18383
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/post.js",
+      "blob": "d3dc66c2f78a87984c6effc84027ce3d76ad7723",
+      "size": 43007
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/render.js",
+      "blob": "4b23a8f293161844f851f2ff4bdb91b3e14bb894",
+      "size": 13315
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/sky.js",
+      "blob": "d7374fff1f08f0dfcc83c97074194c9e8ef8c178",
+      "size": 20060
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/storm.js",
+      "blob": "68ed0bf4db963c2f68639f13267887ec95950d32",
+      "size": 2430
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/terrain.js",
+      "blob": "d3d8aebadf40737a38d696549634c0d8601725bf",
+      "size": 22106
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/tower.js",
+      "blob": "720db65ed51ef083a553050dc0d9d941b4f27f68",
+      "size": 35571
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/trailer.js",
+      "blob": "d3c75edf27d2cf2eb5445f17e8b17be74b86a187",
+      "size": 9661
+    },
+    {
+      "path": "example/last-autumn-on-earth/src/world.js",
+      "blob": "6eaa0c44f649584bc9098ebebd1608d367e6fe5a",
+      "size": 3950
+    },
+    {
+      "path": "example/last-autumn-on-earth/tools/build.mjs",
+      "blob": "e18d55e1166c2a2ee87496e429cd01642fb9921c",
+      "size": 905
+    },
+    {
+      "path": "example/last-autumn-on-earth/tools/cams.mjs",
+      "blob": "c5e97c93339248ac93f9a33b41497d5626ab80b8",
+      "size": 3726
+    },
+    {
+      "path": "example/last-autumn-on-earth/tools/flick.mjs",
+      "blob": "9ca269c28c69d07ed5ffa18df3d6a1b66670f917",
+      "size": 2770
+    },
+    {
+      "path": "example/last-autumn-on-earth/tools/seq.mjs",
+      "blob": "71b523b44e0e21e2e6623697da620d654844f804",
+      "size": 2202
+    },
+    {
+      "path": "example/last-harbor/CHANGELOG.md",
+      "blob": "86c15411e4c3433741be826d1776bd34a08f79ea",
+      "size": 3069
+    },
+    {
+      "path": "example/last-harbor/README.md",
+      "blob": "ea13dd095c5e09bf2aadb670bb7dc2d1215546bc",
+      "size": 7057
+    },
+    {
+      "path": "example/last-harbor/audio/mix.py",
+      "blob": "79e6604184f70177d06c473384daa93c0dcd51c3",
+      "size": 5149
+    },
+    {
+      "path": "example/last-harbor/audio/music__20261204_183212.mp3",
+      "blob": "cd1daf9b407d2f221042570df47d6bddced246ca",
+      "size": 1345004
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_deep__20261204_182521.mp3",
+      "blob": "421caa9530e79a471164c63cb32315c6a050c087",
+      "size": 36405
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_dista_20261204_182529.mp3",
+      "blob": "64adaeac0ce00de9ca2e1da44b0944fe7e3832df",
+      "size": 81127
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_high__20261204_182535.mp3",
+      "blob": "a3105137c20d0c21f4aaa115a66c13aa54a872e5",
+      "size": 81127
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_huge__20261204_182525.mp3",
+      "blob": "2428f4ab9ce71a7511256fb785f3f74985a311ba",
+      "size": 81127
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_massi_20261204_182531.mp3",
+      "blob": "77e515431aa9ea63038914ea3100db9c7b6b8509",
+      "size": 81127
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_rever_20261204_182541.mp3",
+      "blob": "9795ebf55d095226f96019f206b7022818f79237",
+      "size": 26792
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_rocke_20261204_182539.mp3",
+      "blob": "64d6bf6a96f907904c9a776fea673adc55e90b52",
+      "size": 65244
+    },
+    {
+      "path": "example/last-harbor/audio/sfx_small_20261204_182523.mp3",
+      "blob": "b1af348a1512ffddb214208aad307e94dcfae23c",
+      "size": 81127
+    },
+    {
+      "path": "example/last-harbor/dist/index.html",
+      "blob": "f44a2fa81890277bb8cd226b1113f1c6decf3979",
+      "size": 267547
+    },
+    {
+      "path": "example/last-harbor/dist/mix-ambient.mp3",
+      "blob": "c6a7b768823ef8de25f2737e281e75af9aaf04a4",
+      "size": 1345581
+    },
+    {
+      "path": "example/last-harbor/package.json",
+      "blob": "84f9467c3fe2e057c5c36b704935704c1cb7ac97",
+      "size": 565
+    },
+    {
+      "path": "example/last-harbor/src/clouds.js",
+      "blob": "0ab9da60c638fc523d1534b4948bc8c06215680a",
+      "size": 25897
+    },
+    {
+      "path": "example/last-harbor/src/core.js",
+      "blob": "9ec3fb6d9a53365f19143d9b875af48ddad39994",
+      "size": 4520
+    },
+    {
+      "path": "example/last-harbor/src/events.js",
+      "blob": "b91486fce0a74fc0dfd97ac1f92c10fe66206e4a",
+      "size": 1412
+    },
+    {
+      "path": "example/last-harbor/src/glsl.js",
+      "blob": "1635e0508e12f2829c7d1761b9db6a09eab717ce",
+      "size": 9062
+    },
+    {
+      "path": "example/last-harbor/src/index.html",
+      "blob": "f2fd6686e119d7cb3c278c4b98e04cba74cb8228",
+      "size": 10233
+    },
+    {
+      "path": "example/last-harbor/src/main.js",
+      "blob": "f0fa0c5caeb039ebd8f7bd46a0edb346bb91c60a",
+      "size": 30120
+    },
+    {
+      "path": "example/last-harbor/src/music.js",
+      "blob": "a582700d850a30a6e88a88b58c89aa3212dcb8d2",
+      "size": 17335
+    },
+    {
+      "path": "example/last-harbor/src/post.js",
+      "blob": "4e942cc403e67a87f3b7c9ddb2c7f1a8d9d50793",
+      "size": 35164
+    },
+    {
+      "path": "example/last-harbor/src/render.js",
+      "blob": "f6876de5ce8eeb5f996a6dd2d7810ebf3ea19bb1",
+      "size": 13812
+    },
+    {
+      "path": "example/last-harbor/src/shuttle.js",
+      "blob": "3a3672b3539b520a7325b284121a939a65cf5e3d",
+      "size": 6600
+    },
+    {
+      "path": "example/last-harbor/src/sky.js",
+      "blob": "0473576f019e74c15ddb950dc89fefab7ac48de9",
+      "size": 6881
+    },
+    {
+      "path": "example/last-harbor/src/station.js",
+      "blob": "03195e972f071b25f5e1f974ebf9353d12a350c4",
+      "size": 43600
+    },
+    {
+      "path": "example/last-harbor/src/traffic.js",
+      "blob": "31acbed06644b6fd29cfdaa1cc0a825e4800362a",
+      "size": 4399
+    },
+    {
+      "path": "example/last-harbor/src/trailer.js",
+      "blob": "ae4100fc310769078661e3e62812005fda84a85c",
+      "size": 6888
+    },
+    {
+      "path": "example/last-harbor/tools/audio.mjs",
+      "blob": "daed5fd2e0047d2331a3a0ec3bf1e6b4375114b7",
+      "size": 3164
+    },
+    {
+      "path": "example/last-harbor/tools/autorender-test.mjs",
+      "blob": "06ef8a1e902fd4db476d31b2e1a0292dc378d9c1",
+      "size": 2139
+    },
+    {
+      "path": "example/last-harbor/tools/build.mjs",
+      "blob": "83b77c1c9fafa65aca927f7d934aa5f0963f59e9",
+      "size": 802
+    },
+    {
+      "path": "example/last-harbor/tools/cams.mjs",
+      "blob": "ff07a4626428cc1a032fe2ec409cdcacf396ced0",
+      "size": 3701
+    },
+    {
+      "path": "example/last-harbor/tools/evalp.mjs",
+      "blob": "2d0e83828177ecc63b09b817eec33a88422e4f94",
+      "size": 1212
+    },
+    {
+      "path": "example/last-harbor/tools/flick.mjs",
+      "blob": "9ca269c28c69d07ed5ffa18df3d6a1b66670f917",
+      "size": 2770
+    },
+    {
+      "path": "example/last-harbor/tools/measure.py",
+      "blob": "eaeebe3cd92459b03b38a9c5bc69ffd83e8fcf2f",
+      "size": 1598
+    },
+    {
+      "path": "example/last-harbor/tools/seq.mjs",
+      "blob": "71b523b44e0e21e2e6623697da620d654844f804",
+      "size": 2202
+    }
+  ],
+  "not_packaged_count": 89
+}

@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Find an AI agent skill for a task, check its source and requirements, and use it in your project. The library covers 76 curated skills and 33 workflows, including 5 downloadable packs. Each skill card links to the reviewed source and shows its repository’s GitHub star count, refreshed daily.
+Find an AI agent skill for a task, check its source and requirements, and use it in your project. The library covers 81 curated skills and 33 workflows, including 5 downloadable packs. Each skill card links to the reviewed source and shows its repository’s GitHub star count, refreshed daily.
 
 **[Browse skills](https://ai-skill-library.vercel.app/#library)** · [Explore workflows](https://ai-skill-library.vercel.app/#combinations) · [Install in your agent](https://ai-skill-library.vercel.app/#install) · [Connect via MCP](docs/MCP.md)
 
@@ -46,7 +46,7 @@ To inspect a multi-skill workflow and its handoffs, run `python3 bundles.py show
 
 Each entry records the reviewed commit, source files, licensing information and host compatibility evidence. Codex compatibility labels distinguish static evidence, upstream claims and unknown support. End-to-end runtime verification is still pending for these third-party workflows. The 28 workflow recipes document proposed integrations, and the 5 downloadable packs include source manifests and upstream license files. [Curation standards](docs/CURATION.md) · [Skill catalogue](docs/CATALOG.md)
 
-Read the [research reports](https://ai-skill-library.vercel.app/#reports) for comparisons and selection decisions. The [writing and Excel review](reports/2026-12-08-writing-excel.md), [coding and mobile review](reports/2026-10-31-coding-context-mobile.md) and [presentation review](reports/2026-11-15-presentation-skills.md) include the sources behind those recommendations. [Report archive](reports/) · [Research playbook](docs/RESEARCH.md)
+Read the [research reports](https://ai-skill-library.vercel.app/#reports) for comparisons and selection decisions. The [2026-12-27 weekly review](reports/2026-12-27-weekly.md), [writing and Excel review](reports/2026-12-08-writing-excel.md), [coding and mobile review](reports/2026-10-31-coding-context-mobile.md) and [presentation review](reports/2026-11-15-presentation-skills.md) include the sources behind those recommendations. [Report archive](reports/) · [Research playbook](docs/RESEARCH.md)
 
 ## Run the site locally
 
