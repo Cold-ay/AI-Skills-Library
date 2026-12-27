@@ -1,0 +1,199 @@
+{
+  "source": "findings-2026-12-27",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of blob <size>\\0 + bytes). Those hashes match the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "ndragun92/gamedev-craft",
+  "commit": "7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5",
+  "observed_at_hkt": "2026-12-27 09:24:17 HKT",
+  "stars": 434,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/gamedev-craft-audit/SKILL.md",
+      "blob": "82f77b6ca8f7c894ecc93cb4680325bdf0ef2b70",
+      "size": 12755
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "6d72105d8997f793e92aa86d525fb0682f135f9d",
+      "size": 1071
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Nemanja Dragun",
+  "not_packaged": [
+    {
+      "path": ".gitattributes",
+      "blob": "b57b5e0c36ba84dd69dd2470f8ef77b166de39c4",
+      "size": 59
+    },
+    {
+      "path": ".gitignore",
+      "blob": "2f6d03b950efbf6a7002bfd74fc302ecf4ab2ed1",
+      "size": 90
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob": "7fe7c3755e0cfd4630284918b6ca47345c7c052e",
+      "size": 1869
+    },
+    {
+      "path": "README.md",
+      "blob": "337432d66846630ff6222381f9ec7d5d3a5631f7",
+      "size": 11612
+    },
+    {
+      "path": "SECURITY.md",
+      "blob": "ddfe55df1f62e501ead8ca182d6123f9b71a273d",
+      "size": 1183
+    },
+    {
+      "path": "assets/README.md",
+      "blob": "3ea143ac5f1d7388f3b7296050794c0ccc08c6a0",
+      "size": 877
+    },
+    {
+      "path": "assets/kringle-damage.jpg",
+      "blob": "8e098a64842699d98b3bf155749f25690b97eef0",
+      "size": 264252
+    },
+    {
+      "path": "assets/kringle-loot.jpg",
+      "blob": "41d7fdf3c068d6afa19db1f84a5ebfbbee1e71ec",
+      "size": 507270
+    },
+    {
+      "path": "assets/lullwood-carp.jpg",
+      "blob": "a2a60a8cf324892f8607342b41d680ce061299d9",
+      "size": 293715
+    },
+    {
+      "path": "docs/evaluations.md",
+      "blob": "8851899e064429cbf756074340a77b068ee4625d",
+      "size": 12245
+    },
+    {
+      "path": "docs/example-audit.md",
+      "blob": "3abd83583b20e96ec9c4dadf33717927168f4ab9",
+      "size": 6832
+    },
+    {
+      "path": "docs/game-director.md",
+      "blob": "f688130faed1ff531c835d5079d730bfa309df2a",
+      "size": 6464
+    },
+    {
+      "path": "docs/lessons.md",
+      "blob": "eeed3de451e5f315c80259513d01e2f54aaf13db",
+      "size": 10645
+    },
+    {
+      "path": "skills/gamedev-craft-audio/SKILL.md",
+      "blob": "7595c044f1132b49b974c2db1caeb449f260d7d3",
+      "size": 3966
+    },
+    {
+      "path": "skills/gamedev-craft-character-animation/SKILL.md",
+      "blob": "0d0be64bb272d5147de3f27f6984fcd7b34887d1",
+      "size": 4067
+    },
+    {
+      "path": "skills/gamedev-craft-concept/SKILL.md",
+      "blob": "d75dd960a842c139d3219c350b8336059cf66319",
+      "size": 5656
+    },
+    {
+      "path": "skills/gamedev-craft-controls/SKILL.md",
+      "blob": "6c22410da7772c1c77f698cd55e4b1ab6d060d27",
+      "size": 4271
+    },
+    {
+      "path": "skills/gamedev-craft-coop/SKILL.md",
+      "blob": "66d4d7b8baf4ab04cd261410f46de6d003b0764c",
+      "size": 4529
+    },
+    {
+      "path": "skills/gamedev-craft-director/SKILL.md",
+      "blob": "bcb19e2ae18568b303f34c1329d368506a143c75",
+      "size": 4816
+    },
+    {
+      "path": "skills/gamedev-craft-encounters/SKILL.md",
+      "blob": "a993d205a91001993f91ee6cade4fccd6809f52f",
+      "size": 4053
+    },
+    {
+      "path": "skills/gamedev-craft-feedback/SKILL.md",
+      "blob": "db2dd9ccff9b50ce5b1163848343f05d36311543",
+      "size": 4446
+    },
+    {
+      "path": "skills/gamedev-craft-frame-pacing/SKILL.md",
+      "blob": "7641c7e81c1ab9ca8a6a99f956f01275c659d2de",
+      "size": 4425
+    },
+    {
+      "path": "skills/gamedev-craft-level-design/SKILL.md",
+      "blob": "5d62f5a471454f4f69c585f80f8d315f1d2659be",
+      "size": 3770
+    },
+    {
+      "path": "skills/gamedev-craft-loading/SKILL.md",
+      "blob": "5087627d03e0300eef0cd8b035e11f2a54edbed4",
+      "size": 3696
+    },
+    {
+      "path": "skills/gamedev-craft-loot/SKILL.md",
+      "blob": "d968d366e31bed7cb2976eb03bf4eb4d2f2b0e81",
+      "size": 3631
+    },
+    {
+      "path": "skills/gamedev-craft-movement/SKILL.md",
+      "blob": "22a475adc91af12ca0c4f3973adbf0d1dc17ed8f",
+      "size": 4807
+    },
+    {
+      "path": "skills/gamedev-craft-onboarding/SKILL.md",
+      "blob": "72a4c965e8350558395472021f7f29002e56f95a",
+      "size": 3930
+    },
+    {
+      "path": "skills/gamedev-craft-playtesting/SKILL.md",
+      "blob": "dbac62c30ec9b0c2f5026ba6466bbe94c6c806db",
+      "size": 4274
+    },
+    {
+      "path": "skills/gamedev-craft-recovery/SKILL.md",
+      "blob": "33a2706efded9e5a53f3a3307a4840bfe0426590",
+      "size": 5964
+    },
+    {
+      "path": "skills/gamedev-craft-shipping/SKILL.md",
+      "blob": "bc57f005735aee76a150cf411cd7e5fa206b69f5",
+      "size": 3677
+    },
+    {
+      "path": "skills/gamedev-craft-vertical-slice/SKILL.md",
+      "blob": "6385a465bcccb10948c559b1cd50b33f0b2d947e",
+      "size": 3755
+    },
+    {
+      "path": "skills/gamedev-craft-visual-readability/SKILL.md",
+      "blob": "8d959f84a68c1f6437023e7b99423d3919fa921b",
+      "size": 3380
+    },
+    {
+      "path": "tests/test_collection.py",
+      "blob": "ac8fe783742afed5b5c866f8429e03e9c3c54503",
+      "size": 6170
+    },
+    {
+      "path": "tools/install.py",
+      "blob": "b167328e129a80eab9c63240191e6ea2e487da8f",
+      "size": 3054
+    }
+  ],
+  "not_packaged_count": 34
+}

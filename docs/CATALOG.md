@@ -1,6 +1,6 @@
 # Curated skills
 
-The authoritative catalogue is `catalog/skills.json`. On 2026-12-08 it contains 76 skills across 18 categories, including Excel & spreadsheets. The table lists selected research rounds. Stars are dated repository observations. Each record supplies the source commit, license evidence and host compatibility assessment.
+The authoritative catalogue is `catalog/skills.json`. On 2026-12-27 it contains 81 skills across 21 categories, including Security, Infrastructure & DevOps, and 3D & creative coding. The table lists selected research rounds. Stars are dated repository observations. Each record supplies the source commit, license evidence and host compatibility assessment.
 
 | Skill | Purpose | Category | Stars | Codex evidence |
 |---|---|---|---:|---|
@@ -71,3 +71,8 @@ The authoritative catalogue is `catalog/skills.json`. On 2026-12-08 it contains 
 | [content-research-writer](https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md) | Turn research notes into a sourced article, section by section. | writing-editing | 81,240 | upstream-claimed |
 | [xlsx](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md) | Create and edit Excel workbooks with formulas and checked results. | excel-spreadsheets | 205,787 | unknown |
 | [audit-xls](https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/statement-auditor/skills/audit-xls/SKILL.md) | Audit Excel formulas and report the cells that need attention. | excel-spreadsheets | 41,743 | unknown |
+| [security-audit](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md) | Defensive source-first security review and audit | security | 90,413 | upstream-claimed |
+| [icon-design](https://github.com/Jaksenc/icon-design/blob/da41f91f2d72e467571eb4332a8c0d113279b795/skills/icon-design/SKILL.md) | Audit, match, or build product SVG icon families | website-ui | 1,156 | upstream-claimed |
+| [threejs-cinematic-scenes](https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/97cabb3a2703d4793ac7ae94aba950fd8318267a/skills/threejs-cinematic-scenes/SKILL.md) | Cinematic Three.js scenes from a reference image | 3d-creative-coding | 447 | upstream-claimed |
+| [terrashark](https://github.com/LukasNiessen/terrashark/blob/21f2c18b912818b6a8e2b7bdbf25a275ecb894b1/SKILL.md) | Terraform and OpenTofu failure-mode workflow | infrastructure-devops | 533 | upstream-claimed |
+| [gamedev-craft-audit](https://github.com/ndragun92/gamedev-craft/blob/7a85bc13fb0fb1f7b204b708a34e40b99a67e4a5/skills/gamedev-craft-audit/SKILL.md) | Read-only whole-game audit and improvement roadmap | game-development | 434 | upstream-claimed |

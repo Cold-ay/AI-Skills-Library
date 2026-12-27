@@ -1,0 +1,441 @@
+{
+  "source": "findings-2026-12-27",
+  "note": "Star count is the findings observation, not a stargazer count re-queried during this land. Listed blobs were checked by downloading the pinned raw bytes and computing the git blob SHA (sha1 of blob <size>\\0 + bytes). Those hashes match the Git tree objects from GET /repos/.../git/trees/<commit>?recursive=1. LICENSE blobs were computed from the pinned bytes and checked against the tree object. No installer, hook, plugin, or script was executed.",
+  "repo": "Jaksenc/icon-design",
+  "commit": "da41f91f2d72e467571eb4332a8c0d113279b795",
+  "observed_at_hkt": "2026-12-27 09:24:17 HKT",
+  "stars": 1156,
+  "star_change": "no earlier snapshot",
+  "tree_truncated": false,
+  "skill_blobs": [
+    {
+      "path": "SKILL.md",
+      "repo_path": "skills/icon-design/SKILL.md",
+      "blob": "17a35416486b27447a162964c91332da4b0381cf",
+      "size": 3149
+    },
+    {
+      "path": "agents/openai.yaml",
+      "repo_path": "skills/icon-design/agents/openai.yaml",
+      "blob": "501c3418508125dc69cfa2eccbd446849cc6c8ee",
+      "size": 268
+    },
+    {
+      "path": "assets/gallery.html",
+      "repo_path": "skills/icon-design/assets/gallery.html",
+      "blob": "db0949de6542e6a577ebe7445bd0f75da921e74b",
+      "size": 5023
+    },
+    {
+      "path": "examples/basic/README.md",
+      "repo_path": "skills/icon-design/examples/basic/README.md",
+      "blob": "b4ae636d10535af49c4050a56427eae4923cf473",
+      "size": 473
+    },
+    {
+      "path": "examples/basic/file-16.svg",
+      "repo_path": "skills/icon-design/examples/basic/file-16.svg",
+      "blob": "23aaff9ca9bc2912ac949b4578cc8d4cd27717c2",
+      "size": 210
+    },
+    {
+      "path": "examples/basic/file-24.svg",
+      "repo_path": "skills/icon-design/examples/basic/file-24.svg",
+      "blob": "fd4ec0d2d4854860a1f5e4693b84e607710679b9",
+      "size": 222
+    },
+    {
+      "path": "examples/basic/file-check-16.svg",
+      "repo_path": "skills/icon-design/examples/basic/file-check-16.svg",
+      "blob": "cba2769411f39f34c799a522a8dff95f6f8725ff",
+      "size": 227
+    },
+    {
+      "path": "examples/basic/file-check-24.svg",
+      "repo_path": "skills/icon-design/examples/basic/file-check-24.svg",
+      "blob": "0b2f8ddf999e053aec466edd0f9af60df5282981",
+      "size": 237
+    },
+    {
+      "path": "examples/basic/file-filled-24.svg",
+      "repo_path": "skills/icon-design/examples/basic/file-filled-24.svg",
+      "blob": "cbf4f0375a5be3e5f93c6434fd56d220ab7c137d",
+      "size": 153
+    },
+    {
+      "path": "examples/basic/icons.json",
+      "repo_path": "skills/icon-design/examples/basic/icons.json",
+      "blob": "654b91729aae253e9f53f8c224a4fd50119b583b",
+      "size": 2202
+    },
+    {
+      "path": "examples/basic/plus-16.svg",
+      "repo_path": "skills/icon-design/examples/basic/plus-16.svg",
+      "blob": "f0cb6a5508a1c7595c421e458e8434ea89ccd04d",
+      "size": 193
+    },
+    {
+      "path": "examples/basic/plus-24.svg",
+      "repo_path": "skills/icon-design/examples/basic/plus-24.svg",
+      "blob": "ebdb503d1c397f81263b2632f98942e563cd66c9",
+      "size": 196
+    },
+    {
+      "path": "examples/basic/search-16.svg",
+      "repo_path": "skills/icon-design/examples/basic/search-16.svg",
+      "blob": "aa5a3d82e1ba74d0b69e6cf1d26f8f24084c106d",
+      "size": 231
+    },
+    {
+      "path": "examples/basic/search-24.svg",
+      "repo_path": "skills/icon-design/examples/basic/search-24.svg",
+      "blob": "bf0296512b07d388798149ac02589c6a50b277d0",
+      "size": 223
+    },
+    {
+      "path": "examples/joins-and-curves.html",
+      "repo_path": "skills/icon-design/examples/joins-and-curves.html",
+      "blob": "cb8f350a021f42956807179409bd2a06920e4a85",
+      "size": 5425
+    },
+    {
+      "path": "examples/refinement-study.html",
+      "repo_path": "skills/icon-design/examples/refinement-study.html",
+      "blob": "3a9c9cc7f42c0b8129971b9872c6cfb02f799a1d",
+      "size": 10571
+    },
+    {
+      "path": "references/choose-a-symbol.md",
+      "repo_path": "skills/icon-design/references/choose-a-symbol.md",
+      "blob": "fddfa3a6cc346bf449bcf3d4cf630e9993214ee6",
+      "size": 2074
+    },
+    {
+      "path": "references/delivery.md",
+      "repo_path": "skills/icon-design/references/delivery.md",
+      "blob": "ac1a13abe4ffd0c3c0c4edbf108ec818311f595f",
+      "size": 3333
+    },
+    {
+      "path": "references/design-principles.md",
+      "repo_path": "skills/icon-design/references/design-principles.md",
+      "blob": "631178f52ce0feea141cb2866b086bbfa219e453",
+      "size": 901
+    },
+    {
+      "path": "references/interface-design.md",
+      "repo_path": "skills/icon-design/references/interface-design.md",
+      "blob": "a35969e763c1154e1926c50579e8cb30d6ae63b8",
+      "size": 1937
+    },
+    {
+      "path": "references/optical-review.md",
+      "repo_path": "skills/icon-design/references/optical-review.md",
+      "blob": "a61640c3e399f9e5a1661aa05ff67505b56b3e2e",
+      "size": 3046
+    },
+    {
+      "path": "references/reference-matching.md",
+      "repo_path": "skills/icon-design/references/reference-matching.md",
+      "blob": "793c9cfaaa786217d1538d0ed5eacf5c2e8e11af",
+      "size": 2245
+    },
+    {
+      "path": "references/review-loop.md",
+      "repo_path": "skills/icon-design/references/review-loop.md",
+      "blob": "f6c9f176de6eae4c5b056a0e2fa44bc7537e92a6",
+      "size": 5051
+    },
+    {
+      "path": "references/system-decisions.md",
+      "repo_path": "skills/icon-design/references/system-decisions.md",
+      "blob": "f615529f93c37d50f6f8feadd940f8980106244b",
+      "size": 3556
+    },
+    {
+      "path": "references/tooling.md",
+      "repo_path": "skills/icon-design/references/tooling.md",
+      "blob": "2774a31cec7343d9bbdbf84089e7364e58035981",
+      "size": 4914
+    },
+    {
+      "path": "references/vector-construction.md",
+      "repo_path": "skills/icon-design/references/vector-construction.md",
+      "blob": "a036f4e44c14c8854dea08b674f3cb22704f5280",
+      "size": 3645
+    },
+    {
+      "path": "scripts/icon_tool.py",
+      "repo_path": "skills/icon-design/scripts/icon_tool.py",
+      "blob": "c4dcb45d6e1d6eed7de9427076b94930915289cd",
+      "size": 31899
+    },
+    {
+      "path": "scripts/test_icon_tool.py",
+      "repo_path": "skills/icon-design/scripts/test_icon_tool.py",
+      "blob": "17fc9e6a9e481379e46e268b2d6c5560341d5428",
+      "size": 31412
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob": "7a909eedf1fcc49ac564ac60dd0528d1ff6478af",
+      "size": 1063
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Jaksen",
+  "not_packaged": [
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "blob": "d646128bc2fbb6369c0087faa0bce30c2a41232d",
+      "size": 457
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "blob": "dbfe1bc15a0d3a7743ab161a462371ba1d008188",
+      "size": 391
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "blob": "35c9bca7ea6fbac55a240b7cb158c64c4c1e3e43",
+      "size": 243
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "blob": "9cf434eef907cabc88227ff033090020c759a575",
+      "size": 803
+    },
+    {
+      "path": ".cursor-plugin/marketplace.json",
+      "blob": "dbfe1bc15a0d3a7743ab161a462371ba1d008188",
+      "size": 391
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "blob": "4964603e6561f641d96c63f2e3fc07415957f2bb",
+      "size": 255
+    },
+    {
+      "path": ".githooks/pre-commit",
+      "blob": "027bb719600cd0fe09854bd7e506ef0b99a3141f",
+      "size": 128
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "blob": "81bc44e630d1ec29b599167c5d9317233d6405a8",
+      "size": 330
+    },
+    {
+      "path": ".gitignore",
+      "blob": "1658810c70f3b70136e882d3176c1424d56e169d",
+      "size": 80
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "af225d1835d554c08c1c90e76866f0c21a10a14e",
+      "size": 810
+    },
+    {
+      "path": "CODING_STANDARDS.md",
+      "blob": "d9a4f94dafe46490e8ffef15eaddbc2219bd5603",
+      "size": 1848
+    },
+    {
+      "path": "GLOSSARY.md",
+      "blob": "62c96d1d558fc3dc32518145d94d572df2fee77c",
+      "size": 2523
+    },
+    {
+      "path": "README.md",
+      "blob": "1fc3834acd137cc2e80a91ceebdafe3b23063c1e",
+      "size": 5926
+    },
+    {
+      "path": "assets/icon.svg",
+      "blob": "0d6a69b81079cdb2cae5c854ec55e45ea67e954b",
+      "size": 834
+    },
+    {
+      "path": "assets/showcase.png",
+      "blob": "2b762e39b73c0675f28de71c321adfd40a9c4b4c",
+      "size": 190946
+    },
+    {
+      "path": "docs/agents/domain.md",
+      "blob": "b9811c21554566f0b903fd7759eb49b5fa1ed29e",
+      "size": 2131
+    },
+    {
+      "path": "docs/agents/issue-tracker.md",
+      "blob": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+      "size": 5286
+    },
+    {
+      "path": "docs/agents/triage-labels.md",
+      "blob": "5276464244857a3cc29890ff4a978a197b21f3fc",
+      "size": 1057
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "8d466aeca3d64ae326aa4f5ee7814ea491b61a02",
+      "size": 17155
+    },
+    {
+      "path": "evals/blind.py",
+      "blob": "4c3018ac41003daf6f258fbca7247968b06369e2",
+      "size": 7348
+    },
+    {
+      "path": "evals/codebase-tasks.json",
+      "blob": "4e464398873ef9c4f79c43f5f63debbe4d64f1ec",
+      "size": 1811
+    },
+    {
+      "path": "evals/compare_sheet.py",
+      "blob": "a799e8e7a2a9acba18d0f75b9e798a6ac205737d",
+      "size": 13878
+    },
+    {
+      "path": "evals/fixtures/c1-host-library-match/package.json",
+      "blob": "129ceacb73be8e4c565ac43189374c0c19e3abc8",
+      "size": 218
+    },
+    {
+      "path": "evals/fixtures/c1-host-library-match/src/components/Toolbar.tsx",
+      "blob": "e28d1253ac03bcd136bf5433174fe819e65b990b",
+      "size": 572
+    },
+    {
+      "path": "evals/fixtures/c1-host-library-match/src/icons/neighbors/bell.svg",
+      "blob": "d5b3d2295621b0e8d244bed739a9fda24ea9b8df",
+      "size": 286
+    },
+    {
+      "path": "evals/fixtures/c1-host-library-match/src/icons/neighbors/search.svg",
+      "blob": "82cd9e52a71048c55591d3b802ebccb545d22baf",
+      "size": 240
+    },
+    {
+      "path": "evals/fixtures/c1-host-library-match/src/icons/neighbors/settings.svg",
+      "blob": "a58e49abbad08fe57ae441660c08af1f703446d4",
+      "size": 365
+    },
+    {
+      "path": "evals/fixtures/c2-live-ui-alignment/toolbar.html",
+      "blob": "f7627f77ad02d529a41f8a89696cf70caf4a9d15",
+      "size": 1457
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/ChartIcon.tsx",
+      "blob": "b8b8ffc4f548e7b9daf51ef7810f2da66693147c",
+      "size": 359
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/SparkIcon.tsx",
+      "blob": "f5d37295da0bc2d8c2950b5b0e83576da328549a",
+      "size": 382
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/alert.svg",
+      "blob": "d65e6cc83be5e2fb653bc0ce9676b6e6ee51f792",
+      "size": 253
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/badge.svg",
+      "blob": "dbfd3dfbe6e2545b63aa8779f0a9043e14b4d94a",
+      "size": 317
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/neighbor-check.svg",
+      "blob": "10811233bcfaefc6ff0104d209d07deae90d83e2",
+      "size": 203
+    },
+    {
+      "path": "evals/fixtures/c3-codebase-svg-audit/src/icons/thick-arrow.svg",
+      "blob": "c3aa13ea29a99c72b5e4e2ad36a12ba44c4fba87",
+      "size": 200
+    },
+    {
+      "path": "evals/fixtures/h1-family-extension/external-link.svg",
+      "blob": "fc17a461cd0e93c3542c43d023834fbc82993072",
+      "size": 355
+    },
+    {
+      "path": "evals/fixtures/h1-family-extension/file.svg",
+      "blob": "a44934aeff2b2f3a94ed4e0a0d45af71c78ef54a",
+      "size": 338
+    },
+    {
+      "path": "evals/fixtures/h1-family-extension/search.svg",
+      "blob": "350bbb22814ad43aa4c8918e282535c9c3c62d57",
+      "size": 247
+    },
+    {
+      "path": "evals/fixtures/h1-family-extension/sliders.svg",
+      "blob": "5ea13ebb8a9ad7869d4657ca05feaaf0cc5628f3",
+      "size": 301
+    },
+    {
+      "path": "evals/fixtures/t3-defect/layers.svg",
+      "blob": "bc2f4f081b70aebd1238acf2099f534c92f539ee",
+      "size": 373
+    },
+    {
+      "path": "evals/fixtures/t4-review/align-left.svg",
+      "blob": "536bf221030e42ec8958bfc1f041b8908e33a900",
+      "size": 194
+    },
+    {
+      "path": "evals/fixtures/t4-review/layers.svg",
+      "blob": "bc2f4f081b70aebd1238acf2099f534c92f539ee",
+      "size": 373
+    },
+    {
+      "path": "evals/grade.py",
+      "blob": "f12056507c814e91e741968a8a31225c993adde2",
+      "size": 44551
+    },
+    {
+      "path": "evals/hillclimb-tasks.json",
+      "blob": "252eb64eb31ebcaa389ef37ed3b5b137be6b45aa",
+      "size": 2264
+    },
+    {
+      "path": "evals/results.md",
+      "blob": "673468073da29c7a79276dd52597e0fea50682ca",
+      "size": 1839
+    },
+    {
+      "path": "evals/rubric.md",
+      "blob": "267489b67f5a9acded9e28a065a2a2de1dfba47c",
+      "size": 3673
+    },
+    {
+      "path": "evals/tasks.json",
+      "blob": "f1c19336ad1a0ac3011e26863df31daf5d8bb777",
+      "size": 3005
+    },
+    {
+      "path": "evals/test_grade.py",
+      "blob": "f9afe531b7b17f8f364181f7da85775554bf2b20",
+      "size": 68679
+    },
+    {
+      "path": "plugin.json",
+      "blob": "9f4fba31198d6b7c5999e7f55b2561ad205a5a4e",
+      "size": 401
+    },
+    {
+      "path": "scripts/check.sh",
+      "blob": "39ff881bac77f56c331d480a2ce5fa63d7cbf643",
+      "size": 168
+    },
+    {
+      "path": "tests/test_plugin_hygiene.py",
+      "blob": "e807223a4faf8acccff170bfa4eee626f4082e81",
+      "size": 20752
+    }
+  ],
+  "not_packaged_count": 50
+}
