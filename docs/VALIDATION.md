@@ -119,7 +119,8 @@ The current redesign is local-only and not deployed. It applies the repositoryâ€
 ## Combinations land â€” 2026-12-27
 
 - Added five static-reviewed combinations. `godot-2d-audit-fix` and `polish-findings-to-icon-fix` shipped as downloadable ZIPs after `bundles.py` validated installable MIT members, pinned license blobs, and the catalogued file manifests. Packs exclude gamedev-craft `assets/` and `tools/install.py`, and icon-design `.githooks/`. `nestjs-security-diff-review`, `terraform-change-to-pr`, and `workbook-build-then-audit` stay recipes. Existing 33 combinations and 5 original ZIPs were not rewritten. Catalogue stays at 81 skills. `runtime_tested` remains false. No combination is marked Codex-supported as a combination.
-- Validation results for this combinations land are recorded in `reports/2026-12-27-weekly.md` after the four catalogue commands.
+- `python3 skills.py validate` reported 81 skills. `python3 bundles.py list` reported 38 combinations (7 ZIP, 31 recipe only). `python3 -m unittest discover -s tests -v` ran 90 tests, OK, with 3 skips (bundled Codex installer absent; optional MCP protocol tests). `python3 site/build.py` built 13 articles and 81 skill records.
+- No third-party installer, hook, script, or skill workflow was executed. No runtime compatibility claim. No combination was marked Codex-supported as a combination.
 
 ### Published GitHub download smoke check
 
